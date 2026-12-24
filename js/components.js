@@ -1,54 +1,23 @@
-function loadComponent (componentName, targetEl) {
-    return fetch(componentName)
-        .then((response) => {
-            return response.text();
-        })
-        .then((html) => {
-            targetEl.innerHTML = html;
-        })
-        .catch((error) => {
-            console.error("Error Loading Component: ", componentName, error);
-        });
-}
+// Older pages still use these fragments until their navigation moves into HTML.
+async function loadComponent(target) {
+    const name = target.dataset.component;
+    const response = await fetch(`/components/${name}.html`);
+    if (!response.ok) throw new Error(`Could not load ${name} (HTTP ${response.status})`);
+    target.innerHTML = await response.text();
 
-function setActiveNavLink() {
-    const currentPage = window.location.pathname;
-    let activeLinkId;
-
-    if (currentPage === '/index.html' || currentPage === '/') {
-        activeLinkId = "homeLink";
-    } else if (currentPage.includes("project")) {
-        activeLinkId = "projectsLink";
-    } else if (currentPage.includes("about")) {
-        activeLinkId = "aboutLink";
+    if (name === 'header') {
+        const path = location.pathname.replace(/index\.html$/, '');
+        for (const link of target.querySelectorAll('nav a')) {
+            if (link.pathname === path) link.setAttribute('aria-current', 'page');
+            else if (link.pathname === '/projects/' && path.startsWith('/projects/')) {
+                link.setAttribute('aria-current', 'location');
+            }
+        }
     }
-
-    if (activeLinkId) {
-        activeLinkId = document.getElementById(activeLinkId);
-        activeLinkId.classList.add("activeNav");
-      }
-
-}
-
-function updateFooterDate () {
-        const today = new Date().getFullYear()
-        document.getElementById('cYear').innerText = "© Leon Rasner " + today + " ";
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    const headerEl = document.querySelector('[data-component="header"]');
-    const footerEl = document.querySelector('[data-component="footer"]');
-
-    if (headerEl) {
-        loadComponent('/components/header.html', headerEl).then(() => {
-            setActiveNavLink();
-        });
-        
+    for (const target of document.querySelectorAll('[data-component]')) {
+        loadComponent(target).catch(console.error);
     }
-    if (footerEl) {
-        loadComponent('/components/footer.html', footerEl).then(() => {
-            updateFooterDate();
-        });
-    }
-})
-
+});

@@ -1,0 +1,141 @@
+.portfolio {
+  width: min(91%, 62rem);
+  margin: clamp(2rem, 5vw, 4rem) auto;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.portfolio h1 {
+  margin: 0;
+  font-size: min(10vw, 3.5rem);
+}
+
+.portfolio p {
+  margin: 0.9rem 0;
+  line-height: 1.5;
+  font-size: inherit;
+}
+
+.portfolio > p {
+  max-width: 70ch;
+}
+
+.featured-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+}
+
+.featured-links a {
+  padding-block: 0.55rem;
+}
+
+.timeline {
+  --gutter: 5.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 2.75rem 0 0;
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--gutter) 1fr 12rem;
+  column-gap: 2rem;
+  scroll-margin-top: 2rem;
+}
+
+/* Connect the year markers from the first heading to the last. */
+.timeline li:not(:last-child) {
+  padding-bottom: 3rem;
+}
+
+.timeline li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 0.9rem;
+  left: var(--gutter);
+  height: 100%;
+  width: 3px;
+  background: var(--accent);
+}
+
+.timeline time {
+  align-self: start;
+  line-height: 1.8rem;
+  color: var(--link);
+  font-weight: 700;
+}
+
+.timeline time::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--gutter) + 1.5px);
+  top: 0.9rem;
+  transform: translate(-50%, -50%);
+  width: 0.65rem;
+  aspect-ratio: 1;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.featured time::after {
+  width: 1.1rem;
+  background: #8ae393;
+  box-shadow: inset 0 0 0 3px var(--link);
+}
+
+.timeline h2 {
+  margin: 0;
+  font: bold 1.375rem/1.8rem "Anonymous Pro", monospace;
+}
+
+.featured h2 {
+  font: min(2vw, 1.25rem)/1.8rem "Press Start 2P", monospace;
+}
+
+.timeline img {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 100%;
+  height: auto;
+}
+
+.timeline div {
+  grid-column: 2;
+}
+
+.timeline p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 48rem) {
+  .portfolio {
+    font-size: 1.0625rem;
+  }
+
+  .timeline {
+    --gutter: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .timeline li {
+    display: block;
+    padding-left: 1.85rem;
+  }
+
+  .timeline img {
+    display: block;
+    width: min(10rem, 75%);
+    margin: 1rem auto;
+  }
+
+  .timeline h2 {
+    margin-top: 0.45rem;
+  }
+
+  .featured h2 {
+    font-size: 1.05rem;
+  }
+}

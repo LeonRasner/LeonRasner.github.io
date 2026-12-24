@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Selected work — Leon Rasner</title>
+    <meta name="description"
+        content="Software engineering and design projects by Leon Rasner, from ÖBB’s careers platform to a modular virtual exhibition.">
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+    <link rel="stylesheet" href="/css/portfolio.css">
+</head>
+
+<body class="site-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+        <nav class="pageHeaderNav" aria-label="Main">
+            <a href="/">Home</a>
+            <a href="/about/">About</a>
+            <a href="/portfolio/" aria-current="page">Portfolio</a>
+            <a href="/projects/">Playground</a>
+        </nav>
+    </header>
+
+    <main id="main" class="portfolio">
+        <h1>Selected work</h1>
+        <!-- TODO: "I’ve included some of my earlier design work here too." is bad. Include concrete mention of 1 or 2 older projects, but not in this dismissive way, keep the focus on engineering/ux.-->
+        <p>I design and build enterprise software, from the APIs that connect applications to the interfaces people use
+            every day. I’ve included some of my earlier design work here too.</p>
+
+        <nav class="featured-links" aria-label="Featured projects">
+            <a href="#oebb-jobs">ÖBB Jobs</a>
+            <a href="#wohnmesse">Erste Wohnmesse .digital</a>
+        </nav>
+        <!-- TODO: Maybe rework the illustrations later. There nice, but not quite my design language. -->
+        <ol class="timeline" role="list">
+            <li class="featured" id="oebb-jobs">
+                <time datetime="2026">2026</time>
+                <h2>Jobs.oebb.at</h2> <!-- The upper case Ö looks like lower case in this font ... I decided to go for the url for now -->
+                <img src="/images/portfolio/junction.svg" alt="" width="192" height="144">
+                <div>
+                    <!-- TODO: A bit more focus on the scale and importance of the project. "over 140k applications yearly" https://presse-oebb.at/news-oebb-brechen-mit-140000-bewerbungen-neuen-rekord-sicherheit-und-perspektiven-im-fokus?id=229188&menueid=27024&l=deutsch" -->
+                    <p>As lead developer, I coordinated our engineering, infrastructure and recruiting teams with
+                        external partners. What began as an internal job board grew into a full application process for
+                        both employees and external candidates.</p>
+                    <p>I designed the architecture, integrated the SmartRecruiters API and made the final engineering
+                        decisions. I refined the form and tested the full journey from job listing to submitted
+                        application.</p>
+                    <a href="https://jobfeed.oebb.at/">Visit ÖBB Jobs</a>
+                </div>
+            </li>
+
+            <!-- Stage 4 will fill in the remaining projects by original release year. -->
+            <li id="hr-portal">
+                <time datetime="2023">2023</time>
+                <h2>ÖBB HR portal</h2>
+                <div>
+                    <p>I led the UX redesign of the central internal employee portal for the Austrian Federal Railways used regularly by over 45,000 employees, working directly with HR colleagues on the
+                        interface and Workflows. I also helped modernize the .NET architecture and application behind it.</p>
+                </div>
+            </li>
+
+            <li class="featured" id="wohnmesse">
+                <time datetime="2020">2020</time>
+                <h2>Erste Wohnmesse .digital</h2>
+                <!-- TODO: Focus slightly more on the efficient workflow I created when I took charge in a unprecedented situation helping lead a established in-person-convention through covid lockdowns by agressive digitalization. -->
+                <img src="/images/portfolio/stand.svg" alt="" width="192" height="168">
+                <div>
+                    <p>When Erste Wohnmesse moved online, we needed virtual stands for 20 exhibitors. I led UX and
+                        graphic design and coordinated freelancers. Exhibitors could mix and match modules at different
+                        price points or opt for a custom model.</p>
+                    <p>I built a workflow in Unreal Engine 4 for applying exhibitors’ graphics to reusable stand models.
+                        We could adjust a stand and see the result immediately.</p>
+                    <a href="https://enteco.at/projekte/erste-wohnmesse-digital-2020/">View the project at Enteco</a>
+                    <!-- TODO: Maybe link to some of the media coverage instead (or in addition) https://www.diepresse.com/5853982/wohnungen-besichtigen-auf-einer-digitalen-wohnmesse -->
+                    <!-- TODO: Maybe also mention the hybrid events in following years, or give them their own secondary entry. -->
+                </div>
+            </li>
+        </ol>
+    </main>
+
+    <footer>
+        <a href="/">© Leon Rasner</a>
+        <a href="/imprint/">Imprint</a>
+        <a href="/Privacy/">Privacy</a>
+    </footer>
+</body>
+
+</html>

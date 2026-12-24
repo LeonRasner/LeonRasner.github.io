@@ -157,10 +157,18 @@ input[type="file"] {
 }
 
 /* Custom header adjustments */
-.pageHeaderNav{
-    width: 0 !important;
+.pageHeaderNav {
     position: absolute;
+    top: 0;
     left: 0;
+    border-bottom: none;
+}
+
+/* Leave space for the tool menu on narrow screens. */
+@media (max-width: 30rem) {
+    .pageHeaderNav a:not([href="/projects/"]) {
+        display: none;
+    }
 }
 
 .nav{

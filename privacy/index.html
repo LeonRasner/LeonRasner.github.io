@@ -1,38 +1,27 @@
 <!DOCTYPE html>
 <html lang="de">
-
 <head>
     <meta charset="UTF-8">
-    <meta content="width=device-width" name="viewport" user-scalable=0 />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Datenschutz — Leon Rasner</title>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/styleImprint.css">
-    <script src="/js/script.js"></script>
-    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link rel="icon" href="/images/favicon.ico">
+    <script src="/js/components.js" defer></script>
 </head>
+<body class="site-page">
+    <div data-component="header"></div>
 
-<body class="body1screen">
-        <!-- header placeholder -->
-        <div data-component="header"></div>
-        <!-- -- -->
-    <div class="spacer"></div>
-        <div id="titleHome">
-            <h1>Datenschutz</h1>
-        </div>
-        <div id="sectionImprint">
-            <strong>Verantwortlicher</strong>
-            <p>Leon Rasner</p>
-            <strong>Kontakt</strong>
-            <p>E-Mail-Adresse: <a href="mailto:kontakt@rasner.com">kontakt@leonrasner.com</a></p>
-            <strong>Verarbeitung von Daten</strong>
-            <p>Auf dieser Website werden keine personenbezogenen Daten gesammelt, gespeichert oder verarbeitet.</p>
-        </div>
-        <div class="spacer"></div>
-        <script src="/js/components.js"></script>
+    <main class="notice">
+        <h1>Datenschutz</h1>
+        <p><strong>Verantwortlicher</strong><br>Leon Rasner</p>
+        <p><strong>Kontakt</strong><br>E-Mail-Adresse: <a href="mailto:kontakt@leonrasner.com">kontakt@leonrasner.com</a></p>
+        <!-- TODO: Check if we need to extend the wording and adapt accordingly. Especially concerning the tech stack. 
+         The page does not collect any user data, but it is hosted on github pages which will process user IPs in some way. -->
+        <p><strong>Verarbeitung von Daten</strong><br>
+            Auf dieser Website werden keine personenbezogenen Daten gesammelt, gespeichert oder verarbeitet.</p>
+    </main>
+
+    <footer data-component="footer"></footer>
 </body>
-<footer>
-    <!-- footer placeholder -->
-    <div data-component="footer"></div>
-    <!-- -- -->
-</footer>
-
 </html>

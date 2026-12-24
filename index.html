@@ -2,54 +2,44 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta content="width=device-width" name="viewport" user-scalable=0/>
-    <meta name="description" content="Leon Rasner: Full-stack developer & Graphic designer.  I transform concepts into stunning, functional websites. Let's build exiting projects!"> 
-    <link rel="stylesheet" href="/css/style.css?v=3">
-    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
-    <title>Leon Rasner - Development & Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Leon Rasner — Senior Software Engineer in Vienna</title>
+    <meta name="description" content="Leon Rasner, Senior Software Engineer in Vienna. Selected work in software architecture, systems integration and design, alongside personal experiments.">
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/nav.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <script src="/js/script.js" defer></script>
 </head>
-<body class="body1screen">
-    <!-- header placeholder -->
-    <div data-component="header"></div>
-    <!-- -- -->
-    <div class="spacer">
-    </div>
-    <div id="contentCenter">
-        <div id="titleHome">
-
-            <h1>leonrasner.com</h1>
-            <p>Concept -> Design -> Development</p>
-
-        </div>
-        <nav id="selectionHome">
-            <a href="/about/" class="buttonHome noSelect">
-                <h2>ABOUT<br>ME</h2>
-            </a>
-            <a id="buttonPortfolio" onclick="portfolioLocked()" aria-disabled="true" class="buttonHome inactive noSelect">
-                <h2 id="h2Portfolio">PORT-<br>FOLIO</h2>
-            </a>
-            <a href="/projects/" class="buttonHome noSelect">
-                <h2>PRO-<br>JECTS</h2>
-            </a>
+<body class="site-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+        <nav class="pageHeaderNav" aria-label="Main">
+            <a href="/" aria-current="page">Home</a>
+            <a href="/about/">About</a>
+            <a href="/portfolio/">Portfolio</a>
+            <a href="/projects/">Playground</a>
         </nav>
-        <a href="mailto:contact@leonrasner.com" id="intrestedBubble" style="display: none;">
-            <strong>Interested?</strong><br>
-            <span>Get in contact :)</span><br>
-            <strong>contact@leonrasner.com</strong>
-        </a>
-    </div>
-    <div class="spacer">
-    </div>
+    </header>
+
+    <main id="main" class="home">
+        <h1>leonrasner.com</h1>
+        <p><strong>Concept <span>→</span> Design <span>→</span> Development</strong> </p>
+        <p>Senior Software Engineer based in Vienna.</strong> </p>
+
+        <nav class="tiles" aria-label="Explore">
+            <a href="/about/" aria-label="About me"><span>About<br> Me</span></a>
+            <a href="/portfolio/" aria-label="Portfolio"><span><span class="split">Port</span>folio</span></a>
+            <a href="/projects/" aria-label="Playground"><span><span class="split">Play</span>ground</span></a>
+        </nav>
+    </main>
 
     <footer>
-        <!-- footer placeholder -->
-        <div data-component="footer"></div>
-        <!-- -- -->
+        <a href="/">© Leon Rasner</a>
+        <a href="/imprint/">Imprint</a>
+        <a href="/Privacy/">Privacy</a>
     </footer>
 
-    <div id="trackerAccentContainer"></div>
-
-    <script src="/js/script.js?v=3"></script>
-    <script src="/js/components.js"></script>
+    <div class="trail" aria-hidden="true"></div>
 </body>
 </html>

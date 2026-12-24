@@ -3,18 +3,34 @@
   font-family: 'Anonymous Pro';
   font-style: normal;
   font-weight: 400;
-  src: local(''),
-       url('../fonts/anonymous-pro-v21-latin-ext_latin-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
+  font-display: swap;
+  src: url('../fonts/anonymous-pro-v21-latin-ext_latin-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
        url('../fonts/anonymous-pro-v21-latin-ext_latin-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }
+@font-face {
+  font-family: 'Anonymous Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/anonymous-pro-v21-latin-ext_latin-700.woff2') format('woff2'),
+       url('../fonts/anonymous-pro-v21-latin-ext_latin-700.woff') format('woff');
+}
+
 /* press-start-2p-regular - latin-ext_latin */
 @font-face {
   font-family: 'Press Start 2P';
   font-style: normal;
   font-weight: 400;
-  src: local(''),
-       url('../fonts/press-start-2p-v14-latin-ext_latin-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
+  font-display: swap;
+  src: url('../fonts/press-start-2p-v14-latin-ext_latin-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
        url('../fonts/press-start-2p-v14-latin-ext_latin-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+}
+
+:root {
+  --tile: #707070;
+  --accent: #3aad46;
+  --link: #237632;
+  --shadow: 8px 8px var(--accent);
 }
 
 /* TYPE ---------------------------------- */
@@ -42,8 +58,8 @@ p {
   font-size: 1.15rem;
   line-height: 1.4;
 }
-/* PAGES ---------------------------------- */
-body {
+/* Shared layout for the original pages and games */
+body:where(:not(.site-page)) {
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
@@ -58,18 +74,7 @@ body {
 }
 
 .body1screen {
-  overflow-x: hidden;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  align-content: center;
-  align-items: center;
-  justify-content: center;
-  min-width: fit-content;
   height: 100vh;
-  margin: 0;
-  padding: 0;
-  font-family: "Anonymous Pro";
 }
 
 #contentCenter {
@@ -93,13 +98,6 @@ justify-content: center;
   font-size: clamp(min(4.6vw,2.4vh),1.2rem,min(4vw,4vh));
 }
 
-#selectionHome {
-  width: clamp(max(20vh,20vw),MAX(60%,90vh),100%);
-  padding-top: 24px;
-  display: flex;
-  justify-content: space-around;
-}
-
 #selectionProjects {
   width: clamp(max(20vh,20vw),MAX(60%,90vh),100%);
   padding-top: 24px;
@@ -109,11 +107,11 @@ justify-content: center;
 }
 
 .buttonHome {
-  background-color: #707070;
+  background-color: var(--tile);
   width: 30%;
   color: white;
   aspect-ratio: 1/1;
-  box-shadow: 8px 8px 0px #3AAD46;
+  box-shadow: var(--shadow);
   border: none;
   text-align: left;
 }
@@ -126,19 +124,9 @@ justify-content: center;
   font-size: clamp(calc(min(45vh,50vw)*0.05),1.6rem,calc(min(45vh,50vw)*0.1));
 }
 
-.buttonHome.inactive {  
-  background-color: #D9D9D9;
-  box-shadow: 8px 8px 0px #A7A7A7;
-}
-
 .buttonHome:hover {
   background-color: #363636;
   transition: 0.3s;
-}
-
-.buttonHome.inactive:hover {
-  background-color: #D9D9D9;
-  transition: none;
 }
 
 .buttonProject {
@@ -174,24 +162,7 @@ justify-content: center;
   font-size: clamp(min(.90vw,.90vh),1.5rem,min(3.50vw,3.2vh))
 }
 
-a:link { text-decoration: none; }
-a:visited { text-decoration: none; }
-a:hover { text-decoration: none; }
-a:active { text-decoration: none; }
-
-#trackerAccent, #trackerAccent2, #trackerAccent3, #trackerAccent4, #trackerAccent5  {
-  position: absolute;
-  top: 10%;
-  left: 0%;
-  height: 25%;
-  aspect-ratio: 1/1;
-  background-color: #8AE393;
-  opacity: 0.2;
-  border-radius: 50%;
-  z-index: -1;
-  transform:translate(-50%,-50%);
-}
-
+a { text-decoration: none; }
 
 .spacer {
   height: 35vh;
@@ -214,62 +185,55 @@ footer {
   user-select: none; 
 }
 
-.animatedBG {
-  background: rgb(34,193,195);
-  background: linear-gradient(90deg, rgba(34,193,195,1) 0%, rgba(253,187,45,1) 51%, rgba(34,193,195,1) 100%);
-  background-size: 200% auto;
-  animation: shine 0.7s linear infinite;
+/* Static pages allow the document to grow when content needs more space. */
+.site-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  color: #191919;
+  font-family: "Anonymous Pro", monospace;
 }
 
-#intrestedBubble{
-  position: absolute;
-  top: 4rem;
-  right: 1rem;
-  color: white;
-  background: linear-gradient(90deg, rgba(34,193,195,1) 0%, rgba(253,187,45,1) 51%, rgba(34,193,195,1) 100%);
-  background-size: 200% auto;
-  animation: shine 5s linear infinite;
-  padding: 0 .8rem 0 .8rem;
-  /* box-shadow: 8px 8px 0px #3AAD46; */
-  max-height: 0;
-  transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
-  overflow: hidden;
+.site-page h1 {
+  font-weight: 400;
 }
 
-#intrestedBubble.show{
-max-height: 500px;
-transition: max-height 1s ease-in-out, padding 0.5s ease-in-out;
-overflow: hidden;
-padding: .8rem;
-  /* box-shadow: 8px 8px 0px #3AAD46; */
+:is(.portfolio, .notice) a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
-#intrestedBubble.shake{
-  animation: tilt-shaking 0.25s linear infinite;
+:is(.portfolio, .notice) a:hover {
+  color: #164620;
+  text-decoration-thickness: 2px;
 }
-  
 
-@keyframes shine {
-  to {
-    background-position: 200% center;
-  }
+.site-page main a:focus-visible,
+.site-page footer a:focus-visible {
+  outline: 3px solid #185524;
+  outline-offset: 3px;
 }
-@keyframes tilt-shaking {
-  0% { transform: rotate(0deg); }
-  25% { transform: rotate(5deg); }
-  50% { transform: rotate(0eg); }
-  75% { transform: rotate(-5deg); }
-  100% { transform: rotate(0deg); }
+
+.site-page footer {
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 0.75rem 0;
+  font-size: 0.95rem;
+  color: #555;
 }
-/* mobile ------------------------------------------ */
 
-/* @media only screen and (max-width: 900px) {
+.site-page footer a {
+  display: inline-block;
+  padding: 0.75rem 0.55rem;
+  color: inherit;
+}
 
-  #titleHome {
-    margin-top: 45vh;
-  }
-  #selectionHome {
-    padding-left: 8px;
-    padding-right: 16px;
-  }
-} */
+.site-page footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
