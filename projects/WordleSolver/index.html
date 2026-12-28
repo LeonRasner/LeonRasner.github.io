@@ -7,6 +7,7 @@
     <meta name="description" content="A fun coding experiment to help you solve wordle games.">
     <link rel="stylesheet" href="/css/wordleStyle.css?v=3">
     <link rel="stylesheet" href="/css/help.css">
+    <link rel="stylesheet" href="/css/nav.css">
     <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
     <script src="jquery-3.6.3.min.js"></script>
     <script src="data.js"></script>
@@ -19,9 +20,14 @@
     <div id="helpSection">
         <span id="helpBox">help</span>
     </div>
-    <!-- header placeholder -->
-    <div data-component="header"></div>
-    <!-- -- -->
+    <header class="game-header" lang="en">
+        <nav class="pageHeaderNav" aria-label="Main">
+            <a href="/" class="nav">Home</a>
+            <a href="/about/" class="nav">About</a>
+            <a href="/portfolio/" class="nav">Portfolio</a>
+            <a href="/projects/" aria-current="location" class="nav">Playground</a>
+        </nav>
+    </header>
     <header id="headerWordle">
         <!-- <div id="headerLeft" title="help">
             <span id="help">?</span>
@@ -161,13 +167,9 @@
             <button type="button" id="btnAnother">give me another word</button>
         </div>
     </div>
-    <script src="../../js/components.js"></script>
+    <footer>
+        <span lang="en"><a href="/">&copy; Leon Rasner</a> | <a href="/imprint/">Imprint</a> | <a href="/Privacy/">Privacy</a></span>
+    </footer>
 </body>
-
-<footer>
-    <!-- footer placeholder -->
-    <div data-component="footer"></div>
-    <!-- -- -->
-</footer>
 
 </html>

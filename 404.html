@@ -6,17 +6,23 @@
     <meta content="width=device-width" name="viewport" user-scalable=0 />
     <title>404 Snake</title>
     <meta name="description" content="A simple game of snake. Also the 404 Page of my website.">
+    <link rel="stylesheet" href="/css/fonts.css">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/styleImprint.css">
     <link rel="stylesheet" href="/css/404snake.css">
     <script src="/js/404snake.js" defer></script>
+    <link rel="stylesheet" href="/css/nav.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
 </head>
 
 <body id="body" class="body1screen">
-        <!-- header placeholder -->
-        <div data-component="header"></div>
-        <!-- -- -->
+    <header class="game-header" lang="en">
+        <nav class="pageHeaderNav" aria-label="Main">
+            <a href="/" class="nav">Home</a>
+            <a href="/about/" class="nav">About</a>
+            <a href="/portfolio/" class="nav">Portfolio</a>
+            <a href="/projects/" class="nav">Playground</a>
+        </nav>
+    </header>
     <canvas id="snake" width="900" height="900"></canvas>
     <div class="spacer"></div>
         <div id="titleHome">
@@ -33,12 +39,9 @@
             <a href="#" id="StartSnake" class="animate">Or play some 404 SNAKE </br>(press SPACEBAR or touch here)</a>
             </div>
         <div class="spacer"></div>
-        <script src="/js/components.js"></script>
+    <footer>
+        <span lang="en"><a href="/">&copy; Leon Rasner</a> | <a href="/imprint/">Imprint</a> | <a href="/Privacy/">Privacy</a></span>
+    </footer>
 </body>
-<footer>
-    <!-- footer placeholder -->
-    <div data-component="footer"></div>
-    <!-- -- -->
-</footer>
 
 </html>

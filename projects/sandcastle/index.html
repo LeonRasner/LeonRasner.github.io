@@ -3,8 +3,10 @@
     <meta content="width=device-width" name="viewport" user-scalable=0 />
     <title>Sandbox - Leon Rasner</title>
     <meta name="description" content="A pixel-based sandbox game to be creative in.">
+    <link rel="stylesheet" href="/css/fonts.css">
     <link rel="stylesheet" href="/css/style.css">
     <link rel="stylesheet" href="/css/sandcastle.css?v=6">
+    <link rel="stylesheet" href="/css/nav.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
     <link rel="stylesheet" href="/css/help.css">
 
@@ -13,9 +15,14 @@
 <div id="helpSection">
     <span id="helpBox"></span>
 </div>
-<!-- header placeholder -->
-<div data-component="header"></div>
-<!-- -- -->
+<header class="game-header" lang="en">
+    <nav class="pageHeaderNav" aria-label="Main">
+        <a href="/" class="nav">Home</a>
+        <a href="/about/" class="nav">About</a>
+        <a href="/portfolio/" class="nav">Portfolio</a>
+        <a href="/projects/" aria-current="location" class="nav">Playground</a>
+    </nav>
+</header>
 <div id="gameContainer">
     <canvas id="sandCanvas" width="900" height="900"></canvas>
     <div>
@@ -75,10 +82,7 @@
 </div>
 
 <footer>
-    <!-- footer placeholder -->
-    <div data-component="footer"></div>
-    <!-- -- -->
-    <script src="../../js/components.js"></script>
+    <span lang="en"><a href="/">&copy; Leon Rasner</a> | <a href="/imprint/">Imprint</a> | <a href="/Privacy/">Privacy</a></span>
     <script src="/js/sandcastle.js?v=5" defer></script>
     <script src="/js/help.js?v=4"></script>
 </footer>

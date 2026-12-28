@@ -1,10 +1,6 @@
-/* Also used by the game pages, some of which load their own base styles. */
-[data-component="header"] {
+/* Navigation for the standalone experiments and 404 page. */
+.game-header {
   width: 100%;
-}
-
-.headerSticky {
-  z-index: 9999;
 }
 
 .pageHeaderNav {
@@ -23,7 +19,7 @@
 }
 
 /* Keep the original header height in the fixed-size game layouts. */
-[data-component="header"] .nav {
+.game-header .nav {
   padding-block: 0.625rem;
 }
 
@@ -40,18 +36,4 @@
 .pageHeaderNav a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -4px;
-}
-
-.skip-link {
-  position: absolute;
-  top: 0;
-  left: 1rem;
-  transform: translateY(-120%);
-  background: white;
-  padding: 1rem;
-  color: #111;
-}
-
-.skip-link:focus {
-  transform: none;
 }
