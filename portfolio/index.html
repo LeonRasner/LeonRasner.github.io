@@ -1,22 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Selected work — Leon Rasner</title>
-    <meta name="description"
-        content="Software engineering and design projects by Leon Rasner, from ÖBB’s careers platform to a modular virtual exhibition.">
+    <meta name="description" content="Software engineering and UX projects by Leon Rasner, from ÖBB’s careers platform to feedback for programming students, cloud deployments and a virtual exhibition.">
+    <link rel="canonical" href="https://leonrasner.com/portfolio/">
     <link rel="icon" href="/images/favicon.ico">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/nav.css">
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/css/portfolio.css">
+    <script src="/js/portfolio.js" defer></script>
 </head>
-
-<body class="site-page">
+<body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header>
-        <nav class="pageHeaderNav" aria-label="Main">
+    <header class="site-header">
+        <nav aria-label="Main">
             <a href="/">Home</a>
             <a href="/about/">About</a>
             <a href="/portfolio/" aria-current="page">Portfolio</a>
@@ -25,60 +24,241 @@
     </header>
 
     <main id="main" class="portfolio">
-        <h1>Selected work</h1>
-        <!-- TODO: "I’ve included some of my earlier design work here too." is bad. Include concrete mention of 1 or 2 older projects, but not in this dismissive way, keep the focus on engineering/ux.-->
-        <p>I design and build enterprise software, from the APIs that connect applications to the interfaces people use
-            every day. I’ve included some of my earlier design work here too.</p>
+        <header class="folio-head">
+            <div>
+                <h1>Selected work<span class="dot">.</span></h1>
+                <p>I build enterprise software and help teams get it into production. My design background comes in handy when a complex process needs a simple interface.</p>
+            </div>
 
-        <nav class="featured-links" aria-label="Featured projects">
-            <a href="#oebb-jobs">ÖBB Jobs</a>
-            <a href="#wohnmesse">Erste Wohnmesse .digital</a>
-        </nav>
-        <!-- TODO: Maybe rework the illustrations later. There nice, but not quite my design language. -->
-        <ol class="timeline" role="list">
-            <li class="featured" id="oebb-jobs">
-                <time datetime="2026">2026</time>
-                <h2>Jobs.oebb.at</h2> <!-- The upper case Ö looks like lower case in this font ... I decided to go for the url for now -->
-                <img src="/images/portfolio/junction.svg" alt="" width="192" height="144">
-                <div>
-                    <!-- TODO: A bit more focus on the scale and importance of the project. "over 140k applications yearly" https://presse-oebb.at/news-oebb-brechen-mit-140000-bewerbungen-neuen-rekord-sicherheit-und-perspektiven-im-fokus?id=229188&menueid=27024&l=deutsch" -->
-                    <p>As lead developer, I coordinated our engineering, infrastructure and recruiting teams with
-                        external partners. What began as an internal job board grew into a full application process for
-                        both employees and external candidates.</p>
-                    <p>I designed the architecture, integrated the SmartRecruiters API and made the final engineering
-                        decisions. I refined the form and tested the full journey from job listing to submitted
-                        application.</p>
-                    <a href="https://jobfeed.oebb.at/">Visit ÖBB Jobs</a>
-                </div>
-            </li>
+            <nav class="jumps" aria-label="Featured work">
+                <a href="#oebb-jobs">Jobs.oebb.at</a>
+                <a href="#gamicode-feedback">gAmIcode</a>
+                <a href="#cloud-delivery">Cloud delivery</a>
+                <a href="#hr-portal">HR portal</a>
+                <a href="#wohnmesse">Erste Wohnmesse</a>
+                <a href="#more">More work</a>
+            </nav>
+        </header>
 
-            <!-- Stage 4 will fill in the remaining projects by original release year. -->
-            <li id="hr-portal">
-                <time datetime="2023">2023</time>
-                <h2>ÖBB HR portal</h2>
-                <div>
-                    <p>I led the UX redesign of the central internal employee portal for the Austrian Federal Railways used regularly by over 45,000 employees, working directly with HR colleagues on the
-                        interface and Workflows. I also helped modernize the .NET architecture and application behind it.</p>
-                </div>
-            </li>
+        <section>
+            <h2 class="visually-hidden">Featured projects</h2>
+            <ol role="list">
+                <li class="feature" id="oebb-jobs">
+                    <article>
+                        <figure class="scene" aria-label="A train at a mountain station">
+                            <div class="art">
+                                <img alt="" src="/images/portfolio/station.svg" width="256" height="176">
+                                <img class="train" alt="" src="/images/portfolio/train.svg" width="256" height="176">
+                            </div>
+                            <button class="play" data-next="Bring train back" type="button" hidden>Send train</button>
+                        </figure>
+                        <div>
+                            <div class="role"><span class="year"><time datetime="2026">2026</time></span>Lead developer</div>
+                            <h3>Jobs.oebb.at</h3>
+                            <p class="standfirst">I led the engineering work as an internal job board grew into a platform for public applications and employee referrals.</p>
+                            <p class="description">I designed the .NET architecture, integrated the SmartRecruiters API and worked with recruiters to refine the application form. I coordinated end-to-end testing and brought the engineering and infrastructure teams together for launch.</p>
+                            <!-- REVIEW: A public launch outcome or a specific choice you made as the scope grew would add useful evidence here. -->
+                            <div class="refs">
+                                <a href="https://jobfeed.oebb.at/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Visit ÖBB Jobs</a>
+                                <a href="https://presse-oebb.at/news-oebb-brechen-mit-140000-bewerbungen-neuen-rekord-sicherheit-und-perspektiven-im-fokus?id=229188&amp;menueid=27024&amp;l=deutsch" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">140,000 applications in 2025</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
 
-            <li class="featured" id="wohnmesse">
-                <time datetime="2020">2020</time>
-                <h2>Erste Wohnmesse .digital</h2>
-                <!-- TODO: Focus slightly more on the efficient workflow I created when I took charge in a unprecedented situation helping lead a established in-person-convention through covid lockdowns by agressive digitalization. -->
-                <img src="/images/portfolio/stand.svg" alt="" width="192" height="168">
-                <div>
-                    <p>When Erste Wohnmesse moved online, we needed virtual stands for 20 exhibitors. I led UX and
-                        graphic design and coordinated freelancers. Exhibitors could mix and match modules at different
-                        price points or opt for a custom model.</p>
-                    <p>I built a workflow in Unreal Engine 4 for applying exhibitors’ graphics to reusable stand models.
-                        We could adjust a stand and see the result immediately.</p>
-                    <a href="https://enteco.at/projekte/erste-wohnmesse-digital-2020/">View the project at Enteco</a>
-                    <!-- TODO: Maybe link to some of the media coverage instead (or in addition) https://www.diepresse.com/5853982/wohnungen-besichtigen-auf-einer-digitalen-wohnmesse -->
-                    <!-- TODO: Maybe also mention the hybrid events in following years, or give them their own secondary entry. -->
-                </div>
-            </li>
-        </ol>
+                <li class="feature" id="gamicode-feedback">
+                    <article>
+                        <div class="scene">
+                            <div class="art">
+                                <img alt="" src="/images/portfolio/feedback.svg" width="256" height="192" loading="lazy">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="role"><span class="year"><time datetime="2026">2026</time></span>Bachelor’s thesis</div>
+                            <h3>Adaptive feedback in gAmIcode</h3>
+                            <p class="standfirst">I built an evaluator that gives students specific hints when they get stuck on an HTML or CSS exercise.</p>
+                            <p class="description">Across 46,371 attempts by 119 students, the group receiving hints solved more exercises within two attempts. The groups weren’t randomly assigned, so we can’t isolate the effect of the hints.</p>
+                            <!-- REVIEW: Link the public thesis PDF once approved. Use the paper’s DOI when published. -->
+                        </div>
+                    </article>
+                </li>
+
+                <li class="feature" id="cloud-delivery">
+                    <article>
+                        <div class="scene">
+                            <div class="art">
+                                <img alt="" src="/images/portfolio/delivery.svg" width="256" height="192" loading="lazy">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="role"><span class="year"><time datetime="2025">2025</time></span>Engineering &amp; DevOps</div>
+                            <h3>Cloud delivery</h3>
+                            <p class="standfirst">I helped a team used to SVN and Windows servers prepare to deploy Linux containers on SAP BTP Kyma.</p>
+                            <p class="description">I led the move to Git, secured approval for on-premises connections and set up secrets management. The pipeline uses GitHub Actions, Artifactory and Argo CD. The wider rollout is on hold.</p>
+                            <!-- REVIEW: Confirm rollout status and which tooling to name before publication. -->
+                        </div>
+                    </article>
+                </li>
+
+                <li id="hr-portal" class="feature">
+                    <article>
+                        <div class="scene">
+                            <div class="art">
+                                <img src="/images/portfolio/portal.svg" alt="" width="256" height="176" loading="lazy">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="role"><span class="year"><time datetime="2023">2023</time></span>UX lead &amp; software engineer</div>
+                            <h3>ÖBB HR portal</h3>
+                            <p class="standfirst">I led the UX redesign of an employee portal used regularly by more than 45,000 people.</p>
+                            <p class="description">I worked directly with HR colleagues to rethink the interface and the steps employees take to get things done. Alongside the redesign, I helped modernise the portal’s ASP.NET MVC codebase.</p>
+                            <!-- REVIEW: Confirm that the regular-user figure is suitable for publication. -->
+                        </div>
+                    </article>
+                </li>
+
+                <li class="feature" id="wohnmesse">
+                    <article>
+                        <figure class="scene" aria-label="A modular exhibition stand">
+                            <div class="art">
+                                <img alt="" src="/images/portfolio/exhibition.svg" width="256" height="208" loading="lazy">
+                                <img class="showroom" alt="" src="/images/portfolio/showroom.svg" width="256" height="208" loading="lazy">
+                                <img class="lounge" alt="" src="/images/portfolio/lounge.svg" width="256" height="208" loading="lazy">
+                            </div>
+                            <button class="play" data-next="Build showroom" type="button" hidden>Build lounge</button>
+                        </figure>
+                        <div>
+                            <div class="role"><span class="year"><time datetime="2020">2020</time></span>UX &amp; graphic design lead</div>
+                            <h3>Erste Wohnmesse .digital</h3>
+                            <p class="standfirst">I built a modular exhibition system in Unreal Engine 4 so a team of freelancers could turn artwork from 20 exhibitors into virtual stands.</p>
+                            <p class="description">Exhibitors could mix standard layouts and graphics or commission a custom model. When new artwork arrived, we could swap it in and review the result with them in real time.</p>
+                            <!-- REVIEW: Add a turnaround time or typical revision example if you have one. -->
+                            <div class="refs">
+                                <a href="https://enteco.at/projekte/erste-wohnmesse-digital-2020/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Project at Enteco</a>
+                                <a href="https://www.diepresse.com/5853982/wohnungen-besichtigen-auf-einer-digitalen-wohnmesse" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Die Presse</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+            </ol>
+        </section>
+
+        <section class="more" id="more">
+            <h2 class="section-title"><img class="icon" src="/images/icons/folder.svg" width="40" height="40" alt=""><span>More work</span></h2>
+            <ol role="list">
+                <li class="small" id="sap-migration">
+                    <div class="date"><time datetime="2026">2026</time></div>
+                    <article>
+                        <h3>RISE with SAP</h3>
+                        <div>
+                            <p>I support ÖBB’s migration of on-premises SAP systems. Work on HR systems and their integrations is still at an early stage.</p>
+                            <div class="refs">
+                                <a href="https://news.sap.com/germany/2026/10/oebb-erneuert-sap-systeme/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">SAP</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="small" id="gamicode-instructors">
+                    <div class="date"><time datetime="2025">2025</time></div>
+                    <article>
+                        <h3>gAmIcode for instructors</h3>
+                        <div>
+                            <p>Our four-person team built an interface for managing students and course materials.</p>
+                            <div class="refs">
+                                <a href="https://people.hochschule-burgenland.at/server/api/core/bitstreams/5f3c43c5-4e46-40dc-bcce-3eb832dea756/content#page=4" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Project report (PDF)</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="small" id="training-time">
+                    <div class="date"><time datetime="2024">2024</time></div>
+                    <article>
+                        <h3>Training and time recording</h3>
+                        <div>
+                            <p>I added mobile practice test management for railway staff and helped modernise a time recording platform and its mobile app.</p>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="small" id="hr-services">
+                    <div class="date"><span><time datetime="2023">2023</time>–<time datetime="2025">25</time></span></div>
+                    <article>
+                        <h3>Self-service tools and integrations</h3>
+                        <div>
+                            <p>I led delivery on several internal projects, including booking tools, and worked with security and networking teams to integrate SAP HCM and external APIs.</p>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="small" id="hybrid-events">
+                    <div class="date"><span><time datetime="2021">2021</time>–<time datetime="2022">22</time></span></div>
+                    <article>
+                        <h3>From virtual to hybrid events</h3>
+                        <div>
+                            <p>We reused our virtual exhibition system for Raiffeisen ImmoDay. I also worked on hybrid and in-person events.</p>
+                            <div class="refs">
+                                <a href="https://enteco.at/projekte/raiffeisen-immoday-digital/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">ImmoDay</a>
+                                <a href="https://enteco.at/projekte/erste-wohnmesse/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Erste Wohnmesse</a>
+                                <a href="https://enteco.at/projekte/thereal100/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">TheREAL100</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="small" id="fragimmy">
+                    <div class="date"><span><time datetime="2020">2020</time>–<time datetime="2022">22</time></span></div>
+                    <article>
+                        <h3>FragIMMY.at</h3>
+                        <div>
+                            <p>I produced episodes and led motion graphics for a Vienna Economic Chamber series, planning shoots and coordinating freelancers.</p>
+                            <div class="refs">
+                                <a href="https://enteco.at/projekte/fragimmy-videoserie/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Video series</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="small" id="agency-design">
+                    <div class="date"><span><time datetime="2019">2019</time>–<time datetime="2022">22</time></span></div>
+                    <article>
+                        <h3>Design for print and screen</h3>
+                        <div>
+                            <p>I designed visual identities, printed materials and websites for real estate clients at Enteco.</p>
+                            <div class="refs">
+                                <a href="https://enteco.at/projekte/hv13-appm/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">HV13 / APPM</a>
+                                <a href="https://enteco.at/projekte/web-development-fuer-bsc-immobilien/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">BSC Immobilien</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="small" id="illustration">
+                    <div class="date"><time datetime="2019">2019</time></div>
+                    <article>
+                        <h3>Illustrating disability rights</h3>
+                        <div>
+                            <p>I illustrated an easy-to-read German edition of the UN Convention on the Rights of Persons with Disabilities.</p>
+                            <div class="refs">
+                                <a href="https://behindertenrat.at/wp-content/uploads/2025/05/UN-Behindertenrechtskonvention-in-Einfacher-Sprache.pdf#page=2" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Booklet (PDF)</a>
+                            </div>
+                        </div>
+                    </article>
+                </li>
+            </ol>
+        </section>
+
+        <section class="invitation">
+            <h2 class="section-title"><img class="icon" src="/images/icons/gamepad.svg" width="40" height="40" alt="">
+<span>Playground</span></h2>
+            <div>
+                <p>Curious what I build for fun? Try a falling sand simulation or watch a tiny ecosystem evolve.</p>
+                <a class="to-work" href="/projects/">Explore the Playground <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <span id="new-tab" hidden>Opens in a new tab</span>
     </main>
 
     <footer>
@@ -87,5 +267,4 @@
         <a href="/Privacy/">Privacy</a>
     </footer>
 </body>
-
 </html>

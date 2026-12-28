@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="208" viewBox="0 0 128 104" shape-rendering="crispEdges">
+  <!-- A reusable exhibition floor, with two mounting rails. -->
+  <path fill="#d8f6df" d="m8 74 56-28 56 28-56 28z"/>
+  <path fill="#20352e" d="m6 68 58-29 58 29v4l-58 29L6 72z"/>
+  <path fill="#4a8f69" d="m8 69 56 28v2L8 71z"/>
+  <path fill="#336650" d="M64 97l56-28v2L64 99z"/>
+  <path fill="#ebf6e5" d="m8 68 56-28 56 28-56 28z"/>
+  <path stroke="#bad9c0" fill="none" d="m22 61 56 28M36 54l56 28M50 47l56 28M22 75l56-28M36 82l56-28M50 89l56-28"/>
+  <path fill="#62bf73" d="m10 68 54-27 54 27-4 2-50-25-50 25z"/>
+</svg>

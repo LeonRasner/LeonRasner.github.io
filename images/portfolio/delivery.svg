@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="144" viewBox="0 0 128 96">
+  <!-- One build passes through the frame, then joins a stack. -->
+  <defs>
+    <g id="crate" stroke="#20352e" stroke-width="1.6" stroke-linejoin="round">
+      <path fill="#3aad46" d="M0 0v16l16 8 16-8V0Z"/>
+      <path fill="#8ae393" d="M0 0v16l16 8V8Z"/>
+      <path fill="#fff" d="M0 0l16-8 16 8-16 8Z"/>
+      <path d="M8-4 24 4v6M4 10v4m4-2v4m4-2v4" fill="none"/>
+    </g>
+  </defs>
+  <path fill="#d5efdc" d="M4 70 76 34l48 24-72 36Z"/>
+  <g stroke="#20352e" stroke-width="1.6" stroke-linejoin="round">
+    <path fill="#707070" d="M3 63 77 26l45 22v8L48 93 3 71Z"/>
+    <path fill="#fff" d="M3 63 77 26l45 22-74 37Z"/>
+    <path d="M48 85v8"/>
+  </g>
+  <use href="#crate" x="69" y="25"/>
+  <use href="#crate" x="88" y="35"/>
+  <use href="#crate" x="70" y="44"/>
+  <use href="#crate" x="79" y="12"/>
+  <g stroke="#20352e" stroke-width="1.6" stroke-linejoin="round">
+    <path fill="#3aad46" d="M28 52V14l6-3 46 23v38l-6 3-5-3V38L34 21v28Z"/>
+    <path fill="#8ae393" d="M28 52V14l46 23v38l-6-3V40L34 23v32Z"/>
+    <path d="M74 37l6-3"/>
+  </g>
+  <use href="#crate" x="17" y="52"/>
+  <path fill="none" stroke="#237632" stroke-width="3" d="M44 74l18-9m-10-2 10 2-4 8"/>
+</svg>

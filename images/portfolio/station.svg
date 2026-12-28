@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="176" viewBox="0 0 128 88" shape-rendering="crispEdges">
+  <defs>
+    <clipPath id="frame">
+      <path d="M0 24h4v-8h8V8h12V4h16V0h36v4h20v4h12v8h12v8h4v12h4v36h-4v4h-8v4h-12v4H92v4H40v-4H24v-4H12v-4H4v-4H0z"/>
+    </clipPath>
+    <g id="fir">
+      <path fill="#183c35" d="M0 0h2v3h1v2h1v2h1v2H3v1h2v2h1v2h1v2H4v1h2v2h1v2h1v2H2v4H0v-4h-6v-2h1v-2h1v-2h2v-1h-3v-2h1v-2h1v-2h2V9h-2V7h1V5h1V3h1z"/>
+      <path fill="#39845c" d="M0 3h1v5h-3V7h1V5h1zm0 7h1v4h-4v-2h2v-1h1zm-1 6h2v5h-5v-2h2v-1h1z"/>
+    </g>
+    <g id="arch">
+      <path fill="#21423b" d="M0 88V76h1v-3h2v-2h3v-2h8v2h3v2h2v3h1v12z"/>
+      <path fill="#8bc585" d="M3 88V76h1v-2h2v-2h7v1h3v2h2v2h1v11z"/>
+      <path fill="#459564" d="M3 88v-7l7-3 9 4v6z"/>
+      <path fill="#2c694f" d="M3 88v-4l16-6v10z"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <path fill="#c6efdf" d="M0 0h128v88H0z"/>
+    <path fill="#ffe5a0" d="M30 10h8v1h3v2h2v3h1v8h-1v3h-2v2h-3v1h-8v-1h-3v-2h-2v-3h-1v-8h1v-3h2v-2h3z"/>
+    <path fill="#fffdf3" d="M8 22h7v-2h4v-3h9v3h5v2h5v2H8zm58-9h8v-3h8v1h3v2h8v2H66zm27 6h11v1H93zM45 24h7v1h-7z"/>
+    <path fill="#376561" d="M52 11h2v1h2v1h1v-2h3v1h-2v2h-3v-1h-1v-1h-2zm10 6h2v1h2v-1h2v1h-1v1h-4v-1h-1z"/>
+
+    <!-- Snow and the two ridges above the valley. -->
+    <path fill="#73ad9d" d="M0 47 20 28 31 37 40 31 49 37 68 18 80 30 88 23 98 32 107 27 128 44V63H0z"/>
+    <path fill="#588d84" d="m68 18 12 12 8-7 10 9 9-5 21 17v12H88L71 33l2-3zm-48 10 11 9 9-6 9 6-7 7-14-2z"/>
+    <path fill="#fcfff4" d="m9 39 11-11 8 7-5-1-2 2-3-3-4 5-1-2zm44-6 15-15 12 12-6-3-1 4-5-6-6 7 1-5-5 5v-2zm26-2 9-8 9 8-6-2-2 2-2-4-4 3v-2z"/>
+    <path fill="#8fd397" d="M0 35h8v3h9v2h12v4h12v3h16v-3h16v-3h9v-2h8v-4h14v-3h14v-3h10v35H0z"/>
+    <path fill="#5aad73" d="m0 40 30 4 25 9 38-5 35-12v32H0z"/>
+    <path fill="#d2ed9a" d="m14 50 42 1 32-6-7 6-32 6-35-3z"/>
+    <use href="#fir" x="6" y="34"/>
+    <use href="#fir" x="16" y="40"/>
+    <use href="#fir" x="123" y="34"/>
+
+    <!-- Platform, waiting room, timetable and clock. -->
+    <path fill="#254639" d="M72 41h42v18H72z"/>
+    <path fill="#f3f5d6" d="M74 43h38v15H74z"/>
+    <path fill="#397156" d="M79 47h12v8H79zm16 0h6v11h-6zm9 0h5v8h-5z"/>
+    <path fill="#b9e8d0" d="M80 48h4v6h-4zm6 0h4v6h-4zm10 0h4v4h-4zm9 0h3v6h-3z"/>
+    <path fill="#173931" d="M64 42h5v-3h7v-3h31v3h7v3h5v3H64z"/>
+    <path fill="#39a652" d="M69 42h5v-2h6v-2h26v2h5v2h4v1H69z"/>
+    <path fill="#20352e" d="M90 30h2v9h-2zM87 23h8v1h2v2h1v7h-1v2h-2v1h-8v-1h-2v-2h-1v-7h1v-2h2z"/>
+    <path fill="#fffef0" d="M88 25h6v1h1v1h1v5h-1v1h-1v1h-6v-1h-1v-1h-1v-5h1v-1h1z"/>
+    <path fill="#20352e" d="M90 26h1v4h4v1h-5zM30 48h14v7H30zm6 7h2v4h-2zm13 0h14v2H49zm1 2h2v2h-2zm10 0h2v2h-2z"/>
+    <path fill="#c6efdf" d="M32 50h10v1H32zm0 2h7v1h-7z"/>
+    <path fill="#3ba84e" d="M51 47h4v1h1v2h-5zM50 51h5v4h-6v-3h1z"/>
+    <path fill="#20352e" d="M52 49h3v2h-3zm2 5h4v5h-2v-3h-2zm8-1h5v6h-5z"/>
+    <path fill="#fece68" d="M63 54h3v4h-3z"/>
+
+    <!-- Masonry and track. -->
+    <path fill="#20352e" d="M0 58h128v30H0z"/>
+    <path fill="#e1edd6" d="M0 59h128v2H0z"/>
+    <path fill="#869e8b" d="M0 63h128v2H0zM0 67h128v21H0z"/>
+    <path fill="#d9e8cd" d="M0 67h128v1H0zm18 4h6v1h-6zm31 2h7v1h-7zm4 4h5v1h-5zm22-6h5v1h-5zm4 4h6v1h-6zm-4 5h5v1h-5zm27-8h5v1h-5z"/>
+    <use href="#arch" x="-4"/><use href="#arch" x="23"/><use href="#arch" x="50"/><use href="#arch" x="77"/><use href="#arch" x="104"/>
+    <use href="#fir" x="7" y="62"/><use href="#fir" x="118" y="66"/>
+    <path fill="#20352e" d="M10 41h3v18h-3zM8 35h7v13H8z"/>
+    <path fill="#ffc863" d="M10 37h3v3h-3z"/>
+    <path fill="#54857a" d="M10 43h3v3h-3z"/>
+  </g>
+</svg>
