@@ -1,295 +1,182 @@
-var currentRow = 1;
-var lastClicked = "cell-1-1";
-var lastClickedTemp;
-var currentRec = getRandomWord();
-var autofill = false;
+const rows = [...document.querySelectorAll('#inputContainer .row')];
+const keyboard = document.getElementById('keyboardContainer');
+const autofill = document.getElementById('autofillSwitch');
+const ranked = document.getElementById('tryhardSwitch');
+const another = document.getElementById('btnAnother');
+const hint = document.getElementById('hint');
+const output = document.getElementById('output');
+const blurb = document.getElementById('recBlurb');
+const colors = ['clickableResultNo', 'clickableResultAlmost', 'clickableResultYes'];
+const descriptions = ['absent', 'wrong position', 'correct'];
 
-$(document).ready(function () {
-    //TODO: i won button
+let candidates = words;
+let rowIndex = 0;
+let column = 0;
+let phase = 'typing';
+let clues = [];
+let suggestion;
 
-    //Asign 5 letter word as Recomendation
-    currentRec = querryWords(null);
-    $("#output").text(currentRec);
-
-    //Enable easy mode by default
-    $("#tryhardSwitch").click();
-
-    //Show Initial help
-    defineHelpBox('helpBox');
-    moveHelpBox("cell-1-1", "Enter the same word as in your current wordle game, or try the suggestion below.");
-
-    //Select container by click
-    $("#inputContainer").on('click', '.clickable', function (e) {
-        if (lastClicked != null) { $(`#${lastClicked}`).removeClass("selected") }
-        lastClicked = e.target.id;
-        if ($(e.target).hasClass("clickable")) { $(`#${lastClicked}`).addClass("selected"); }
-    });
-
-    //Virtual Keyboard
-    $(".key").click(function (el) {
-        let key = $(this).attr("data-key");
-        if (key.match(/[a-z]/i) && lastClicked !== null) {
-            $(`#${lastClicked}`).text(key);
-            selectNext();
-        };
-        checkRowSelected();
-    })
-
-    //Real Keypress
-    $(document).keyup(function (e) {
-        //Input Letter
-        if (e.which > 64 && e.which < 91) {
-            let key = e.key.toUpperCase();
-            if (key.match(/[a-z]/i) && lastClicked !== null) {
-                $(`#${lastClicked}`).text(key);
-                selectNext();
-            };
-            checkRowSelected();
-        //Enter
-        } else if (e.which == 13 && checkRowSelectedALT()) {
-            enterWord();
-        } else if (e.which == 13 && checkClickableNext()) {
-            finishRow();
-        //Backspace
-        } else if (e.which == 8) {
-            //Delete Cell content & selct previous cell
-            selectPrevious()
-            checkRowSelected()
-        }
-    });
-    
-    //Button Press (Enter)
-    $("#inputContainer").on('click', `.btnClickable`, function (e) {
-        enterWord();
-    });
-
-    //Virtual keybaord Enter
-    $("#keyboardContainer").on('click', `#enterKey`, function (e) {
-        if (checkRowSelectedALT()) {
-            enterWord();
-        } else if (checkClickableNext()) {
-            finishRow();
-        }
-    });
-
-    //Virtual keybaord Backspace
-    $("#keyboardContainer").on('click', `#backspaceKey`, function (e) {
-        selectPrevious()
-        checkRowSelected()
-    });
-
-    $("#inputContainer").on('click', `.btnClickableNext`, function (e) {
-        finishRow();
-    });
-     
-    //Listen for btnAnother
-    $("#outputContainer").on('click', '#btnAnother', function (e) {
-    if ($(".btnClickableNext").length == 0 && $(".btnWait").length == 0) {
-        anotherRec();
-        
-    }
-});
-});
-
-//Listen for autofill mode
-document.addEventListener('DOMContentLoaded', function () {
-    var checkbox = document.querySelector('input[type="checkbox"]#autofillSwitch');
-    checkbox.addEventListener('change', function () {
-      if (checkbox.checked) {
-        //autofill turned on
-        autofill = true;
-        autofillRec(currentRec);
-      } else {
-        //autofill turned off
-        autofill = false;
-      }
-    });
-  });
-
-//Listen for btnAnother
-document.addEventListener('DOMContentLoaded', function () {
-    var button = document.querySelector('button[type="button"]#btnAnother');
-    button.addEventListener('click', function () {
-        if ($(".btnClickableNext").length == 0 && $(".btnWait").length == 0) {
-            anotherRec();
-            if(autofill) {
-                autofillRec(currentRec);
-            }
-        }
-    });
-  });
-
-function inputResults() {
-    for (let i = 1; i < 6; i++) {
-        $(`#cell-${i}-${currentRow}`).addClass("clickableResult");
-        $(`#cell-${i}-${currentRow}`).addClass("clickableResultEmpty");
-    }
-    let lettersInput = 0;
-    $("#inputContainer").on('click', '.clickableResult', function (e) {
-        let target = e.target;
-        if ($(target).hasClass("clickableResultEmpty")) {
-            $(target).removeClass("clickableResultEmpty")
-            $(target).addClass("clickableResultNo")
-            lettersInput = lettersInput + 1;
-        } else if ($(target).hasClass("clickableResultNo")) {
-            $(target).removeClass("clickableResultNo")
-            $(target).addClass("clickableResultAlmost")
-        } else if ($(target).hasClass("clickableResultAlmost")) {
-            $(target).removeClass("clickableResultAlmost")
-            $(target).addClass("clickableResultYes")
-        } else {
-            $(target).removeClass("clickableResultYes")
-            $(target).addClass("clickableResultNo")
-        }
-        if (lettersInput > 4) {
-            $(`#btnRow${currentRow}`).removeClass("btnWait");
-            $(`#btnRow${currentRow}`).addClass("btnClickableNext");
-            //Help 4
-            moveHelpBox(`cell-1-${currentRow}`, "When you're done, press ENTER to update the suggestion");
-            lettersInput = 0;
-        }
-    });
-
+function activeCells() {
+    return [...rows[rowIndex].querySelectorAll('.cell')];
 }
 
-function buildResultArray() {
-    let result = [];
-    for (let i = 1; i < 6; i++) {
-        if ($(`#cell-${i}-${currentRow}`).hasClass("clickableResultNo")) {
-            result.push([$(`#cell-${i}-${currentRow}`).text(), 0]);
-        } else if ($(`#cell-${i}-${currentRow}`).hasClass("clickableResultAlmost")) {
-            result.push([$(`#cell-${i}-${currentRow}`).text(), 1]);
-        } else if ($(`#cell-${i}-${currentRow}`).hasClass("clickableResultYes")) {
-            result.push([$(`#cell-${i}-${currentRow}`).text(), 2]);
-        }
-    }
-    return result;
-}
-
-//Itterates lastSelected & selected one to the rigth or, if at last letter, to first letter of next row.
-function selectNext() {
-    if (lastClicked.slice(5, 6) != "5") {
-        $(`#${lastClicked}`).removeClass("selected")
-        lastClicked = lastClicked.slice(0, 5) + (parseInt(lastClicked.slice(5, 6)) + 1) + lastClicked.slice(6, 8);
-        $(`#${lastClicked}`).addClass("selected");
-    }
-}
-
-//Itterates lastSelected & selected one to the left except if first letter & deletes last typed letter.
-function selectPrevious() {
-    if (lastClicked.slice(5, 6) == "5" && $(`#${lastClicked}`).text() != "") {
-        $(`#${lastClicked}`).text("");
-    }
-    else if (lastClicked.slice(5, 6) != "1") {
-        $(`#${lastClicked}`).removeClass("selected")
-        lastClicked = lastClicked.slice(0, 5) + (parseInt(lastClicked.slice(5, 6)) - 1) + lastClicked.slice(6, 8);
-        $(`#${lastClicked}`).addClass("selected");
-        $(`#${lastClicked}`).text("");
-    }
-}
-
-function selectNextline() {
-    lastClicked = lastClickedTemp.slice(0, 5) + "1" + lastClickedTemp.slice(6, 7) + (parseInt(lastClickedTemp.slice(7, 8)) + 1);
-    $(`#${lastClicked}`).addClass("selected");
-} 
-
-function enterWord() {
-    if (checkBtnClickable()) {
-        $(`#btnRow${currentRow}`).removeClass("btnClickable")
-        //lock previous row
-        for (let i = 1; i < 6; i++) {
-            $(`.selected`).removeClass("selected")
-            $(`#cell-${i}-${currentRow}`).removeClass("clickable");
-        }
-        if (lastClicked != null) { lastClickedTemp = lastClicked };
-        lastClicked = null;
-        $(`#btnRow${currentRow}`).addClass("btnWait")
-        //Help 3
-        moveHelpBox(`cell-1-${currentRow}`, "Now choose the right and wrong letters by clicking on them multiple times.");
-        //Input Results & Unlock .btnClickableNext
-        inputResults()
-    }
-}
-
-function finishRow () {
-    //Lock result inputs
-    $("#inputContainer").off('click', '.clickableResult');
-    for (let i = 1; i < 6; i++) {
-        $(`#cell-${i}-${currentRow}`).removeClass("clickableResult");
-    }
-    //Querry Result
-    currentRec = querryWords(buildResultArray());
-
-    //Rewrite recomendation
-    $("#output").text(currentRec);
-    writeCertainty();
-
-    //Lock Button
-    $(`#btnRow${currentRow}`).removeClass("btnClickableNext");
-    //unlock next row
-    currentRow = currentRow + 1;
-    for (let i = 1; i < 6; i++) {
-        $(`#cell-${i}-${currentRow}`).addClass("clickable");
-    }
-    //Autofill Result
-    if(autofill) {
-        autofillRec(currentRec);
-    }
-    selectNextline();
-    //Help 5
-    moveHelpBox(`cell-1-${currentRow}`, "Enter the word suggested below, or try something else.");
-}
-
-function anotherRec() {
-        //push currrent rec to back of list
-        pushWordToBack ();
-        //give new rec
-        currentRec = querryWords(null);
-        //Rewrite recomendation
-        $("#output").text(currentRec);
-        //Rewrite blurb
-        writeCertainty();
-}
-
-function autofillRec(recomendation) {
-    for (let i = 0; i < 5; i++) {
-        $(`#cell-${i+1}-${currentRow}`).text(recomendation[i].toUpperCase());
-    }
-    $(`#btnRow${currentRow}`).removeClass("btnWait");
-    $(`#btnRow${currentRow}`).removeClass("btnClickableNext");
-    $(`#btnRow${currentRow}`).addClass("btnClickable");
-}
-
-function checkRowSelected() {
-    if ($(".clickable:empty").length == 0 && $(".btnClickableNext").length == 0 && $(".btnWait").length == 0 ) {
-        $(`#btnRow${currentRow}`).addClass("btnClickable");
-        //Help 2
-        moveHelpBox(`cell-1-${currentRow}`, "Press ENTER to lock in your word");
-        return true;
+function suggest(skipCurrent = false) {
+    if (ranked.checked) {
+        const next = skipCurrent ? candidates.indexOf(suggestion) + 1 : 0;
+        suggestion = candidates[next % candidates.length];
     } else {
-        $(`#btnRow${currentRow}`).removeClass("btnClickable");
-        return false;
+        const choices = skipCurrent ? candidates.filter(word => word !== suggestion) : candidates;
+        suggestion = choices[Math.floor(Math.random() * choices.length)];
     }
-};
-
-function checkRowSelectedALT() {
-    if ($(".clickable:empty").length == 0 && $(".btnClickableNext").length == 0) {
-        return true;
-    } else return false;
-};
-
-function checkClickableNext() {
-    if ($(".btnClickableNext").length != 0) {
-        return true;
-    } else return false;
-};
-
-function checkBtnClickable () {
-    if ($(".btnClickable").length != 0) return true;
-    else return false;
+    output.textContent = suggestion;
+    const percent = Math.round(100000 / candidates.length) / 1000;
+    blurb.textContent = ranked.checked && rowIndex === 0
+        ? "I'm sure you should try" : "I'm " + percent + "% sure you should try";
+    if (autofill.checked) fillSuggestion();
 }
 
-function highlightCorrectLetters() {
-    
+function fillSuggestion() {
+    activeCells().forEach((cell, i) => { cell.textContent = suggestion[i].toUpperCase(); });
+    column = 4;
 }
-  
+
+function renderRow() {
+    const cells = activeCells();
+    const typing = phase === 'typing';
+    const ready = typing ? cells.every(cell => cell.textContent) : !clues.includes(-1);
+    const enter = rows[rowIndex].querySelector('.btnRow');
+    enter.disabled = !ready;
+    enter.className = 'btnRow';
+    if (typing && ready) enter.classList.add('btnClickable');
+    if (!typing) enter.classList.add(ready ? 'btnClickableNext' : 'btnWait');
+
+    cells.forEach((cell, i) => {
+        const color = clues[i];
+        cell.disabled = false;
+        cell.className = 'cell clickable';
+        cell.classList.toggle('selected', typing && i === column);
+        if (!typing && color >= 0) cell.classList.add(colors[color]);
+        const label = cell.textContent || 'empty';
+        cell.setAttribute('aria-label', 'Row ' + (rowIndex + 1) + ', letter ' + (i + 1) + ', ' + label +
+            (typing ? '' : ', ' + (descriptions[color] || 'choose color')));
+    });
+    another.disabled = !typing || candidates.length < 2;
+    if (typing) {
+        hint.textContent = ready ? 'Press Enter to mark the colors.' : 'Enter your guess or use the suggestion below.';
+    } else {
+        hint.textContent = ready ? 'Press Enter to confirm. Backspace edits the word.'
+            : 'Tap each letter to cycle through gray, yellow and green.';
+    }
+}
+
+function confirmRow() {
+    const cells = activeCells();
+    if (phase === 'typing') {
+        if (cells.some(cell => !cell.textContent)) return;
+        phase = 'marking';
+        clues = Array(5).fill(-1);
+        renderRow();
+        return;
+    }
+    if (clues.includes(-1)) return;
+
+    const guess = cells.map(cell => cell.textContent).join('').toLowerCase();
+    const solved = clues.every(color => color === 2);
+    const matches = candidates.filter(word => matchesClues(word, guess, clues));
+    if (!solved && !matches.length) {
+        hint.textContent = 'No match. Adjust the colors or use Backspace to edit the word.';
+        return;
+    }
+
+    for (const cell of cells) {
+        cell.disabled = true;
+        cell.classList.remove('clickable');
+    }
+    rows[rowIndex].querySelector('.btnRow').className = 'btnRow';
+    if (solved || rowIndex === rows.length - 1) {
+        phase = 'finished';
+        hint.textContent = solved ? 'Solved!' : 'All six guesses used.';
+        blurb.textContent = solved ? 'You found the word' : 'One possible answer';
+        output.textContent = solved ? guess : matches[0];
+        another.disabled = false;
+        another.textContent = 'Start over';
+        keyboard.querySelectorAll('button').forEach(button => { button.disabled = true; });
+        autofill.disabled = ranked.disabled = true;
+        return;
+    }
+
+    candidates = matches;
+    rowIndex++;
+    column = 0;
+    phase = 'typing';
+    suggest();
+    renderRow();
+}
+
+function handleKey(key) {
+    if (phase === 'finished') return;
+    if (key === 'Enter') return confirmRow();
+    const cells = activeCells();
+    if (key === 'Backspace') {
+        if (phase === 'marking') {
+            phase = 'typing';
+            column = 4;
+        } else {
+            if (!cells[column].textContent) column = Math.max(0, column - 1);
+            cells[column].textContent = '';
+        }
+    } else if (phase === 'typing' && /^[a-z]$/i.test(key)) {
+        cells[column].textContent = key.toUpperCase();
+        column = Math.min(4, column + 1);
+    } else return;
+    renderRow();
+}
+
+rows.forEach((row, i) => {
+    row.querySelector('.btnRow').addEventListener('click', confirmRow);
+    row.querySelectorAll('.cell').forEach((cell, index) => {
+        cell.setAttribute('aria-label', 'Row ' + (i + 1) + ', letter ' + (index + 1) + ', empty');
+        cell.addEventListener('click', () => {
+            if (phase === 'typing') column = index;
+            else clues[index] = (clues[index] + 1) % 3;
+            renderRow();
+        });
+    });
+});
+
+// A pointer click must not redirect the next physical Enter to that same
+// key or tile. Keep normal activation for buttons reached with Tab.
+document.querySelector('.content').addEventListener('click', event => {
+    if (event.detail > 0) event.target.closest('button')?.blur();
+});
+
+document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing || phase === 'finished') return;
+    if (event.key === 'Enter' && event.target.matches('a, button')) return;
+    if (!/^[a-z]$/i.test(event.key) && !['Enter', 'Backspace'].includes(event.key)) return;
+    event.preventDefault();
+    if (!event.repeat || event.key === 'Backspace') handleKey(event.key);
+});
+keyboard.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => handleKey(button.dataset.key));
+});
+autofill.addEventListener('change', () => {
+    if (phase === 'typing' && autofill.checked) {
+        fillSuggestion();
+        renderRow();
+    }
+});
+ranked.addEventListener('change', () => {
+    if (phase === 'typing') {
+        suggest();
+        renderRow();
+    }
+});
+another.addEventListener('click', () => {
+    if (phase === 'finished') return location.reload();
+    suggest(true);
+    renderRow();
+});
+
+suggest();
+renderRow();

@@ -109,6 +109,7 @@ main + footer {
   width: min(100% - 6px, 53rem);
 }
 .games a {
+  min-width: 0;
   background: #222;
   font-size: min(2.56vw, 1.46rem);
 }
@@ -127,10 +128,11 @@ main + footer {
 }
 .games a > span {
   align-self: center;
-  padding-left: 9%;
+  padding-inline: 9% 4%;
+  overflow-wrap: anywhere;
   text-shadow: 2px 2px #151914;
 }
-.games a:first-child > span {
+.games .title-top > span {
   align-self: start;
   margin-top: 16%;
 }
@@ -152,7 +154,7 @@ main + footer {
   }
   .games {
     width: min(98% - 7px, 25rem);
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(1.15rem, 6vw, 1.6rem);
     margin-top: 2rem;
   }
@@ -225,7 +227,7 @@ main + footer {
     margin-top: 1.2rem;
     gap: 1.15rem;
     width: min(100%, 36rem);
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .games a {
     font-size: min(2.3vw, 1rem);

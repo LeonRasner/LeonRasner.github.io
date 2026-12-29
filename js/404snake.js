@@ -46,61 +46,30 @@ appleImage.src = '/images/Apple2.png';
 const snakeImage = new Image();
 snakeImage.src = '/images/SnakePart2.png';
 
-//Listen for start Game
-document.getElementById('StartSnake').addEventListener('click', evt => {
-    if (!gameRunning) {
-        startGame();
-    } else {
-        endGame(snakeLength);
-    }
-});
-
-document.addEventListener('keyup', evt => {
-    if (evt.code === "Space" && !gameRunning) {
-        startGame();
-    }
-});
-
-//Keyboard inputs
+const startButton = document.getElementById('StartSnake');
+startButton.addEventListener('click', startGame);
 document.body.addEventListener('keydown', keyDown);
 
-//Mobile Inputs
-let touchstartX = 0;
-let touchendX = 0;
-let touchstartY = 0;
-let touchendY = 0;
+// Allow swipes across the play area without consuming navigation or footer taps.
+let swipeStart = null;
+document.addEventListener('touchstart', event => {
+    swipeStart = null;
+    if (!gameRunning || event.touches.length !== 1 || event.target.closest('a, button')) return;
+    swipeStart = event.touches[0];
+}, { passive: true });
 
-document.addEventListener('touchstart', e => {
-    if (!gameRunning) return;
-
-    if (e.cancelable) {
-        e.preventDefault();
-    }
-
-    touchstartX = e.changedTouches[0].screenX;
-    touchstartY = e.changedTouches[0].screenY;
+document.addEventListener('touchmove', event => {
+    if (swipeStart && event.cancelable) event.preventDefault();
 }, { passive: false });
 
-document.addEventListener('touchmove', e => {
-    if (!gameRunning) return;
-
-    if (e.cancelable) {
-        e.preventDefault();
+document.addEventListener('touchcancel', () => { swipeStart = null; });
+document.addEventListener('touchend', event => {
+    const end = event.changedTouches[0];
+    if (swipeStart && end.identifier === swipeStart.identifier && gameRunning) {
+        checkDirection(end.clientX - swipeStart.clientX, end.clientY - swipeStart.clientY);
     }
-}, { passive: false });
-
-document.addEventListener('touchend', e => {
-    if (!gameRunning) return;
-
-    if (e.cancelable) {
-        e.preventDefault();
-    }
-
-    touchendX = e.changedTouches[0].screenX;
-    touchendY = e.changedTouches[0].screenY;
-
-    checkDirection();
-}, { passive: false });
+    swipeStart = null;
+});
 
 //Initialize Game
 function startGame() {
@@ -112,9 +81,8 @@ function startGame() {
 
     //Change text
     document.getElementById("404p").style.display = "";
-    document.getElementById("404p").innerText = "Use Arrow-Keys or Swipe to move";
-    document.getElementById("404a").innerText = "";
-    document.getElementById("StartSnake").innerText = "";
+    document.getElementById("404p").innerText = "Use arrow keys or swipe to move";
+    startButton.blur();
     document.getElementById("StartSnake").classList.remove("animate");
     document.getElementById("404h1").classList.add("animate");
     document.getElementById("404h1").style.color = "";
@@ -265,7 +233,7 @@ function drawSnake() {
     //Loop through Snake bits
     for (let i = 0; i < snakeBits.length; i++) {
         const currentBit = snakeBits[i];
-        if (snakeImage.complete) {
+        if (snakeImage.naturalWidth) {
             ctx.drawImage(
                 snakeImage,
                 currentBit.xPos * tileSize,
@@ -291,7 +259,7 @@ function drawSnake() {
 }
 
 function drawApple() {
-    if (appleImage.complete) {
+    if (appleImage.naturalWidth) {
         ctx.drawImage(
             appleImage,
             appleX * tileSize,
@@ -321,6 +289,14 @@ function drawApple() {
 }
 
 function keyDown(event) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.code === 'Space') {
+        event.preventDefault();
+        if (!gameRunning && !event.repeat) startGame();
+        return;
+    }
+    if (!gameRunning) return;
+
     const directions = {
         ArrowUp: { x: 0, y: -1 },
         KeyW: { x: 0, y: -1 },
@@ -382,10 +358,7 @@ function applyQueuedDirection() {
 }
 
 //Mobile Controls
-function checkDirection() {
-    const dx = touchendX - touchstartX;
-    const dy = touchendY - touchstartY;
-
+function checkDirection(dx, dy) {
     const minimumSwipeDistance = 24;
 
     if (
@@ -472,7 +445,7 @@ function endGame(score) {
     }
 
     document.getElementById("404p").innerText = "Game Over";
-    document.getElementById("404a").innerText = "Go back to Homepage";
+    swipeStart = null;
     document.getElementById("StartSnake").innerText = "Or Play again!";
     document.getElementById("StartSnake").classList.add("animate");
     document.getElementById("404h1").classList.remove("animate");

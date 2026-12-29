@@ -6,7 +6,28 @@ canvas {
     height: min(100vw,90vh);
     background-color: #ffffff;
 }
+body.body1screen {
+    min-width: 0;
+    height: 100dvh;
+}
+#titleHome h2 {
+    font-size: min(1.3rem, 6vw);
+    line-height: 1.3;
+    color: #6c6c6c;
+}
+#sectionImprint {
+    gap: clamp(1rem, 6vh, 3.5rem);
+    text-align: center;
+}
+#sectionImprint strong {
+    min-height: 1.25rem;
+}
 #StartSnake {
+    background-color: transparent;
+    min-height: 2.75rem;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
     font-weight: 600;
     font-size: large;
     text-align: center;
@@ -20,9 +41,8 @@ canvas {
         #f710ff 80%
         );
     background-size: 200% auto;
-    color: #000;
     background-clip: text;
-    text-fill-color: transparent;
+    color: transparent;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     
@@ -43,11 +63,88 @@ canvas {
 
   }
 
-  .playing {
-    background-color: #dcdcdc;
-  }
   @keyframes shine {
     to {
       background-position: 200% center;
     }
   }
+/* Keep the changing HTTP status visible without covering playable tiles. */
+.playing {
+    background-color: #dcdcdc;
+    display: grid;
+    grid-template-rows: auto 1fr auto 1fr auto;
+    justify-items: center;
+    user-select: none;
+}
+.playing .spacer,
+.playing #sectionImprint a,
+.playing #StartSnake {
+    display: none;
+}
+.playing #titleHome {
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    padding: .3rem;
+}
+.playing #titleHome h1 {
+    font-size: 2rem;
+    margin: 0;
+}
+.playing #titleHome h2 {
+    font-size: clamp(.65rem, 2.4vw, 1rem);
+    color: #454545;
+    margin: 0;
+}
+.playing canvas {
+    position: static;
+    z-index: auto;
+    grid-row: 3;
+    width: min(100vw, 100vh - 9rem);
+    width: min(100vw, 100dvh - 9rem);
+    height: auto;
+    touch-action: none;
+}
+.playing #sectionImprint {
+    padding-top: 0;
+}
+.playing footer {
+    padding: .5rem 0;
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+    body:not(.playing) #sectionImprint {
+        padding-top: 0;
+        gap: .75rem;
+    }
+    .playing {
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto 1fr 1fr auto;
+    }
+    .playing .game-header {
+        grid-column: 1 / -1;
+    }
+    .playing canvas {
+        grid-area: 2 / 2 / 5 / 3;
+        width: min(55vw, 100vh - 3rem);
+        width: min(55vw, 100dvh - 3rem);
+    }
+    .playing #titleHome {
+        flex-direction: column;
+        max-width: 90%;
+    }
+    .playing #titleHome h2 {
+        font-size: .75rem;
+        overflow-wrap: anywhere;
+    }
+    .playing footer {
+        font-size: .85rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .animate, .animateWin {
+        animation: none;
+    }
+}
