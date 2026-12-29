@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="264" viewBox="0 0 128 88" shape-rendering="crispEdges">
+  <!-- Application sheet -->
+  <path fill="#b3e1c0" d="M8 19h85v7h16v13h10v32h-7v9H19v-8H6V26h2z"/>
+  <path fill="#163b31" d="M20 5h47v4h5v5h5v5h5v57H17v-3h-4V10h3V7h4z"/>
+  <path fill="#fcfff6" d="M20 9h43v17h15v46H20v-3h-3V12h3z"/>
+  <path fill="#88d5a5" d="M67 11v11h10v-2h-4v-4h-4v-5zM22 16h23v23H22z"/>
+  <path fill="#347558" d="M50 20h10v4H50zm0 9h21v4H50zM23 45h34v4H23zm0 8h20v4H23zm0 8h14v4H23z"/>
+  <!-- Applicant -->
+  <path fill="#163b31" d="M30 19h8v2h2v10h-3v2h4v2h2v4H24v-4h3v-2h3v-2h-3V21h3z"/>
+  <path fill="#ffd6a0" d="M34 23h3v6h-2v2h-4v-2h-2v-3h5z"/>
+  <path fill="#46b85f" d="M27 36h4v-2h4v2h5v3H27z"/>
+  <!-- Briefcase, brass clasps and a locomotive emblem -->
+  <path fill="#163b31" d="M67 35h26v3h4v8h14v3h4v28h-4v4H49v-4h-4V49h4v-3h14v-8h4z"/>
+  <path fill="#347558" d="M68 39h24v7H68zM49 53h62v21h-3v3H52v-3h-3z"/>
+  <path fill="#fcfff6" d="M72 42h16v4H72z"/>
+  <path fill="#46b85f" d="M52 50h56v3h3v7H49v-7h3zM53 63h54v11H53z"/>
+  <path fill="#88d5a5" d="M52 50h56v3H52z"/>
+  <path fill="#163b31" d="M49 59h62v3H49zm7-3h11v10H56zm37 0h11v10H93z"/>
+  <path fill="#ffcc5e" d="M59 59h5v4h-5zm37 0h5v4h-5z"/>
+  <path fill="#fcfff6" fill-rule="evenodd" d="M70 63h6v2h-2v2h7v-2h-1v-2h11v2h-1v6H69v-4h3v-2h-2zM83 65h5v4h-5z"/>
+  <path fill="#fcfff6" d="M71 72h3v1h1v2h-1v1h-3v-1h-1v-2h1zm7 0h3v1h1v2h-1v1h-3v-1h-1v-2h1zm7 0h3v1h1v2h-1v1h-3v-1h-1v-2h1z"/>
+  <path fill="#46b85f" d="M99 13h4v5h5v4h-5v5h-4v-5h-5v-4h5zM87 28h4v4h-4z"/>
+</svg>

@@ -62,17 +62,15 @@
   padding-block: 0.3rem;
 }
 
-/* Only the train and exhibition scenes have controls. */
 .scene {
-  margin: 0;
   position: relative;
   display: grid;
-  justify-items: center;
-  align-content: center;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
   align-self: stretch;
   min-height: 21rem;
   background: #eff7eb;
-  padding: 2.2rem 1.5rem 1.6rem;
+  padding: 1.5rem;
 }
 .scene::before,
 .scene::after {
@@ -104,77 +102,10 @@
 #wohnmesse .scene {
   background: #eff4ed;
 }
-.art {
-  width: min(100%, 26rem);
-  display: grid;
-  overflow: hidden;
-}
-.art img {
-  width: 100%;
-  height: auto;
-  grid-area: 1/1;
+.scene img {
   display: block;
-}
-#gamicode-feedback .art,
-#cloud-delivery .art {
-  width: min(80%, 22rem);
-}
-#wohnmesse .art {
-  width: min(86%, 23rem);
-}
-.play {
-  color: var(--green);
-  background: transparent;
-  padding: 0.65rem 0.8rem;
-  border: none;
-  min-height: 44px;
-}
-.play::before {
-  content: "";
-  display: inline-block;
-  margin-right: 0.6rem;
-  border: 0.32rem solid transparent;
-  border-left: 0.5rem solid;
-  border-right: 0;
-}
-.play::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-.play:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.alternate .train {
-  transform: translateX(-100%);
-}
-.lounge,
-.alternate .showroom {
-  opacity: 0;
-  transform: translateY(-12%);
-}
-.alternate .lounge {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .train {
-    transition: transform 1.6s ease-out;
-  }
-  .alternate .train {
-    transition-timing-function: ease-in;
-  }
-  .showroom,
-  .lounge {
-    transition:
-      opacity 0.22s,
-      transform 0.22s;
-  }
-  .alternate .lounge,
-  .scene:not(.alternate) .showroom {
-    transition-delay: 0.22s;
-  }
+  width: min(100%, 24rem);
+  height: auto;
 }
 
 /* Additional projects and Playground link */
@@ -243,15 +174,10 @@
   }
   .feature .scene {
     min-height: 0;
-    padding: 1.7rem 1.25rem 1.2rem;
+    padding: 1.25rem;
   }
-  .art {
+  .scene img {
     max-width: 22rem;
-  }
-  #gamicode-feedback .art,
-  #cloud-delivery .art,
-  #wohnmesse .art {
-    max-width: 16.8rem;
   }
   .feature h3 {
     margin-bottom: 0.75rem;

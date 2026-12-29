@@ -1,0 +1,3068 @@
+diff --git a/404.html b/404.html
+index b4160ab349ec0e78333303dd2f29d9d6139a5bca..e592711b60e0efec7942146e14cae96cfa90aec2 100644
+--- a/404.html
++++ b/404.html
+@@ -3,13 +3,13 @@
+ 
+ <head>
+     <meta charset="UTF-8">
+-    <meta content="width=device-width" name="viewport" user-scalable=0 />
++    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <title>404 Snake</title>
+     <meta name="description" content="A simple game of snake. Also the 404 Page of my website.">
+     <link rel="stylesheet" href="/css/fonts.css">
+     <link rel="stylesheet" href="/css/style.css">
+-    <link rel="stylesheet" href="/css/404snake.css">
+-    <script src="/js/404snake.js" defer></script>
++    <link rel="stylesheet" href="/css/404snake.css?v=2">
++    <script src="/js/404snake.js?v=2" defer></script>
+     <link rel="stylesheet" href="/css/nav.css">
+     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+ </head>
+@@ -23,22 +23,18 @@
+             <a href="/projects/" class="nav">Playground</a>
+         </nav>
+     </header>
+-    <canvas id="snake" width="900" height="900"></canvas>
++    <canvas aria-label="404 Snake" id="snake" width="900" height="900"></canvas>
++    <div class="spacer"></div>
++    <div id="titleHome">
++        <h1 id="404h1" class="noSelect">404</h1>
++        <h2 id="404h2">PAGE NOT FOUND</h2>
++    </div>
++    <div id="sectionImprint">
++        <strong id="404p" role="status"></strong>
++        <a href="/" id="404a">Go back to Homepage</a>
++        <button type="button" id="StartSnake" class="animate">Or play some 404 SNAKE<br>(press SPACEBAR or touch here)</button>
++    </div>
+     <div class="spacer"></div>
+-        <div id="titleHome">
+-            <h1 id="404h1" class="noSelect">404</h1>
+-            <h2 id="404h2" style="font-size: 1.3rem; color: #6c6c6c;" id="404h1">PAGE NOT FOUND</h2>
+-        </div>
+-        <div id="sectionImprint">
+-            <div style="height: 20px;">
+-                <strong id="404p"></strong> 
+-            </div>
+-            <p></p>
+-            <a href="/index.html" id="404a">Go back to Homepage</a></p>
+-            <p></p>
+-            <a href="#" id="StartSnake" class="animate">Or play some 404 SNAKE </br>(press SPACEBAR or touch here)</a>
+-            </div>
+-        <div class="spacer"></div>
+     <footer>
+         <span lang="en"><a href="/">&copy; Leon Rasner</a> | <a href="/imprint/">Imprint</a> | <a href="/Privacy/">Privacy</a></span>
+     </footer>
+diff --git a/css/404snake.css b/css/404snake.css
+index e536c9b24e6221ded65317028c73fd63b6d186c9..b1769ccf8f0552345894cf9efddfd6eb2dfaa3f1 100644
+--- a/css/404snake.css
++++ b/css/404snake.css
+@@ -6,7 +6,28 @@ canvas {
+     height: min(100vw,90vh);
+     background-color: #ffffff;
+ }
++body.body1screen {
++    min-width: 0;
++    height: 100dvh;
++}
++#titleHome h2 {
++    font-size: min(1.3rem, 6vw);
++    line-height: 1.3;
++    color: #6c6c6c;
++}
++#sectionImprint {
++    gap: clamp(1rem, 6vh, 3.5rem);
++    text-align: center;
++}
++#sectionImprint strong {
++    min-height: 1.25rem;
++}
+ #StartSnake {
++    background-color: transparent;
++    min-height: 2.75rem;
++    border: 0;
++    cursor: pointer;
++    font: inherit;
+     font-weight: 600;
+     font-size: large;
+     text-align: center;
+@@ -20,9 +41,8 @@ canvas {
+         #f710ff 80%
+         );
+     background-size: 200% auto;
+-    color: #000;
+     background-clip: text;
+-    text-fill-color: transparent;
++    color: transparent;
+     -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent;
+     
+@@ -43,11 +63,88 @@ canvas {
+ 
+   }
+ 
+-  .playing {
+-    background-color: #dcdcdc;
+-  }
+   @keyframes shine {
+     to {
+       background-position: 200% center;
+     }
+-  }
+\ No newline at end of file
++  }
++/* Keep the changing HTTP status visible without covering playable tiles. */
++.playing {
++    background-color: #dcdcdc;
++    display: grid;
++    grid-template-rows: auto 1fr auto 1fr auto;
++    justify-items: center;
++    user-select: none;
++}
++.playing .spacer,
++.playing #sectionImprint a,
++.playing #StartSnake {
++    display: none;
++}
++.playing #titleHome {
++    grid-row: 2;
++    display: flex;
++    align-items: center;
++    justify-content: center;
++    gap: .75rem;
++    padding: .3rem;
++}
++.playing #titleHome h1 {
++    font-size: 2rem;
++    margin: 0;
++}
++.playing #titleHome h2 {
++    font-size: clamp(.65rem, 2.4vw, 1rem);
++    color: #454545;
++    margin: 0;
++}
++.playing canvas {
++    position: static;
++    z-index: auto;
++    grid-row: 3;
++    width: min(100vw, 100vh - 9rem);
++    width: min(100vw, 100dvh - 9rem);
++    height: auto;
++    touch-action: none;
++}
++.playing #sectionImprint {
++    padding-top: 0;
++}
++.playing footer {
++    padding: .5rem 0;
++}
++
++@media (orientation: landscape) and (max-height: 32rem) {
++    body:not(.playing) #sectionImprint {
++        padding-top: 0;
++        gap: .75rem;
++    }
++    .playing {
++        grid-template-columns: 1fr auto;
++        grid-template-rows: auto 1fr 1fr auto;
++    }
++    .playing .game-header {
++        grid-column: 1 / -1;
++    }
++    .playing canvas {
++        grid-area: 2 / 2 / 5 / 3;
++        width: min(55vw, 100vh - 3rem);
++        width: min(55vw, 100dvh - 3rem);
++    }
++    .playing #titleHome {
++        flex-direction: column;
++        max-width: 90%;
++    }
++    .playing #titleHome h2 {
++        font-size: .75rem;
++        overflow-wrap: anywhere;
++    }
++    .playing footer {
++        font-size: .85rem;
++    }
++}
++@media (prefers-reduced-motion: reduce) {
++    .animate, .animateWin {
++        animation: none;
++    }
++}
+diff --git a/css/ecoStyle.css b/css/ecoStyle.css
+index 1051649924a1342fd323a551952028a0de65bd8b..c3270d092869633a03979e9e602e50a38c2264ba 100644
+--- a/css/ecoStyle.css
++++ b/css/ecoStyle.css
+@@ -1,143 +1,117 @@
+ body {
+     background-color: #121213;
+-    color: #FFF;
+-}
+-
+-.nav {
+-    color: #fff !important;
++    color: #fff;
++    min-width: 0;
+ }
+-
++.nav { color: #fff !important; }
+ footer {
+-    margin-top: 1rem;
+-    font-size: 0.9rem;
+-    color: #7e7e80;
+-}
+-
+-footer a {
+-    text-decoration: none;
+-    color: #7e7e80;
++    padding: 1rem 0;
++    font-size: .9rem;
+ }
++footer, footer a { color: #aaa; }
+ 
+ button {
+-    background-color: rgb(115, 115, 127);
++    background-color: #696977;
+     color: #fff;
+     padding: .5rem .7rem;
+-    margin: .3rem 0 0 0;
+-    font-family: "Press Start 2P", monospace;
+-    font-size: .7rem;
++    margin-top: .3rem;
++    min-height: 2.5rem;
++    font: .7rem/1.5 "Press Start 2P", monospace;
+     text-shadow: 0 0 .2rem #000;
+     cursor: pointer;
+     border: 0;
++    touch-action: manipulation;
+ }
++button:hover { background-color: #545464; }
++input { font-size: 1rem; min-width: 0; min-height: 2rem; }
++[role="alert"] { color: #ff9696; }
++[role="alert"]:empty { display: none; }
+ 
+-#evoCanvas {
+-    aspect-ratio: 1/1;
+-    width: min(100vw,90vh);
+-    height: min(100vw,90vh);
+-    box-shadow: #fff1 0 0 12px, #fff4 0 0 64px;
+-    margin-right: 2rem;
+-    /* border: #fff4 solid 2px; */
+-}
+-
+-#evoCanvas.clickable {
+-    cursor: pointer;
+-}
+-
++/* Only the display size changes. Both canvas coordinate systems stay fixed. */
+ #EvoContent {
+-    display: flex;
+-}
+-
+-.Ui {
+-    display: flex;
+-    flex-direction: column;
+-    max-height: 90vh;
+-    overflow: hidden;
+-    justify-content: space-between;
++    display: grid;
++    grid-template-columns: min(90vh, 50%, 1000px) minmax(0, 1fr);
++    gap: 1rem;
++    width: min(100%, 90vh + 60rem, 122rem);
++}
++.world { position: sticky; top: 0; align-self: start; }
++#evoCanvas, #chartCanvas {
++    display: block;
++    box-sizing: border-box;
++    width: 100%;
++    height: auto;
++}
++#evoCanvas { box-shadow: #fff1 0 0 12px, #fff4 0 0 64px; }
++#evoCanvas.clickable { cursor: crosshair; }
++#placement:not(:empty) {
++    position: absolute;
++    inset: auto 0 0;
++    padding: .6rem;
++    background: #222e;
++    text-align: center;
++    overflow-wrap: anywhere;
++    pointer-events: none;
+ }
+-
++.Ui { min-width: 0; padding-inline: .5rem; }
+ .topUi {
+-    display: flex;
+-    flex-direction: row;
+-    overflow: auto;
+-}
+-
+-.bottomUi{
+-    margin-left: 1rem;
+-    max-height: 40vh;
+-    overflow: hidden;
++    display: grid;
++    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
++    align-items: start;
++    gap: 1rem;
+ }
+-
+-#chartCanvas {
+-    border: #7e7e80 solid 1px;
+-}
+-
+-.UiMainContainer {
+-    margin: 0 0 0 16px;
+-}
+-
+-#speciesListContainer {
+-    display: flex;
+-}
+-.speciesContainer {
+-    display: flex;
+-    justify-content: space-between;
+-    margin-bottom: 16px;
+-}
+-.speciesContainer > .speciesInnerDiv {
+-    display: flex;
+-    justify-content: flex-start;
+-}
+-
++#chartCanvas { border: 1px solid #7e7e80; }
+ .UiContainer {
+-    box-shadow: 0px 2px 10px #0002;
+-    margin: 0 0 16px 0;
+-    padding: 8px;
++    box-shadow: 0 0 10px #0002;
++    padding: .5rem;
+     display: flex;
+     flex-direction: column;
+-    min-width: 264px;
++    gap: .45rem;
+ }
+-
+-.containerFoldable {
+-    box-shadow: #fff3 0 0 24px inset;
++.containerFoldable { box-shadow: #fff3 0 0 24px inset; }
++#openSpeciesButton {
++    width: 100%;
++    margin: 0;
++    background: #fff3;
++    font: bold 1rem "Anonymous Pro", monospace;
+ }
+-
+-.containerFoldable > h4 {
+-    background-color: #fff3;
+-    padding: .5rem .7rem;
+-    cursor: pointer;
+-}
+-
+-.hidden {
+-    display: none;
+-}
+-
+-.SpeciesHeader {
++.hidden { display: none; }
++.SpeciesHeader > div {
+     display: flex;
+-    flex-direction: column;
+-    flex-wrap: nowrap;
+-    align-items: flex-start;
+-    justify-content: space-between;
+-    margin-bottom: 1rem;
++    gap: .5rem;
++    align-items: center;
+ }
+-
+-.SpeciesHeader > div > input {
+-    width: 3rem;
++#spawnNumberInput {
++    width: 5rem;
+     border-radius: 5px;
+     background-color: #000;
+     color: white;
+ }
+-
+-.SpeciesHeader > div {
+-    align-self: flex-end;
+-}
+-
+ .speciesContainer {
++    display: flex;
++    justify-content: space-between;
++    align-items: center;
+     padding: .6rem;
++    margin-bottom: .75rem;
+     box-shadow: #fff2 0 0 24px inset;
+     border-radius: .3rem;
+ }
++.speciesInnerDiv {
++    display: flex;
++    min-width: 0;
++    overflow-wrap: anywhere;
++}
++.speciesInnerDiv > :first-child { flex: none; }
++.spawnButtons {
++    display: grid;
++    margin-left: .4rem;
++    flex: none;
++}
++.btnSpawn { font-size: .64rem; padding: .35rem; }
++@media (pointer: fine) {
++    .btnSpawn { min-height: 2rem; }
++}
+ 
+-.btnSpawn {
+-    font-size: .75rem;
+-    padding: .3rem .6rem;
+-}
+\ No newline at end of file
++@media (max-width: 50rem) {
++    #EvoContent { grid-template-columns: minmax(0, 1fr); gap: 0; }
++    .world { position: relative; width: min(100%, 90svh); justify-self: center; }
++}
+diff --git a/css/sandcastle.css b/css/sandcastle.css
+index b76e2701d91258a3fce0a8dcfbec3a1d25e4cc39..e004eb3529fd3a11066cd27bf319aa415b0402d8 100644
+--- a/css/sandcastle.css
++++ b/css/sandcastle.css
+@@ -4,13 +4,15 @@ body {
+     -moz-box-sizing: border-box;
+     -webkit-box-sizing: border-box;
+     overflow: hidden;
++    min-width: 0;
+ }
+ 
+ #gameContainer {
+     display: flex;
+     flex-direction: row;
+ 
+-    height: 100vh;          
++    height: 100vh;
++    height: 100dvh;
+     width: 100%;            
+     margin: 0;              
+     padding: 0;             
+@@ -20,7 +22,6 @@ body {
+ .btn{
+     background-color: rgb(115, 115, 127);
+     color: #fff;
+-    font-size: 1rem;;
+     padding: .5rem;
+     margin: .5rem;
+     font-family: "Press Start 2P", monospace;
+@@ -43,14 +44,12 @@ label {
+ }
+ 
+ input{
+-    margin: .5rem;;
++    margin: .5rem;
+     cursor: pointer;
+ }
+ 
+ .btn.active {
+-    /* box-shadow: 0 0 0 .2rem #fff; */
+-    border: solid .2rem #fff;
+-    
++    outline: .2rem solid #fff;
+ }
+ 
+ .btn:hover {
+@@ -105,24 +104,38 @@ input{
+     flex-direction: column;
+     position: absolute;
+     right: 0;
+-    top: 4rem;
++    top: 4.5rem;
++    bottom: auto;
++    box-sizing: border-box;
++    width: min(100%, 21rem);
++    max-height: calc(100vh - 4.5rem);
++    max-height: calc(100dvh - 4.5rem);
++    overscroll-behavior: contain;
+     color: white;
+     font-size: 1.2rem;
+     overflow-y: auto;
+ 
+-    /* opacity: 1;
+-    max-width: 100%;
+-    transition: all 0.5s ease-in-out;
+-    overflow: hidden; */
++    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+ }
+ 
+-#controlls.hidden{
+-    display: none;
+-    /* opacity: 0;
+-    max-width: 0px;
+-    transition: all 0.5s ease-in-out;
+-    overflow: hidden; */
++#controlls > * { flex: none; }
++#controlls > span { margin: .5rem 0 .3rem .5rem; }
++#controlls.hidden, #imageError:empty { display: none; }
++
++#colorsDiv, #sizeDiv {
++    display: flex;
++    align-items: center;
++}
++
++#controlls .btn, .fakeButton {
++    min-height: 2.75rem;
++    box-sizing: border-box;
++    font-size: min(4vw, 1rem);
++}
++#controlls :focus-visible, #controlls label:focus-within {
++    outline: .2rem solid #ffcc5e;
+ }
++#helpSection { pointer-events: none; overflow: clip; height: 100%; }
+ 
+ #c1Btn{
+     background-color: #fff;
+@@ -136,18 +149,30 @@ input{
+ #sandCanvas {
+     width: 100%;
+     height: 100%;
++    touch-action: none;
++    user-select: none;
++    -webkit-touch-callout: none;
+ }
+ 
+ 
+ 
+-input[type="file"] {
+-    display: none;
++/* Let the native inputs handle touch and keyboard activation. */
++#c0Btn, #customFileUpload {
++    position: relative;
++    cursor: pointer;
++}
++#sandColor, #imageInput {
++    position: absolute;
++    inset: 0;
++    width: 100%;
++    height: 100%;
++    margin: 0;
++    opacity: 0;
+ }
+ 
+ .fakeButton{
+     background-color: rgb(123, 123, 198);
+     color: #fff;
+-    font-size: 1rem;;
+     padding: .5rem;
+     margin: .5rem;
+     font-family: "Press Start 2P", monospace;
+@@ -180,18 +205,11 @@ input[type="file"] {
+         flex-direction: column;
+         width: 100%;
+     }
+-
+-    /* #controlls {
+-        padding: 1rem;
+-        border-radius: 1rem;
+-        background-color: #333;
+-        display: flex;
+-        flex-direction: column;
+-        position: absolute;
+-        right: unset;
+-        left: 0;
+-        top: unset;
+-        bottom: 2rem;
+-    } */
+ }
+ 
++#controlls footer {
++    margin-top: .8rem;
++    font-size: .9rem;
++    text-align: center;
++}
++#controlls footer a { color: #fff; text-decoration: underline; }
+diff --git a/css/tiles.css b/css/tiles.css
+index 0e8eb274ba212a63ef4d740cebf25989f1ed8c8a..f74f589c17e6c77c35f63f127a034ca8b70fe5cb 100644
+--- a/css/tiles.css
++++ b/css/tiles.css
+@@ -109,6 +109,7 @@ main + footer {
+   width: min(100% - 6px, 53rem);
+ }
+ .games a {
++  min-width: 0;
+   background: #222;
+   font-size: min(2.56vw, 1.46rem);
+ }
+@@ -127,10 +128,11 @@ main + footer {
+ }
+ .games a > span {
+   align-self: center;
+-  padding-left: 9%;
++  padding-inline: 9% 4%;
++  overflow-wrap: anywhere;
+   text-shadow: 2px 2px #151914;
+ }
+-.games a:first-child > span {
++.games .title-top > span {
+   align-self: start;
+   margin-top: 16%;
+ }
+@@ -152,7 +154,7 @@ main + footer {
+   }
+   .games {
+     width: min(98% - 7px, 25rem);
+-    grid-template-columns: 1fr 1fr;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
+     gap: clamp(1.15rem, 6vw, 1.6rem);
+     margin-top: 2rem;
+   }
+@@ -225,7 +227,7 @@ main + footer {
+     margin-top: 1.2rem;
+     gap: 1.15rem;
+     width: min(100%, 36rem);
+-    grid-template-columns: repeat(4, 1fr);
++    grid-template-columns: repeat(4, minmax(0, 1fr));
+   }
+   .games a {
+     font-size: min(2.3vw, 1rem);
+diff --git a/css/wordleStyle.css b/css/wordleStyle.css
+index a256ecb7447dca9b838888e844ad755daafbf3e2..450fa03df94dbc5087d9307ab2b5cf9cca21717a 100644
+--- a/css/wordleStyle.css
++++ b/css/wordleStyle.css
+@@ -19,13 +19,13 @@ body {
+ 
+ footer a {
+     text-decoration: none;
+-    color: #3a3a3c;
++    color: #aaa;
+ }
+ 
+ footer {
+     margin-top: 2rem;
+     font-size: 0.9rem;
+-    color: #3a3a3c;
++    color: #aaa;
+ }
+ 
+ #headerWordle {
+@@ -35,22 +35,24 @@ footer {
+     align-items: center;
+     border-bottom: 1px solid #3a3a3c;
+     margin: 0 0 0.5rem 0;
+-    padding: 0.4vh;
++    padding: .4rem 0;
+ }
+ 
+ #headerWordle h1 {
+-    font-size: clamp(1.5rem,4vh,2.2rem);
++    margin: .35rem 0;
++    font-size: clamp(1.25rem,4vh,2.2rem);
+     text-align: center;
+ }
+ 
+ #headerLeft,
+ #headerRight {
+-    width: 200px;
++    cursor: pointer;
++    min-height: 2.5rem;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+-    color: #666;
+-    margin: 0 2rem 0 2rem;
++    color: #ccc;
++    margin: 0 1rem;
+ }
+ 
+ #headerCenter {
+@@ -58,25 +60,29 @@ footer {
+     font-weight: bolder;
+ }
+ 
+-#help {
+-    width: 2.2rem;
+-    height: 2.2rem;
+-    font-size: 1.4rem;
+-    font-family: sans-serif;
+-    display: flex;
+-    justify-content: center;
++#hint {
++    min-height: 2.6em;
++    display: grid;
+     align-items: center;
+-    border: 2px solid #666;
+-    border-radius: 100%;
+-    margin: 0 0 0 1rem;
++    text-align: center;
++    color: #ccc;
++    font-size: .9rem;
++    line-height: 1.3;
+ }
+-
+ .content {
++    width: min(100%, 36rem);
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+ }
+-
++button {
++    touch-action: manipulation;
++    color: #fff;
++}
++:focus-visible, .switch input:focus-visible + .slider {
++    outline: 2px solid white;
++    outline-offset: 1px;
++}
+ .row {
+     display: flex;
+     flex-wrap: nowrap;
+@@ -88,67 +94,43 @@ footer {
+     display: none;
+ }
+ 
+-.btnClickable {
++#inputContainer {
++    --cell: clamp(2.1rem, 6.4vh, min(14vw, 4.5rem));
++}
++#inputContainer .row {
++    position: relative;
++}
++.btnClickable, .btnWait, .btnClickableNext {
+     display: block;
+-    background-image: url('/images/EnterKey.svg');
+-    background-size: contain;
+-    background-repeat: no-repeat;
+-    background-color: #0000;
+-    height: 3rem;
+-    width: 2.5rem;
+-    border: none;
+-    margin: 0 -3.5rem 0 15px;
++    position: absolute;
++    left: 100%;
++    background: transparent url('/images/EnterKey.svg') center / 80% no-repeat;
++    width: min(10vw, 3rem);
++    height: var(--cell);
++    border: 0;
++    cursor: pointer;
+ }
+-
+ .btnWait {
+-    display: block;
+     background-image: url('/images/NoEnterKey.svg');
+-    background-size: contain;
+-    background-repeat: no-repeat;
+-    background-color: #0000;
+-    height: 3rem;
+-    width: 2.5rem;
+-    border: none;
+-    margin: 0 -3.5rem 0 15px;
+-}
+-
+-.btnClickableNext {
+-    display: block;
+-    background-image: url('/images/EnterKey.svg');
+-    background-size: contain;
+-    background-repeat: no-repeat;
+-    background-color: #0000;
+-    height: 3rem;
+-    width: 2.5rem;
+-    border: none;
+-    margin: 0 -3.5rem 0 15px;
++    cursor: default;
+ }
+-
+ .cell {
+-    width: 6.2vh;
+-    height: 6.2vh;
+-    margin: 0.15rem;
+-    font-size: 3.2vh;
++    width: var(--cell);
++    height: var(--cell);
++    margin: 2px;
++    padding: 0;
++    font-size: calc(var(--cell) / 2);
+     font-weight: 600;
+-    border-color: #3a3a3c;
+-    border-width: 0.25vh;
+-    border-style: solid;
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+-    -webkit-user-select: none; /* Safari */
+-    -ms-user-select: none; /* IE 10 and IE 11 */
++    background: transparent;
++    border: 2px solid #3a3a3c;
+     user-select: none;
++    opacity: 1;
++    -webkit-text-fill-color: currentColor;
+ }
+-
+ .clickable {
+-    border-color: #666;
+-}
+-
+-.clickableResultEmpty {
+-    background-color: none;
++    border-color: #777;
++    cursor: pointer;
+ }
+-
+ .clickableResultYes {
+     background-color: #538d4e;
+ }
+@@ -166,13 +148,13 @@ footer {
+ }
+ 
+ .outputContainer {
+-    margin: 3vh 0 0 0;
++    margin-top: 1rem;
+     text-align: center;
+ }
+ 
+ #output {
+-    margin-top: 1rem;
+-    color: #538d4e;
++    margin-top: .35rem;
++    color: #83c77c;
+     font-weight: 600;
+     font-size: 2em;
+     text-transform: uppercase;
+@@ -183,8 +165,9 @@ footer {
+     border-radius: 0.3rem;
+     padding: 0.3rem 0.6rem;
+     border: none;
+-    color: #666;
+-    margin: 1rem 0 0 0;
++    color: #ccc;
++    margin-top: .35rem;
++    min-height: 2.5rem;
+     text-align: center;
+     cursor:pointer;
+ }
+@@ -192,40 +175,35 @@ footer {
+ /* Virtual Keyboard */
+ 
+ #keyboardContainer {
+-    display: flex;
+-    flex-direction: column;
+-    margin: 0.4vh 0 0 0;
++    width: min(100%, 60vh + 4rem);
++    margin-top: .6rem;
+ }
+-
+ .keyRow {
+     display: flex;
+-    flex-wrap: nowrap;
+     justify-content: center;
+-    align-items: center;
+-}
+-
+-.key {
+-    margin: 0.16rem;
+-    width: clamp(1rem,5.2vh,8.5vw);
+-    height: clamp(1.5rem,7vh,13vw);
+-    border-radius: 0.6vh;
++    gap: clamp(3px, 1vw, 5px);
++    margin-bottom: .3rem;
++}
++.key, .keySpecial {
++    flex: 1;
++    min-width: 0;
++    max-width: 10%;
++    padding: 0;
++    height: clamp(2.5rem, 6.6vh, 3.75rem);
++    border-radius: 5px;
+     border: none;
+-    background-color: #818384;
+-    color: #ffffff;
++    background-color: #696b6d;
+     font-weight: 700;
+     font-size: 1rem;
+     cursor: pointer;
+ }
+-
+ .keySpecial {
+-    margin: 0.16rem;
+-    width: clamp(1rem,8.1vh,13vw);
+-    height: clamp(1.5rem,7vh,13vw);
+-    border-radius: 5px;
+-    border: none;
+-    background-color: #818384;
+-    color: #ffffff;
+-    cursor:pointer;
++    flex: 1.5;
++    max-width: 15%;
++}
++button:disabled:not(.cell) {
++    cursor: default;
++    opacity: .6;
+ }
+ 
+ /* Switch - https://www.w3schools.com/howto/howto_css_switch.asp */
+@@ -254,7 +232,7 @@ footer {
+     left: 0;
+     right: 0;
+     bottom: 0;
+-    background-color: #252526;
++    background-color: #525254;
+     -webkit-transition: .4s;
+     transition: .4s;
+ }
+@@ -266,17 +244,13 @@ footer {
+     width: 1rem;
+     left: 4px;
+     bottom: 4px;
+-    background-color: #4e4e50;
++    background-color: white;
+     -webkit-transition: .4s;
+     transition: .4s;
+ }
+ 
+ input:checked+.slider {
+-    background-color: #252526;
+-}
+-
+-input:focus+.slider {
+-    box-shadow: 0 0 1px #252526;
++    background-color: #538d4e;
+ }
+ 
+ input:checked+.slider:before {
+@@ -297,46 +271,70 @@ input:checked+.slider:before {
+     color: #fff !important;
+ }
+ 
+-#recBlurb.falseInput{
+-    color: rgb(222, 50, 50) !important;
+-    max-width: max(50vw,800px);
+-}
+-#output.falseInput{
+-    color: #b59f3b !important;
+-}
+ 
+-@media only screen and (max-width: 1200px) {
+-    #headerRight,
+-    #headerLeft {
+-        width: auto;
+-        margin: .2rem; 
++@media (max-width: 800px) {
++    #headerWordle {
++        flex-wrap: wrap;
++        padding: 0;
++        margin-bottom: .25rem;
+     }
+-}
+-
+-@media only screen and (max-width: 800px) {
+-    #headerRight,
+-    #headerLeft {
+-        display: none;
++    #headerCenter {
++        order: -1;
++        width: 100%;
++    }
++    #headerLeft, #headerRight {
++        margin: 0;
++        font-size: clamp(.78rem, 3.7vw, .95rem);
++    }
++    .switch { margin: 0 .25rem; }
++    .outputContainer { margin-top: .4rem; }
++}
++
++@media (max-width: 559px) and (max-height: 700px) {
++    #headerWordle h1 { margin: .15rem 0 0; }
++    #hint { font-size: .82rem; }
++    #inputContainer { --cell: clamp(2rem, 5.7vh, 14vw); }
++    #keyboardContainer { margin-top: .25rem; }
++    .outputContainer {
++        display: grid;
++        grid-template-columns: 1fr 7rem;
++        align-items: center;
++        gap: 0 .4rem;
++        font-size: .8rem;
++        margin-top: 0;
+     }
++    #btnAnother { grid-area: 1 / 2 / 3 / 3; margin-top: 0; }
++    #output { margin-top: 0; }
++}
+ 
++/* Keep the keyboard beside the grid on short, wide screens. */
++@media (min-width: 560px) and (max-height: 500px) {
+     #headerWordle {
+-        justify-content: center;
++        flex-wrap: nowrap;
++        margin: 0;
++        padding: 0;
+     }
+-
+-    #spanRight,
+-    #spanLeft {
+-        display: none;
+-      }
+-
+-    #headerRight,
+-    #headerLeft {
+-        width: auto;
++    #headerCenter { order: 0; width: auto; }
++    #headerWordle h1 { font-size: 1rem; }
++    #headerLeft, #headerRight { margin: 0; font-size: .84rem; }
++    .content {
++        width: 100%;
++        display: grid;
++        grid-template-columns: 42% 58%;
++        justify-items: center;
++    }
++    #inputContainer {
++        grid-area: 1 / 1 / 4 / 2;
++        margin-right: 3rem;
++        --cell: clamp(2rem, 10vh, 5.6vw);
++    }
++    #keyboardContainer { width: 100%; margin-top: .2rem; }
++    .outputContainer {
+         margin: 0;
++        display: flex;
++        align-items: center;
++        gap: .5rem;
++        font-size: .82rem;
+     }
++    #btnAnother, #output { margin: 0; }
+ }
+-
+-@media only screen and (max-width: 800px) {
+-header h1 {
+-    font-size: 1.5rem;
+-}
+-}
+\ No newline at end of file
+diff --git a/js/404snake.js b/js/404snake.js
+index 868f0a0fafa903ed0ae92a05f25dcac8eae7cd8e..54744b6b7f4c91f2ff21b73aef26683e93dcb155 100644
+--- a/js/404snake.js
++++ b/js/404snake.js
+@@ -46,61 +46,30 @@ appleImage.src = '/images/Apple2.png';
+ const snakeImage = new Image();
+ snakeImage.src = '/images/SnakePart2.png';
+ 
+-//Listen for start Game
+-document.getElementById('StartSnake').addEventListener('click', evt => {
+-    if (!gameRunning) {
+-        startGame();
+-    } else {
+-        endGame(snakeLength);
+-    }
+-});
+-
+-document.addEventListener('keyup', evt => {
+-    if (evt.code === "Space" && !gameRunning) {
+-        startGame();
+-    }
+-});
+-
+-//Keyboard inputs
++const startButton = document.getElementById('StartSnake');
++startButton.addEventListener('click', startGame);
+ document.body.addEventListener('keydown', keyDown);
+ 
+-//Mobile Inputs
+-let touchstartX = 0;
+-let touchendX = 0;
+-let touchstartY = 0;
+-let touchendY = 0;
+-
+-document.addEventListener('touchstart', e => {
+-    if (!gameRunning) return;
+-
+-    if (e.cancelable) {
+-        e.preventDefault();
+-    }
+-
+-    touchstartX = e.changedTouches[0].screenX;
+-    touchstartY = e.changedTouches[0].screenY;
+-}, { passive: false });
+-
+-document.addEventListener('touchmove', e => {
+-    if (!gameRunning) return;
++// Allow swipes across the play area without consuming navigation or footer taps.
++let swipeStart = null;
++document.addEventListener('touchstart', event => {
++    swipeStart = null;
++    if (!gameRunning || event.touches.length !== 1 || event.target.closest('a, button')) return;
++    swipeStart = event.touches[0];
++}, { passive: true });
+ 
+-    if (e.cancelable) {
+-        e.preventDefault();
+-    }
++document.addEventListener('touchmove', event => {
++    if (swipeStart && event.cancelable) event.preventDefault();
+ }, { passive: false });
+ 
+-document.addEventListener('touchend', e => {
+-    if (!gameRunning) return;
+-
+-    if (e.cancelable) {
+-        e.preventDefault();
++document.addEventListener('touchcancel', () => { swipeStart = null; });
++document.addEventListener('touchend', event => {
++    const end = event.changedTouches[0];
++    if (swipeStart && end.identifier === swipeStart.identifier && gameRunning) {
++        checkDirection(end.clientX - swipeStart.clientX, end.clientY - swipeStart.clientY);
+     }
+-
+-    touchendX = e.changedTouches[0].screenX;
+-    touchendY = e.changedTouches[0].screenY;
+-
+-    checkDirection();
+-}, { passive: false });
++    swipeStart = null;
++});
+ 
+ //Initialize Game
+ function startGame() {
+@@ -112,9 +81,8 @@ function startGame() {
+ 
+     //Change text
+     document.getElementById("404p").style.display = "";
+-    document.getElementById("404p").innerText = "Use Arrow-Keys or Swipe to move";
+-    document.getElementById("404a").innerText = "";
+-    document.getElementById("StartSnake").innerText = "";
++    document.getElementById("404p").innerText = "Use arrow keys or swipe to move";
++    startButton.blur();
+     document.getElementById("StartSnake").classList.remove("animate");
+     document.getElementById("404h1").classList.add("animate");
+     document.getElementById("404h1").style.color = "";
+@@ -265,7 +233,7 @@ function drawSnake() {
+     //Loop through Snake bits
+     for (let i = 0; i < snakeBits.length; i++) {
+         const currentBit = snakeBits[i];
+-        if (snakeImage.complete) {
++        if (snakeImage.naturalWidth) {
+             ctx.drawImage(
+                 snakeImage,
+                 currentBit.xPos * tileSize,
+@@ -291,7 +259,7 @@ function drawSnake() {
+ }
+ 
+ function drawApple() {
+-    if (appleImage.complete) {
++    if (appleImage.naturalWidth) {
+         ctx.drawImage(
+             appleImage,
+             appleX * tileSize,
+@@ -321,6 +289,14 @@ function drawApple() {
+ }
+ 
+ function keyDown(event) {
++    if (event.ctrlKey || event.metaKey || event.altKey) return;
++    if (event.code === 'Space') {
++        event.preventDefault();
++        if (!gameRunning && !event.repeat) startGame();
++        return;
++    }
++    if (!gameRunning) return;
++
+     const directions = {
+         ArrowUp: { x: 0, y: -1 },
+         KeyW: { x: 0, y: -1 },
+@@ -382,10 +358,7 @@ function applyQueuedDirection() {
+ }
+ 
+ //Mobile Controls
+-function checkDirection() {
+-    const dx = touchendX - touchstartX;
+-    const dy = touchendY - touchstartY;
+-
++function checkDirection(dx, dy) {
+     const minimumSwipeDistance = 24;
+ 
+     if (
+@@ -472,7 +445,7 @@ function endGame(score) {
+     }
+ 
+     document.getElementById("404p").innerText = "Game Over";
+-    document.getElementById("404a").innerText = "Go back to Homepage";
++    swipeStart = null;
+     document.getElementById("StartSnake").innerText = "Or Play again!";
+     document.getElementById("StartSnake").classList.add("animate");
+     document.getElementById("404h1").classList.remove("animate");
+diff --git a/js/ecoSim/EcoChart.js b/js/ecoSim/EcoChart.js
+index f4bed89e514008427131e157a4cedf44bdd839a7..cf3d67c5285b2a915585020bd0c3f9fd3c675e3e 100644
+--- a/js/ecoSim/EcoChart.js
++++ b/js/ecoSim/EcoChart.js
+@@ -33,6 +33,7 @@ function recordSpeciesHistory() {
+     if (speciesHistory.length > maxHistoryPoints) {
+         speciesHistory.shift();
+     }
++    drawSpeciesChart();
+ }
+ 
+ function drawSpeciesChart() {
+@@ -57,14 +58,14 @@ function drawSpeciesChart() {
+ 
+         chartCtx.beginPath();
+         chartCtx.strokeStyle = color;
+-        chartCtx.lineWidth = 2;
++        chartCtx.lineWidth = Math.max(2, chartCanvas.width / chartCanvas.clientWidth);
+ 
+         for (let i = 0; i < speciesHistory.length; i++) {
+             const snapshot = speciesHistory[i];
+             const count = snapshot[speciesId] || 0;
+ 
+             const x = (i / (speciesHistory.length - 1)) * chartCanvas.width;
+-            const y = chartCanvas.height - (count / maxCount) * chartCanvas.height;
++            const y = 3 + (1 - count / maxCount) * (chartCanvas.height - 6);
+ 
+             if (i === 0) {
+                 chartCtx.moveTo(x, y);
+diff --git a/js/ecoSim/EcoScript.js b/js/ecoSim/EcoScript.js
+index ec982ff4f84948dec57652b469238d7a7b4d8bfc..66993f2015c8c30ac5337219d095b9f4ca788f60 100644
+--- a/js/ecoSim/EcoScript.js
++++ b/js/ecoSim/EcoScript.js
+@@ -2,7 +2,9 @@
+ const canvas = document.getElementById('evoCanvas');
+ const ctx = canvas.getContext('2d');
+ 
+-let gameSpeed = 1;
++let gameSpeed = document.getElementById('gameSpeed').valueAsNumber;
++let loopTimer;
++let pendingSpawn = null;
+ let gamePaused = false;
+ 
+ 
+@@ -18,9 +20,9 @@ let grid = {};
+ let speciesList = new Array();
+ 
+ // Default Species
+-speciesList.push(createSpecies("SadGreens", "darkgreen", 2, 0.01, 1,0));
+-speciesList.push(createSpecies("QuickYellows", "yellow", 6, 0.03, 3,1));
+-speciesList.push(createSpecies("HungryBlues", "cyan", 3, 0.01, 5,2));
++speciesList.push(createSpecies("SadGreens", "#006400", 2, 0.01, 1,0));
++speciesList.push(createSpecies("QuickYellows", "#ffff00", 6, 0.03, 3,1));
++speciesList.push(createSpecies("HungryBlues", "#00ffff", 3, 0.01, 5,2));
+ 
+ //TODO: Ideas:
+ //Zoom & Pan Function
+@@ -31,13 +33,14 @@ speciesList.push(createSpecies("HungryBlues", "cyan", 3, 0.01, 5,2));
+ //Kill Likelyhood andor HP
+ 
+ //Start Game
+-gameLoop();
+ spawnCreatures(speciesList[0], 100, "randomSpawn");
+ spawnCreatures(speciesList[0], 100, "ClusterSpawn");
+ spawnCreatures(speciesList[1], 50, "ClusterSpawn");
+ spawnCreatures(speciesList[2], 30, "ClusterSpawn");
+ 
+-function gameLoop() { 
++gameLoop();
++
++function gameLoop() {
+   if (gamePaused) return;
+ 
+   clearScreen();
+@@ -48,9 +51,8 @@ function gameLoop() {
+   purgeDeadEntities();
+ 
+   recordSpeciesHistory();
+-  drawSpeciesChart();
+ 
+-  setTimeout(gameLoop, 1000 / gameSpeed); //update screen "gameSpeed" times a second
++  loopTimer = setTimeout(gameLoop, 1000 / gameSpeed); //update screen "gameSpeed" times a second
+ }
+ 
+ function clearScreen() {
+@@ -96,6 +98,7 @@ function rebuildGrid() {
+ }
+ 
+ function pauseUnpause() {
++  clearTimeout(loopTimer);
+   gamePaused = !gamePaused;
+   pauseButton.textContent = gamePaused ? 'Resume' : 'Pause';
+   if (!gamePaused) {
+@@ -104,55 +107,57 @@ function pauseUnpause() {
+ }
+ 
+ function restartGame() {
+-  entities = new Array();
+-  misc = new Array();
++  clearTimeout(loopTimer);
++  cancelPlacement();
++  entities = [];
++  misc = [];
+   grid = {};
++  speciesHistory.length = 0;
++  tick = 0;
++  clearScreen();
++  drawSpeciesChart();
+   gameLoop();
+ }
+ 
+-function spawnCreatures(species, number, pattern) {
++function spawnCreatures(species, number, pattern, x, y) {
+   number = number < 1000 ? number : 1000; //limit number to 1k
+   //Randomly spawn all over canvas
+   if (pattern == 'randomSpawn') {
+-    for (i = 0; i < number; i++) {
++    for (let i = 0; i < number; i++) {
+       entities.push(new species(Math.floor(Math.random() * canvas.width), Math.floor(Math.random() * canvas.height)));
+     }
+   }
+-  // Randomly spawn in a 50px radius of a random point on canvas
+-  else if (pattern == 'ClusterSpawn') {
+-    const randomPosX = Math.floor(Math.random() * (canvas.height - canvas.height / 10)) + canvas.height / 20;
+-    const randomPosY = Math.floor(Math.random() * (canvas.height - canvas.height / 10)) + canvas.height / 20;
+-
+-    for (i = 0; i < number; i++) {
+-      entities.push(new species(randomPosX - (canvas.height / 20) + Math.floor(Math.random() * (canvas.height / 10)), randomPosY - (canvas.width / 20) + Math.floor(Math.random() * (canvas.width / 10))));
++  // Cluster around a random center, or the user's chosen position.
++  else if (pattern === 'ClusterSpawn' || pattern === 'ClickSpawn') {
++    const radius = canvas.width / 20;
++    const randomCenter = () => radius + Math.floor(Math.random() * (canvas.width - 2 * radius));
++    const offset = () => Math.floor(Math.random() * 2 * radius) - radius;
++    const centerX = x ?? randomCenter();
++    const centerY = y ?? randomCenter();
++    for (let i = 0; i < number; i++) {
++      entities.push(new species(centerX + offset(), centerY + offset()));
+     }
+-
+   }
+-  // Randomly spawn in a 50px radius of next click on canvas
+-  else if (pattern == 'ClickSpawn') {
+-    validationMessageSpeciesSpawn.innerHTML = "Click anywhere on Canvas"
+-    canvas.classList.add("clickable");
+-    function handleClick(event) {
+-      event.preventDefault();
+-      const rect = canvas.getBoundingClientRect();
+-      const scaleX = canvas.width / rect.width;
+-      const scaleY = canvas.height / rect.height;
+-      const x = (event.clientX - rect.left) * scaleX;
+-      const y = (event.clientY - rect.top) * scaleY;
+-
+-      // Create and add the creature to entities
+-      for (i = 0; i < number; i++) {
+-        entities.push(new species(x - (canvas.height / 20) + Math.floor(Math.random() * (canvas.height / 10)), y - (canvas.width / 20) + Math.floor(Math.random() * (canvas.width / 10))));
+-      }
+-
+-      // Remove the click event listener after the creature is added
+-      canvas.removeEventListener('click', handleClick);
+-      validationMessageSpeciesSpawn.innerHTML = ""
+-      canvas.classList.remove("clickable");
+-    }
+ 
+-    // Add the click event listener
+-    canvas.addEventListener('click', handleClick);
++  if (gamePaused) {
++    // Show new creatures immediately without advancing the simulation.
++    entities.slice(-number).forEach(entity => entity.draw());
+   }
++}
++
++// Only the latest Place request should respond to the next click or tap.
++function cancelPlacement() {
++  pendingSpawn = null;
++  canvas.classList.remove('clickable');
++  document.getElementById('placement').textContent = '';
++}
+ 
+-}
+\ No newline at end of file
++canvas.addEventListener('click', event => {
++  if (!pendingSpawn) return;
++  const { species, number } = pendingSpawn;
++  cancelPlacement();
++  const rect = canvas.getBoundingClientRect();
++  const x = (event.clientX - rect.left) * canvas.width / rect.width;
++  const y = (event.clientY - rect.top) * canvas.height / rect.height;
++  spawnCreatures(species, number, 'ClickSpawn', x, y);
++});
+diff --git a/js/ecoSim/EcoUi.js b/js/ecoSim/EcoUi.js
+index e8b1b86b25338582c15258e88790710c25f81880..f57461d84fb996bc0d0c9484e8bb559f3863d10c 100644
+--- a/js/ecoSim/EcoUi.js
++++ b/js/ecoSim/EcoUi.js
+@@ -9,9 +9,6 @@ const spawnNumberInput = document.getElementById('spawnNumberInput');
+ const validationMessageCreateSpecies = document.getElementById('validationMessageCreateSpecies');
+ const validationMessageSpeciesSpawn = document.getElementById('validationMessageSpeciesSpawn');
+ 
+-gameSpeed = gameSpeedSlider.value;
+-gamePaused = false;
+-
+ //Listen for UI
+ //Speed
+ gameSpeedSlider.addEventListener('input', (e) => {
+@@ -21,50 +18,63 @@ gameSpeedSlider.addEventListener('input', (e) => {
+ pauseButton.addEventListener('click', () => {
+   pauseUnpause();
+ });
+-document.body.onkeyup = function (e) {
+-  if (e.key == " " ||
+-    e.code == "Space" ||
+-    e.keyCode == 32
+-  ) {
+-    pauseUnpause();
++document.addEventListener('keydown', event => {
++  if (event.key === 'Escape') cancelPlacement();
++  if (event.code === 'Space' && event.target === document.body) {
++    event.preventDefault();
++    if (!event.repeat) pauseUnpause();
+   }
+-}
++});
+ //Reset
+ resetButton.addEventListener('click', () => {
+   restartGame();
+ });
+ //Create Species
+ openSpeciesButton.addEventListener('click', () => {
+-  if (speciesContainer.classList.contains("hidden")) {
+-    speciesContainer.classList.remove("hidden");
+-  } else {
+-    speciesContainer.classList.add("hidden")
+-  }
++  const collapsed = speciesContainer.classList.toggle('hidden');
++  openSpeciesButton.setAttribute('aria-expanded', String(!collapsed));
++  openSpeciesButton.textContent = collapsed ? 'Create New Species +' : 'Create New Species −';
+ });
+ 
+ speciesButton.addEventListener('click', () => {
+-  const name = document.getElementById('SpeciesName').value;
++  const name = document.getElementById('SpeciesName').value.trim();
+   const color = document.getElementById('SpeciesColor').value;
+-  const speed = document.getElementById('SpeciesSpeed').value;
+-  const directionBehavior = document.getElementById('SpeciesDirection').value;
+-  const agression = document.getElementById('SpeciesAgression').value;
+-  const speciesId = speciesList.length ? speciesList.length + 1 : 0;
++  if (!name || speciesList.some(s => s.displayName === name)) {
++    validationMessageCreateSpecies.textContent = name ? 'Name already exists' : 'Enter a species name.';
++    return;
++  }
++  if (speciesList.some(s => s.displayColor === color)) {
++    validationMessageCreateSpecies.textContent = 'Color already exists';
++    return;
++  }
+ 
+-  const newSpecies = createSpecies(name, color, speed, directionBehavior, agression);
+-  if (speciesList.findIndex(s => s.displayName == name) == -1) {
+-    if (speciesList.findIndex(s => s.displayColor == color) == -1) {
+-      speciesList.push(newSpecies);
+-      validationMessageCreateSpecies.innerHTML = '';
+-      updateSpeciesList();
+-      randomizeColor();
+-    } else {
+-      validationMessageCreateSpecies.innerHTML = 'Color already exists';
+-    }
++  const speed = document.getElementById('SpeciesSpeed').valueAsNumber;
++  const direction = document.getElementById('SpeciesDirection').valueAsNumber;
++  const aggression = document.getElementById('SpeciesAgression').valueAsNumber;
++  speciesList.push(createSpecies(name, color, speed, direction, aggression, speciesList.length));
++  validationMessageCreateSpecies.textContent = '';
++  updateSpeciesList();
++  randomizeColor();
++});
+ 
++function requestSpawn(species, pattern) {
++  cancelPlacement();
++  const number = spawnNumberInput.valueAsNumber;
++  if (!spawnNumberInput.validity.valid || !Number.isInteger(number)) {
++    validationMessageSpeciesSpawn.textContent = 'Enter a whole number from 1 to 1000.';
++    spawnNumberInput.focus();
++    return;
++  }
++  validationMessageSpeciesSpawn.textContent = '';
++  if (pattern === 'ClickSpawn') {
++    pendingSpawn = { species, number };
++    canvas.classList.add('clickable');
++    document.getElementById('placement').textContent = 'Tap the simulation to place ' + species.displayName;
++    canvas.parentElement.scrollIntoView({ block: 'nearest' });
+   } else {
+-    validationMessageCreateSpecies.innerHTML = 'Name already exists';
++    spawnCreatures(species, number, pattern);
+   }
+-});
++}
+ 
+ //Fill Species List
+ function updateSpeciesList() {
+@@ -79,36 +89,19 @@ function updateSpeciesList() {
+     div.appendChild(innerDiv);
+     div.classList.add("speciesContainer");
+     const buttonsDiv = document.createElement('div');
+-    buttonsDiv.style.display = 'flex';
+-    buttonsDiv.style.flexDirection = 'column';
+-    buttonsDiv.style.marginLeft = '6px';
+-
+-    //Spawn Buttons
+-    const btnSpawnClick = document.createElement('div');
+-    btnSpawnClick.innerHTML= '<button class="btnSpawn"><small>Spawn</small> 👉</button>';
+-    buttonsDiv.appendChild(btnSpawnClick);
+-
+-    const btnSpawnRandom = document.createElement('div');
+-    btnSpawnRandom.innerHTML= '<button class="btnSpawn"><small>Spawn</small> 🎲</button>';
+-    buttonsDiv.appendChild(btnSpawnRandom);
+-
+-    const btnSpawnCluster = document.createElement('div');
+-    btnSpawnCluster.innerHTML= '<button class="btnSpawn"><small>Spawn</small> ⭕</button>';
+-    buttonsDiv.appendChild(btnSpawnCluster);
+-
+-    
+-    btnSpawnClick.addEventListener('click', () => {
+-      const numberOfCreatures = parseInt(spawnNumberInput.value);
+-      spawnCreatures(species, numberOfCreatures, 'ClickSpawn');
+-    });
+-    btnSpawnRandom.addEventListener('click', () => {
+-      const numberOfCreatures = parseInt(spawnNumberInput.value);
+-      spawnCreatures(species, numberOfCreatures, 'randomSpwan');
+-    });
+-    btnSpawnCluster.addEventListener('click', () => {
+-      const numberOfCreatures = parseInt(spawnNumberInput.value);
+-      spawnCreatures(species, numberOfCreatures, 'ClusterSpwan');
+-    });
++    buttonsDiv.className = 'spawnButtons';
++    for (const [pattern, label] of [
++      ['ClickSpawn', 'Place 👉'],
++      ['randomSpawn', 'Random 🎲'],
++      ['ClusterSpawn', 'Cluster ⭕']
++    ]) {
++      const button = document.createElement('button');
++      button.className = 'btnSpawn';
++      button.textContent = label;
++      button.setAttribute('aria-label', label + ' ' + species.displayName);
++      button.addEventListener('click', () => requestSpawn(species, pattern));
++      buttonsDiv.appendChild(button);
++    }
+ 
+     div.appendChild(buttonsDiv);
+   
+@@ -122,12 +115,13 @@ function updateSpeciesList() {
+     //🏃💪↩
+     const infoDiv = document.createElement('div');
+     infoDiv.innerHTML = `
+-      <strong>${species.displayName}</strong><br>
++      <strong></strong>
+       ${bar(species.displaySpeed, 1, 5, "⚡")}
+       ${bar(species.displayRandomness, 0.001, 0.1, "🔀")}
+       ${bar(species.displayAgression, 1, 10, "⚔️")}
+     `;
+   
++    infoDiv.querySelector('strong').textContent = species.displayName;
+     innerDiv.appendChild(colorDiv);
+     innerDiv.appendChild(infoDiv);
+     markup.appendChild(div);
+@@ -138,7 +132,7 @@ function updateSpeciesList() {
+ }
+ //Helper species list bars:
+ const bar = (value, min, max, icon, color) => {
+-  const pct = ((value - min) / (max - min)) * 100;
++  const pct = Math.min(1, (value - min) / (max - min)) * 100;
+   const alpha = 0.5 + (pct / 100) * 0.5; // 0.2 -> 1.0
+   return `
+     <div style="display:flex; align-items:center; gap:0px; width:100%; margin:0px 0;">
+@@ -153,7 +147,7 @@ const bar = (value, min, max, icon, color) => {
+ 
+ //randomize color picker
+ function randomizeColor () {
+-  document.getElementById('SpeciesColor').value = '#'+ Math.floor(Math.random()*16777215).toString(16);
++  document.getElementById('SpeciesColor').value = '#'+ Math.floor(Math.random()*16777216).toString(16).padStart(6, '0');
+ }
+ document.addEventListener("DOMContentLoaded", function(event) { 
+   randomizeColor();
+diff --git a/js/help.js b/js/help.js
+index eb3cc017df6d553d82bc66348c8caf31e5092dd6..fc0117ac9c9adc9e8f1f3910231736328ff8bc8d 100644
+--- a/js/help.js
++++ b/js/help.js
+@@ -1,4 +1,5 @@
+ let helpBox;
++let helpTimer;
+ 
+ /**
+  * Defines helpBox to be manipulated by other functions
+@@ -24,7 +25,8 @@ function moveHelpBox(idTarget, text, helpB = helpBox) {
+     let vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0)
+ 
+     if (helpB) {
+-        setTimeout(x => {
++        clearTimeout(helpTimer);
++        helpTimer = setTimeout(() => {
+           helpB.style.display = 'block';
+           helpB.innerHTML = text;
+           helpB.style.position = 'absolute';
+@@ -53,7 +55,8 @@ function centerHelpBox(text, helpB = helpBox) {
+   let vh = window.innerHeight
+ 
+   if (helpB) {
+-      setTimeout(x => {
++      clearTimeout(helpTimer);
++      helpTimer = setTimeout(() => {
+         helpB.style.display = 'block';
+         helpB.innerHTML = text;
+         helpB.style.position = 'absolute';
+@@ -73,7 +76,7 @@ function centerHelpBox(text, helpB = helpBox) {
+ }
+ 
+   function hideHelpBox(helpB = helpBox){
+-    const helpBox = document.getElementById('helpBox');
++    clearTimeout(helpTimer);
+     helpB.classList.remove("show");
+     helpB.classList.remove("helpboxNoArrow");
+   }
+\ No newline at end of file
+diff --git a/js/sandcastle.js b/js/sandcastle.js
+index c97611b271408851ebbd273b1cb811d97e7d658c..2863a563580e5c0333a7723a1c432df759315e85 100644
+--- a/js/sandcastle.js
++++ b/js/sandcastle.js
+@@ -25,7 +25,8 @@ let magnetism = 2; //How many grains from a settled piece pieces will move towar
+ //Help (help.js)
+ defineHelpBox('helpBox');
+ //User-Interaction Variables
+-let mousedown = false;
++let activePointer = null;
++let imageRequest = 0;
+ let mouseX;
+ let mouseY;
+ //Bucket / Eraser Variables
+@@ -36,7 +37,7 @@ let colorBackground = '#000' //Color of empty space
+ let colorH = 40; // Hue component of color
+ let colorS = 81; // Saturation Component
+ let colorL = 62; // Lightness Component
+-let colorMode = 2; //0 = static, 1 = gradient, 3 = random
++let colorMode = 2; // 0 = static, 1 = random, 2 = gradient
+ 
+ //Grain object represents 1 cell in sandbox
+ function Grain(colorH, colorS, colorL, settled, changed) {
+@@ -78,52 +79,26 @@ function resizeCanvas() {
+ 
+ //Prep initial screen with physics-based Logo
+ function loadingAnimation() {
+-    ZeroGMode = true;
+     prepCanvas();
+-    loadInitialImage(false)
+-    document.addEventListener("touchstart", userstart);
+-    document.addEventListener("mousedown", userstart);
++    loadInitialImage(false);
+     setPickerColor(colorH,colorS,colorL);
+     setTimeout(() => {
+         //Show help for inactive user
+-        if (!isrunning) centerHelpBox("Click and hold to start pouring sand");
++        if (!isrunning && controlls.classList.contains("hidden")) centerHelpBox("Press and hold to pour sand");
+     }, 6000);
+ }
+ 
+-//Real game starts when User interacts with screen 
+-function userstart() {
+-    hideHelpBox()
+-    document.removeEventListener("touchstart", userstart);
+-    document.removeEventListener("mousedown", userstart);
+-    startGame()
+-    //Show Initial help
+-    moveHelpBox("menuBtn", "Click here for fun options");
+-    setTimeout(() => {
+-        hideHelpBox()
+-    }, 6000);
+-}
+-
+-//Starts Physics- and Rendering-Loops
++// Starting from the canvas keeps the welcome image still while choosing tools.
+ function startGame() {
+     isrunning = true;
+-    ZeroGMode = false;
+-
++    hideHelpBox();
++    if (controlls.classList.contains('hidden')) {
++        moveHelpBox("menuBtn", "Open the tools to change the sand");
++        setTimeout(() => hideHelpBox(), 6000);
++    }
+     gameLoop();
+     requestAnimationFrame(renderLoop);
+ }
+-//Restart game and reset canvas + sandbox (allows resize)
+-//Optional image will be loaded to sandbox after reset
+-function restartGame(image = false) {
+-    isrunning = false;
+-    setTimeout(() => {
+-        resizeCanvas();
+-        prepCanvas();
+-        if (image) {
+-            prepImage(image, true);
+-        }
+-        startGame();
+-    }, 300);
+-}
+ 
+ //Set canvas variables
+ function prepCanvas() {
+@@ -144,7 +119,6 @@ function gameLoop() {
+ }
+ 
+ //Renders Current Sandbox to Canvas based on browser framerate
+-let frameToggle = true;
+ function renderLoop() {
+     drawSandbox();
+     if (isrunning) {
+@@ -155,76 +129,33 @@ function renderLoop() {
+ 
+ //USER INTERACTION --------------------------------------------------------------------------
+ 
+-let mouseMoveListener;
+-let mouseUpListener;
+-
+-function getPositionFromEvent(evt, canvas) {
+-    if (evt.touches) {
+-        evt = evt.touches[0]; // Get first touch
+-    }
+-    return getMousePos(canvas, evt);
+-}
+-
+-//Listen for klick
+-canvas.addEventListener('mousedown', function (evt) {
+-    mousedown = true;
+-    let pos = getPositionFromEvent(evt, canvas);
++// Capture the active pointer so a release outside the canvas also stops pouring.
++function updatePointer(event) {
++    const pos = getMousePos(canvas, event);
+     mouseX = pos.x;
+     mouseY = pos.y;
++}
+ 
+-    addMouseListeners(); // Add listeneres for end of klick
++canvas.addEventListener('pointerdown', event => {
++    if (activePointer !== null || event.button !== 0) return;
++    activePointer = event.pointerId;
++    canvas.setPointerCapture(activePointer);
++    updatePointer(event);
++    if (!isrunning) startGame();
++    else checkClick(); // A quick tap can finish between two physics ticks.
+ });
+-//Listen for touch
+-canvas.addEventListener('touchstart', function (evt) {
+-    evt.preventDefault(); // Prevent default actions like scrolling
+-    mousedown = true;
+-    let pos = getPositionFromEvent(evt, canvas);
+-    mouseX = pos.x;
+-    mouseY = pos.y;
+ 
+-    addTouchListeners(); // Add listeneres for end of touch
++canvas.addEventListener('pointermove', event => {
++    if (event.pointerId === activePointer) updatePointer(event);
+ });
+-//Handle touch moves
+-function addTouchListeners() {
+-    touchMoveListener = function (e) {
+-        e.preventDefault(); // Prevent scrolling
+-        let pos = getPositionFromEvent(e, canvas);
+-        mouseX = pos.x;
+-        mouseY = pos.y;
+-    };
+-    canvas.addEventListener('touchmove', touchMoveListener);
+-
+-    // Listen for end
+-    touchEndListener = function () {
+-        mousedown = false;
+-
+-        // Remove listeners
+-        canvas.removeEventListener('touchmove', touchMoveListener);
+-        canvas.removeEventListener('touchend', touchEndListener);
+-        canvas.removeEventListener('touchcancel', touchEndListener); // Handle cancellation
+-    };
+-    canvas.addEventListener('touchend', touchEndListener);
+-    canvas.addEventListener('touchcancel', touchEndListener); // Handle cancellation
+-}
+-//Handle mouse moves
+-function addMouseListeners() {
+-    mouseMoveListener = function (e) {
+-        let pos = getPositionFromEvent(e, canvas);
+-        mouseX = pos.x;
+-        mouseY = pos.y;
+-    };
+-    canvas.addEventListener('mousemove', mouseMoveListener);
+-
+-    // Listen for end
+-    mouseUpListener = function () {
+-        mousedown = false;
+-
+-        // Remove listeners
+-        canvas.removeEventListener('mousemove', mouseMoveListener);
+-        canvas.removeEventListener('mouseup', mouseUpListener);
+-    };
+-    document.addEventListener('mouseup', mouseUpListener);
++function endStroke(event) {
++    if (event.pointerId === activePointer) activePointer = null;
+ }
++canvas.addEventListener('pointerup', endStroke);
++canvas.addEventListener('pointercancel', endStroke);
++canvas.addEventListener('lostpointercapture', endStroke);
++window.addEventListener('blur', () => { activePointer = null; });
++
+ //Calculate position on canvas
+ function getMousePos(canvas, evt) {
+     const rect = canvas.getBoundingClientRect();
+@@ -244,7 +175,7 @@ function getArrayIndexForMouse(x, y) {
+ }
+ //Every frame trigger interaction if mouse is clicked / touched
+ function checkClick() {
+-    if (mousedown) {
++    if (activePointer !== null) {
+         const mouseIndex = getArrayIndexForMouse(mouseY, mouseX);
+         eraserMode ? deleteSand(mouseIndex.x, mouseIndex.y) : spawnSand(mouseIndex.x, mouseIndex.y, chooseColor());
+         setPickerColor(colorH, colorS, colorL);
+@@ -286,12 +217,15 @@ function deleteSand(x, y) {
+ // Bucket Size
+ const sizeRange = document.getElementById("sizeRange");
+ sizeRange.value = spawnAmount;
+-sizeRange.addEventListener("change", () => spawnAmount = parseInt(sizeRange.value));
++sizeRange.addEventListener("input", () => spawnAmount = parseInt(sizeRange.value));
+ 
+ //choose single sand color
+ const colorPicker = document.getElementById("sandColor");
+ const c0Btn = document.getElementById("c0Btn");
+-colorPicker.addEventListener("input", x => setHslColorFromHex(colorPicker.value));
++colorPicker.addEventListener("input", () => {
++    setHslColorFromHex(colorPicker.value);
++    c0Btn.style.background = colorPicker.value;
++});
+ 
+ //Upload / download Image
+ document.getElementById('imageInput').addEventListener('change', function (e) {loadCustomImage(e)});
+@@ -306,13 +240,10 @@ for (var i = 0; i < choiceBtns.length; i++) {
+ //Handle keyboard inputs
+ window.addEventListener("keydown", (e) => {
+ 
+-    switch (e.key) {
+-        case "m":
+-        case"M":
+-        case "Escape":
+-            //Menu (controlls)
+-            toggleControllVisibility();
+-            break;  
++    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
++    if (e.key.toLowerCase() === 'm' || (e.key === 'Escape' && !controlls.classList.contains('hidden'))) {
++        toggleControllVisibility();
++        menuBtn.focus();
+     }
+ });
+ 
+@@ -321,13 +252,10 @@ const menuBtn = document.getElementById("menuBtn");
+ 
+ //Open / close menu
+ function toggleControllVisibility() {
+-    if (controlls.classList.contains("hidden")) {
+-        controlls.classList.remove("hidden");
+-        menuBtn.innerHTML = "❌"
+-    } else {
+-        controlls.classList.add("hidden");
+-        menuBtn.innerHTML = "🛠️"
+-    }
++    hideHelpBox();
++    const hidden = controlls.classList.toggle('hidden');
++    menuBtn.setAttribute('aria-expanded', String(!hidden));
++    menuBtn.textContent = hidden ? '🛠️' : '❌';
+ }
+ 
+ //Return Hue component of HSL color depending on current colorMode
+@@ -371,14 +299,10 @@ function toogleMagnetism() {
+ }
+ //ZeroG on/off
+ function toggleZeroG() {
+-    if (ZeroGMode) {
+-        // document.getElementById("zeroGBtn").innerHTML = "👩‍🚀"
+-        document.getElementById("zeroGBtn").classList.remove("active")
+-    } else{
+-        // document.getElementById("zeroGBtn").innerHTML = "🌍" 	        
+-        document.getElementById("zeroGBtn").classList.add("active")
+-    }
+     ZeroGMode = !ZeroGMode;
++    const button = document.getElementById('zeroGBtn');
++    button.classList.toggle('active', ZeroGMode);
++    button.setAttribute('aria-pressed', String(ZeroGMode));
+ }
+ //Choice Buttons (color-modes / eraser) - only one can be active
+ function choiceBtnClick(x) {
+@@ -491,7 +415,14 @@ function clearScreen() {
+     ctx.fillRect(0, 0, canvas.width, canvas.height);
+ }
+ 
+-//fill sandbox array with 0s
++function clearSandbox() {
++    imageRequest++;
++    document.getElementById("imageError").textContent = "";
++    emptySandbox();
++    drawSandbox();
++}
++
++// Mark every cell as empty and due for a redraw.
+ function emptySandbox() {
+     for (let i = grainNumV - 1; i >= 0; i--) {
+         for (let j = grainNum - 1; j >= 0; j--) {
+@@ -519,31 +450,28 @@ function drawSandbox() {
+     }
+ }
+ 
+-//Change grainSize and reset game while keeping curent image
+-function changeGrainSize(size){
+-    let sizeFactor = parseInt(grainSize / size);
+-    grainSize = size;
+-
+-    const tempCanvas = document.createElement('canvas');   
+-    tempCanvas.width = canvas.width;
+-    tempCanvas.height = canvas.height;
+-    const tempCtx = tempCanvas.getContext('2d');
+-    tempCtx.filter = 'blur('+sizeFactor+'px)';
++// Resample the displayed image synchronously. Keep the existing game loop and gravity mode.
++function changeGrainSize(size) {
++    size = Number(size);
++    if (grainSize === size) return;
++    drawSandbox();
++    const snapshot = document.createElement('canvas');
++    snapshot.width = canvas.width;
++    snapshot.height = canvas.height;
++    const tempCtx = snapshot.getContext('2d');
++    tempCtx.filter = 'blur(' + Math.floor(grainSize / size) + 'px)';
+     tempCtx.drawImage(canvas, 0, 0);
+-
+-    const imageDataUrl = tempCanvas.toDataURL('image/png');
+-    const image = new Image();
+-    image.src = imageDataUrl;
+-    image.onload = function() {
+-        restartGame(image)
+-    };
++    grainSize = size;
++    resizeCanvas();
++    prepCanvas();
++    prepImage(snapshot, true);
+ }
+ 
+ let gradientCnt = 0
+ //Slowly shift color for Gradient mode
+ function shiftGradient() {
+     if (gradientCnt == 2) {
+-        colorH = colorH == 361 ? 0 : colorH + 1;
++        colorH = (colorH + 1) % 360;
+         gradientCnt = 0;
+     }
+     gradientCnt++;
+@@ -639,8 +567,8 @@ function prepImage(image, keepAspect) {
+         let canvasHeight = canvas.height;
+         let canvasRatio = canvasWidth / canvasHeight;
+         
+-        let width = image.naturalWidth;
+-        let height = image.naturalHeight;
++        let width = image.naturalWidth || image.width;
++        let height = image.naturalHeight || image.height;
+         let imageRatio = width / height;
+         
+         let drawWidth, drawHeight, offsetX, offsetY;
+@@ -698,30 +626,24 @@ function processImage(width, height) {
+     drawSandbox();
+ }
+ 
+-//Loade an image from upload event and check it
+-function loadCustomImage(e) {
+-    if (e.target.files && e.target.files[0]) {
+-        const file = e.target.files[0];
+-
+-        // Ensure it's an image
+-        if (file.type.match('image.*')) {
+-            const reader = new FileReader();
+-
+-            reader.onload = function(evt) {
+-                const img = new Image();
+-                img.onload = function() {
+-                    prepImage(img, true);
+-                };
+-                
+-                img.src = evt.target.result; // Set image source to data URL
+-                canvas.style.display = 'block'; // Show canvas
+-            };
+-
+-            // Read the file as Data URL
+-            reader.readAsDataURL(file);
+-        } else {
+-            console.error('File is not an image.');
+-        }
++// Ignore an older image if another upload or Clear finishes first.
++async function loadCustomImage(event) {
++    const file = event.target.files[0];
++    if (!file) return;
++    event.target.value = '';
++    const request = ++imageRequest;
++    const error = document.getElementById('imageError');
++    error.textContent = '';
++    const image = new Image();
++    const url = URL.createObjectURL(file);
++    try {
++        image.src = url;
++        await image.decode();
++        if (request === imageRequest) prepImage(image, true);
++    } catch {
++        if (request === imageRequest) error.textContent = 'Could not open this image. Try a PNG or JPEG.';
++    } finally {
++        URL.revokeObjectURL(url);
+     }
+ }
+ 
+@@ -744,10 +666,11 @@ function saveCanvasAsPNG(metadata = "") {
+ //Load Logo for game start
+ function loadInitialImage(keepAspect) {
+     const image = new Image();
+-    image.src = '/images/sandbox.png'; // Path to your image
++    const request = imageRequest;
+     image.onload = () => {
+-        prepImage(image, keepAspect);
++        if (!isrunning && request === imageRequest) prepImage(image, keepAspect);
+     };
++    image.src = '/images/sandbox.png';
+ }
+ 
+ // SIMULATION -------------------------------------------------------------------------------------------------------------
+@@ -852,11 +775,11 @@ function gravity(i,j) {
+             } else {
+                 //sits on top of settled piece -> settled == piece below
+                 if (!stickyMode && !ZeroGMode) {
+-                    let leftFree = j >= 0 && (sandbox[i+1][j-1] === 0 || sandbox[i+1][j-1] === 1);
+-                    let rightFree = j <= sandbox[i].length && (sandbox[i+1][j+1] === 0 || sandbox[i+1][j+1] === 1);
++                    let leftFree = j > 0 && (sandbox[i+1][j-1] === 0 || sandbox[i+1][j-1] === 1);
++                    let rightFree = j < sandbox[i].length - 1 && (sandbox[i+1][j+1] === 0 || sandbox[i+1][j+1] === 1);
+                     if(leftFree && rightFree) {
+                         //Move in random direction down
+-                        if (Math.random > .499) {
++                        if (Math.random() < 0.5) {
+                             sandbox[i][j].changed = true;
+                             sandbox[i + 1][j + 1] = sandbox[i][j];
+                             sandbox[i][j] = 1;
+diff --git a/projects/EcosystemSim/index.html b/projects/EcosystemSim/index.html
+index 7c53546954ecb4065086b41c7b50dfa04c1bb8f8..988ffe3f9c52a8736de065f1bb10f6d3d23e4e3c 100644
+--- a/projects/EcosystemSim/index.html
++++ b/projects/EcosystemSim/index.html
+@@ -3,10 +3,10 @@
+ 
+ <head>
+     <meta charset="UTF-8">
+-    <meta content="width=device-width" name="viewport" user-scalable=0 />
++    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <link rel="stylesheet" href="/css/fonts.css">
+     <link rel="stylesheet" href="/css/style.css?v=2">
+-    <link rel="stylesheet" href="/css/ecoStyle.css?v=2">
++    <link rel="stylesheet" href="/css/ecoStyle.css?v=3">
+     <link rel="stylesheet" href="/css/nav.css">
+     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+     <title>Ecosystem Sim - Leon Rasner</title>
+@@ -22,8 +22,11 @@
+             <a href="/projects/" aria-current="location" class="nav">Playground</a>
+         </nav>
+     </header>
+-    <div id="EvoContent">
+-        <canvas id="evoCanvas" width="1000" height="1000"></canvas>
++    <main id="EvoContent">
++        <div class="world">
++            <canvas id="evoCanvas" width="1000" height="1000" aria-label="Ecosystem simulation"></canvas>
++            <div id="placement" role="status"></div>
++        </div>
+         <div class="Ui">
+             <div class="topUi">
+                 <div class="UiMainContainer">
+@@ -31,31 +34,24 @@
+                         <h3>Controls</h3>
+                         <label for="gameSpeed">Simulation Speed:</label>
+                         <input type="range" id="gameSpeed" min="1" max="100" value="30" step="1">
+-                        <br>
+                         <button id="pauseButton">Pause</button>
+-                        <br>
+                         <button id="resetButton">Reset Simulation</button>
+                     </div>
+                     <div id="createSpecies" class="containerFoldable">
+-                        <h4 id="openSpeciesButton">Create New Species +</h4>
++                        <button id="openSpeciesButton" aria-expanded="false" aria-controls="speciesContainer">Create New Species +</button>
+                         <div class="UiContainer hidden" id="speciesContainer">
+                             <label for="SpeciesName">Species Name:</label>
+                             <input type="text" id="SpeciesName" value="New Species">
+-                            <br>
+                             <label for="SpeciesColor">Color:</label>
+                             <input type="color" value="#FF9999" id="SpeciesColor" />
+-                            <br>
+                             <label for="SpeciesSpeed">⚡ Speed:</label>
+                             <input type="range" id="SpeciesSpeed" min="1" max="5" value="3" step="1">
+-                            <br>
+                             <label for="SpeciesDirection">🔀 Movement randomness:</label>
+                             <input type="range" id="SpeciesDirection" min="0.001" max="0.1" value="0.02" step="0.001">
+-                            <br>
+                             <label for="SpeciesAgression">⚔️ Aggressiveness:</label>
+                             <input type="range" id="SpeciesAgression" min="1" max="10" value="1" step="1">
+-                            <br>
+                             <button id="speciesButton">Create New Species</button>
+-                            <p id="validationMessageCreateSpecies" style="color: red;"></p>
++                            <p id="validationMessageCreateSpecies" role="alert"></p>
+                         </div>
+                     </div>
+                 </div>
+@@ -65,47 +61,31 @@
+                         <div class="SpeciesHeader">
+                             <h3>Species</h3>
+                             <div>
+-                                <label for="spawnNumberInput">Sapwn number:</label>
+-                                <input type="number" id="spawnNumberInput" value="50">
++                                <label for="spawnNumberInput">Spawn count:</label>
++                                <input type="number" id="spawnNumberInput" min="1" max="1000" step="1" value="50" required>
+                             </div>
+                         </div>
+-                        <div id="speciesListContainer">
+-                
+-                        </div>
+-                        </br>
+-                        <strong style="color: green;">Choose a species and click Spawn</strong>
+-                        <span id="validationMessageSpeciesSpawn" style="color: red;"></span>
++                        <span id="validationMessageSpeciesSpawn" role="alert"></span>
++                        <div id="speciesListContainer"></div>
+                     </div>
+                 </div>
+             </div>
+             <div class="bottomUi">
+                 <h3>Population history</h3>
+-                <canvas id="chartCanvas" width="900" height="200"></canvas>
++                <canvas aria-label="Population history by species" id="chartCanvas" width="900" height="200"></canvas>
+             </div>
+ 
+         </div>
+-    </div>
+-
++    </main>
+ 
+     <footer>
+         <span lang="en"><a href="/">&copy; Leon Rasner</a> | <a href="/imprint/">Imprint</a> | <a href="/Privacy/">Privacy</a></span>
+     </footer>
+ 
+-
+-
+-    
+     <script src="/js/ecoSim/EcoCreatures.js"></script>
+-    <script src="/js/ecoSim/EcoChart.js"></script>
+-    <script src="/js/ecoSim/EcoScript.js"></script>
+-    <script src="/js/ecoSim/EcoUi.js"></script>
++    <script src="/js/ecoSim/EcoChart.js?v=2"></script>
++    <script src="/js/ecoSim/EcoScript.js?v=2"></script>
++    <script src="/js/ecoSim/EcoUi.js?v=2"></script>
+ </body>
+ 
+ </html>
+-
+-<style>
+-    @media only screen and (max-width: 800px) {
+-        #EvoContent{
+-            flex-direction: column;
+-        }
+-    }
+-</style>
+\ No newline at end of file
+diff --git a/projects/WordleSolver/index.html b/projects/WordleSolver/index.html
+index 7834daa9b2fb31112cbc5e15c96bafac20651d38..c3ff16628e4b6ffddafe4f2d129e59c979c6635c 100644
+--- a/projects/WordleSolver/index.html
++++ b/projects/WordleSolver/index.html
+@@ -1,25 +1,19 @@
+ <!DOCTYPE html>
+ <html lang="en">
+-<meta content="width=device-width, initial-scale=1" name="viewport" />
+-
+ <head>
++    <meta charset="UTF-8">
++    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <title>Wordle Solver - Leon Rasner</title>
+     <meta name="description" content="A fun coding experiment to help you solve wordle games.">
+-    <link rel="stylesheet" href="/css/wordleStyle.css?v=3">
+-    <link rel="stylesheet" href="/css/help.css">
++    <link rel="stylesheet" href="/css/wordleStyle.css?v=4">
+     <link rel="stylesheet" href="/css/nav.css">
+     <link rel="icon" type="image/x-icon" href="../../images/favicon.ico">
+-    <script src="jquery-3.6.3.min.js"></script>
+     <script src="data.js"></script>
+-    <script src="processor.js"></script>
+-    <script src="script.js?v=2"></script>
+-    <script src="/js/help.js?v=2"></script>
++    <script src="processor.js?v=2" defer></script>
++    <script src="script.js?v=3" defer></script>
+ </head>
+ 
+ <body>
+-    <div id="helpSection">
+-        <span id="helpBox">help</span>
+-    </div>
+     <header class="game-header" lang="en">
+         <nav class="pageHeaderNav" aria-label="Main">
+             <a href="/" class="nav">Home</a>
+@@ -29,79 +23,74 @@
+         </nav>
+     </header>
+     <header id="headerWordle">
+-        <!-- <div id="headerLeft" title="help">
+-            <span id="help">?</span>
+-        </div> -->
+-        <div id="headerLeft" title="Enable to automatically fill recomended Word">
+-            <label class="switch">
++        <label id="headerLeft">
++            <span class="switch">
+                 <input type="checkbox" id="autofillSwitch">
+                 <span class="slider round"></span>
+-            </label>
+-            <span id="spanLeft">Auto-fill Words</span>
+-        </div>
+-
++            </span>
++            Auto-fill words
++        </label>
+         <div id="headerCenter">
+             <h1>Solve your wordle</h1>
+         </div>
+-
+-        <div id="headerRight" title="Enable to get better starting recomendtions (less fun)">
+-            <span id="spanRight">Disable easy mode</span>
+-            <label class="switch">
+-                <input type="checkbox" id="tryhardSwitch">
++        <label id="headerRight" title="Prefer common words over random suggestions">
++            Ranked words
++            <span class="switch">
++                <input type="checkbox" id="tryhardSwitch" checked>
+                 <span class="slider round"></span>
+-            </label>
+-        </div>
++            </span>
++        </label>
+     </header>
+-    <div class="content">
+-
++    <main class="content">
++        <div id="hint" role="status"></div>
+         <div id="inputContainer">
+             <div class="row">
+-                <div class="cell clickable selected" id="cell-1-1"></div>
+-                <div class="cell clickable" id="cell-2-1"></div>
+-                <div class="cell clickable" id="cell-3-1"></div>
+-                <div class="cell clickable" id="cell-4-1"></div>
+-                <div class="cell clickable" id="cell-5-1"></div>
+-                <button class="btnRow" id="btnRow1"></button>
++                <button class="cell" id="cell-1-1" disabled></button>
++                <button class="cell" id="cell-2-1" disabled></button>
++                <button class="cell" id="cell-3-1" disabled></button>
++                <button class="cell" id="cell-4-1" disabled></button>
++                <button class="cell" id="cell-5-1" disabled></button>
++                <button class="btnRow" aria-label="Confirm row" id="btnRow1"></button>
+             </div>
+             <div class="row">
+-                <div class="cell" id="cell-1-2"></div>
+-                <div class="cell" id="cell-2-2"></div>
+-                <div class="cell" id="cell-3-2"></div>
+-                <div class="cell" id="cell-4-2"></div>
+-                <div class="cell" id="cell-5-2"></div>
+-                <button class="btnRow" id="btnRow2"></button>
++                <button class="cell" id="cell-1-2" disabled></button>
++                <button class="cell" id="cell-2-2" disabled></button>
++                <button class="cell" id="cell-3-2" disabled></button>
++                <button class="cell" id="cell-4-2" disabled></button>
++                <button class="cell" id="cell-5-2" disabled></button>
++                <button class="btnRow" aria-label="Confirm row" id="btnRow2"></button>
+             </div>
+             <div class="row">
+-                <div class="cell" id="cell-1-3"></div>
+-                <div class="cell" id="cell-2-3"></div>
+-                <div class="cell" id="cell-3-3"></div>
+-                <div class="cell" id="cell-4-3"></div>
+-                <div class="cell" id="cell-5-3"></div>
+-                <button class="btnRow" id="btnRow3"></button>
++                <button class="cell" id="cell-1-3" disabled></button>
++                <button class="cell" id="cell-2-3" disabled></button>
++                <button class="cell" id="cell-3-3" disabled></button>
++                <button class="cell" id="cell-4-3" disabled></button>
++                <button class="cell" id="cell-5-3" disabled></button>
++                <button class="btnRow" aria-label="Confirm row" id="btnRow3"></button>
+             </div>
+             <div class="row">
+-                <div class="cell" id="cell-1-4"></div>
+-                <div class="cell" id="cell-2-4"></div>
+-                <div class="cell" id="cell-3-4"></div>
+-                <div class="cell" id="cell-4-4"></div>
+-                <div class="cell" id="cell-5-4"></div>
+-                <button class="btnRow" id="btnRow4"></button>
++                <button class="cell" id="cell-1-4" disabled></button>
++                <button class="cell" id="cell-2-4" disabled></button>
++                <button class="cell" id="cell-3-4" disabled></button>
++                <button class="cell" id="cell-4-4" disabled></button>
++                <button class="cell" id="cell-5-4" disabled></button>
++                <button class="btnRow" aria-label="Confirm row" id="btnRow4"></button>
+             </div>
+             <div class="row">
+-                <div class="cell" id="cell-1-5"></div>
+-                <div class="cell" id="cell-2-5"></div>
+-                <div class="cell" id="cell-3-5"></div>
+-                <div class="cell" id="cell-4-5"></div>
+-                <div class="cell" id="cell-5-5"></div>
+-                <button class="btnRow" id="btnRow5"></button>
++                <button class="cell" id="cell-1-5" disabled></button>
++                <button class="cell" id="cell-2-5" disabled></button>
++                <button class="cell" id="cell-3-5" disabled></button>
++                <button class="cell" id="cell-4-5" disabled></button>
++                <button class="cell" id="cell-5-5" disabled></button>
++                <button class="btnRow" aria-label="Confirm row" id="btnRow5"></button>
+             </div>
+             <div class="row">
+-                <div class="cell" id="cell-1-6"></div>
+-                <div class="cell" id="cell-2-6"></div>
+-                <div class="cell" id="cell-3-6"></div>
+-                <div class="cell" id="cell-4-6"></div>
+-                <div class="cell" id="cell-5-6"></div>
+-                <button class="btnRow" id="btnRow6"></button>
++                <button class="cell" id="cell-1-6" disabled></button>
++                <button class="cell" id="cell-2-6" disabled></button>
++                <button class="cell" id="cell-3-6" disabled></button>
++                <button class="cell" id="cell-4-6" disabled></button>
++                <button class="cell" id="cell-5-6" disabled></button>
++                <button class="btnRow" aria-label="Confirm row" id="btnRow6"></button>
+             </div>
+         </div>
+ 
+@@ -130,7 +119,7 @@
+                 <button data-key="L" class="key">L</button>
+             </div>
+             <div class="keyRow">
+-                <button data-key="Enter" class="keySpecial" id="enterKey">
++                <button data-key="Enter" class="keySpecial" id="enterKey" aria-label="Enter">
+                     <svg width="1.5rem" height="1rem" viewBox="0 0 92 75" fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+                         <path
+@@ -145,7 +134,7 @@
+                 <button data-key="B" class="key">B</button>
+                 <button data-key="N" class="key">N</button>
+                 <button data-key="M" class="key">M</button>
+-                <button data-key="Back" class="keySpecial" id="backspaceKey">
++                <button data-key="Backspace" class="keySpecial" id="backspaceKey" aria-label="Backspace">
+                     <svg width="1.5rem" height="1rem" viewBox="0 0 102 69" fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+                         <path d="M4.9082 34.9749L34.9271 4.95605H97.0355V64.9938H34.9271L4.9082 34.9749Z" stroke="white"
+@@ -157,16 +146,16 @@
+             </div>
+         </div>
+ 
+-        <div class="outputContainer">
++        <div class="outputContainer" aria-live="polite">
+             <div class="row">
+-                <span id="recBlurb">I'm 0.005% sure you should try:</span>
++                <span id="recBlurb"></span>
+             </div>
+             <div class="row">
+-                <span id="output">WORDS</span>
++                <span id="output"></span>
+             </div>
+             <button type="button" id="btnAnother">give me another word</button>
+         </div>
+-    </div>
++    </main>
+     <footer>
+         <span lang="en"><a href="/">&copy; Leon Rasner</a> | <a href="/imprint/">Imprint</a> | <a href="/Privacy/">Privacy</a></span>
+     </footer>
+diff --git a/projects/WordleSolver/processor.js b/projects/WordleSolver/processor.js
+index 3c60ce062ebf11ec0443684bbe623e522f0d5f4c..fd6cfcd56cce27114179de83ddaff86d10bc28b4 100644
+--- a/projects/WordleSolver/processor.js
++++ b/projects/WordleSolver/processor.js
+@@ -1,100 +1,17 @@
+-var wordList = words;
+-var inputArray = [];
+-var tryhard = false;
+-
+-//Listen for tryhard mode
+-document.addEventListener('DOMContentLoaded', function () {
+-    var checkbox = document.querySelector('input[type="checkbox"]#tryhardSwitch');
+-    checkbox.addEventListener('change', function () {
+-      if (checkbox.checked) {
+-        //tryhardmode turned on - rewrites recomendation
+-        tryhard = true;
+-        if(wordList[0] != "crane") {
+-            wordList.filter(word => word != "crane")
+-            wordList.unshift("crane")
+-        }
+-        currentRec = querryWords(null); 
+-        $("#output").text(currentRec);
+-        $("#recBlurb").text(`I'm sure you should try`);
+-      } else {
+-        //tryhardmode turned off - rewrites recomendation
+-        tryhard = false;
+-        currentRec = querryWords(null);
+-        $("#output").text(currentRec);
+-        writeCertainty();
+-      }
+-    });
+-  });
+-
+-function querryWords (input) {
+-    //takes Array containing 5 letter word & results like:
+-    // [["W",0],["O",1],["R",0],["D",2],["S",0]]
+-    // 0 -> wrong, 1 -> almost, 2 -> right
+-    //pushes it to inputArray
+-    if (input != null) {
+-        return shortenWordList(input)[0];
+-    } else if (input == null && tryhard == false) {
+-        //if no array was given & tryhard mode is off, returns random word
+-        return getRandomWord();
+-    } else {
+-        //else (tryhard mode is on) returns best recomdendation
+-        return wordList[0];
++// Reproduce the clues a candidate would give. Exact matches consume copies
++// before misplaced matches, so a grey duplicate does not exclude the letter.
++function matchesClues(candidate, guess, clues) {
++    const unused = candidate.split('');
++    for (let i = 0; i < guess.length; i++) {
++        const exact = candidate[i] === guess[i];
++        if (exact !== (clues[i] === 2)) return false;
++        if (exact) unused[i] = null;
+     }
+-}
+-
+-function shortenWordList (input) {
+-    //Reduce word list by all words that can be excluded based on input
+-    for (let i = 0; i < input.length; i++) {
+-        //Check if letter at i is wrong (0) and input doesn't contain an instance where it's right (2)
+-        if (input[i][1] == 0 && !input.some(function(e) {return e.includes(input[i][0]) && e.includes(2)})) {
+-            wordList = wordList.filter(function(value, index, arr){
+-                return !value.includes(input[i][0].toLowerCase());
+-            });
+-        } else if (input[i][1] == 1) {
+-            wordList = wordList.filter(function(value, index, arr){ 
+-                return ((value[0] == input[i][0].toLowerCase() 
+-                || value[1] == input[i][0].toLowerCase()
+-                || value[2] == input[i][0].toLowerCase() 
+-                || value[3] == input[i][0].toLowerCase()
+-                || value[4] == input[i][0].toLowerCase())
+-                && value[i] != input[i][0].toLowerCase());
+-            });
+-        } else if (input[i][1] == 2) {
+-            wordList = wordList.filter(function(value, index, arr){
+-                return value[i] == input[i][0].toLowerCase();
+-            });
+-        }
+-    }
+-    return wordList;
+-}
+-
+-function getRandomWord () {
+-    return words[Math.floor(Math.random()*wordList.length)];
+-}
+-
+-function getcertainty () {
+-    if (wordList.length == 0) return 0;
+-    return Math.round((1 / wordList.length * 100) * 1000) / 1000;
+-}
+-
+-function pushWordToBack () {
+-    wordList.push(wordList.shift());
+-}
+-
+-function writeCertainty() {
+-    
+-    let certainty = getcertainty();
+-    if (certainty != 0) {
+-        $("#recBlurb").text(`I'm ${certainty}% sure you should try`);
+-    } else {
+-        impossibleWord();
++    for (let i = 0; i < guess.length; i++) {
++        if (clues[i] === 2) continue;
++        const index = unused.indexOf(guess[i]);
++        if ((index >= 0) !== (clues[i] === 1)) return false;
++        if (index >= 0) unused[index] = null;
+     }
++    return true;
+ }
+-
+-function impossibleWord() {
+-    $("#recBlurb").text(`The word you are looking for does not seem to exist. Did you enter something incorrectly? Please reload the page and try again.`);
+-    $("#recBlurb").toggleClass('falseInput');
+-    $("#output").text('???');
+-    $("#output").toggleClass('falseInput');
+-    throw new Error("Impossibe input. Reload Page")
+-}
+\ No newline at end of file
+diff --git a/projects/WordleSolver/script.js b/projects/WordleSolver/script.js
+index 99c8046c88a77e53eb819812da10a14e76271184..586ffb9c370777e6a951633f31a84865732d1381 100644
+--- a/projects/WordleSolver/script.js
++++ b/projects/WordleSolver/script.js
+@@ -1,295 +1,182 @@
+-var currentRow = 1;
+-var lastClicked = "cell-1-1";
+-var lastClickedTemp;
+-var currentRec = getRandomWord();
+-var autofill = false;
+-
+-$(document).ready(function () {
+-    //TODO: i won button
+-
+-    //Asign 5 letter word as Recomendation
+-    currentRec = querryWords(null);
+-    $("#output").text(currentRec);
+-
+-    //Enable easy mode by default
+-    $("#tryhardSwitch").click();
+-
+-    //Show Initial help
+-    defineHelpBox('helpBox');
+-    moveHelpBox("cell-1-1", "Enter the same word as in your current wordle game, or try the suggestion below.");
+-
+-    //Select container by click
+-    $("#inputContainer").on('click', '.clickable', function (e) {
+-        if (lastClicked != null) { $(`#${lastClicked}`).removeClass("selected") }
+-        lastClicked = e.target.id;
+-        if ($(e.target).hasClass("clickable")) { $(`#${lastClicked}`).addClass("selected"); }
+-    });
+-
+-    //Virtual Keyboard
+-    $(".key").click(function (el) {
+-        let key = $(this).attr("data-key");
+-        if (key.match(/[a-z]/i) && lastClicked !== null) {
+-            $(`#${lastClicked}`).text(key);
+-            selectNext();
+-        };
+-        checkRowSelected();
+-    })
+-
+-    //Real Keypress
+-    $(document).keyup(function (e) {
+-        //Input Letter
+-        if (e.which > 64 && e.which < 91) {
+-            let key = e.key.toUpperCase();
+-            if (key.match(/[a-z]/i) && lastClicked !== null) {
+-                $(`#${lastClicked}`).text(key);
+-                selectNext();
+-            };
+-            checkRowSelected();
+-        //Enter
+-        } else if (e.which == 13 && checkRowSelectedALT()) {
+-            enterWord();
+-        } else if (e.which == 13 && checkClickableNext()) {
+-            finishRow();
+-        //Backspace
+-        } else if (e.which == 8) {
+-            //Delete Cell content & selct previous cell
+-            selectPrevious()
+-            checkRowSelected()
+-        }
+-    });
+-    
+-    //Button Press (Enter)
+-    $("#inputContainer").on('click', `.btnClickable`, function (e) {
+-        enterWord();
+-    });
+-
+-    //Virtual keybaord Enter
+-    $("#keyboardContainer").on('click', `#enterKey`, function (e) {
+-        if (checkRowSelectedALT()) {
+-            enterWord();
+-        } else if (checkClickableNext()) {
+-            finishRow();
+-        }
+-    });
+-
+-    //Virtual keybaord Backspace
+-    $("#keyboardContainer").on('click', `#backspaceKey`, function (e) {
+-        selectPrevious()
+-        checkRowSelected()
+-    });
+-
+-    $("#inputContainer").on('click', `.btnClickableNext`, function (e) {
+-        finishRow();
+-    });
+-     
+-    //Listen for btnAnother
+-    $("#outputContainer").on('click', '#btnAnother', function (e) {
+-    if ($(".btnClickableNext").length == 0 && $(".btnWait").length == 0) {
+-        anotherRec();
+-        
+-    }
+-});
+-});
+-
+-//Listen for autofill mode
+-document.addEventListener('DOMContentLoaded', function () {
+-    var checkbox = document.querySelector('input[type="checkbox"]#autofillSwitch');
+-    checkbox.addEventListener('change', function () {
+-      if (checkbox.checked) {
+-        //autofill turned on
+-        autofill = true;
+-        autofillRec(currentRec);
+-      } else {
+-        //autofill turned off
+-        autofill = false;
+-      }
+-    });
+-  });
+-
+-//Listen for btnAnother
+-document.addEventListener('DOMContentLoaded', function () {
+-    var button = document.querySelector('button[type="button"]#btnAnother');
+-    button.addEventListener('click', function () {
+-        if ($(".btnClickableNext").length == 0 && $(".btnWait").length == 0) {
+-            anotherRec();
+-            if(autofill) {
+-                autofillRec(currentRec);
+-            }
+-        }
+-    });
+-  });
+-
+-function inputResults() {
+-    for (let i = 1; i < 6; i++) {
+-        $(`#cell-${i}-${currentRow}`).addClass("clickableResult");
+-        $(`#cell-${i}-${currentRow}`).addClass("clickableResultEmpty");
+-    }
+-    let lettersInput = 0;
+-    $("#inputContainer").on('click', '.clickableResult', function (e) {
+-        let target = e.target;
+-        if ($(target).hasClass("clickableResultEmpty")) {
+-            $(target).removeClass("clickableResultEmpty")
+-            $(target).addClass("clickableResultNo")
+-            lettersInput = lettersInput + 1;
+-        } else if ($(target).hasClass("clickableResultNo")) {
+-            $(target).removeClass("clickableResultNo")
+-            $(target).addClass("clickableResultAlmost")
+-        } else if ($(target).hasClass("clickableResultAlmost")) {
+-            $(target).removeClass("clickableResultAlmost")
+-            $(target).addClass("clickableResultYes")
+-        } else {
+-            $(target).removeClass("clickableResultYes")
+-            $(target).addClass("clickableResultNo")
+-        }
+-        if (lettersInput > 4) {
+-            $(`#btnRow${currentRow}`).removeClass("btnWait");
+-            $(`#btnRow${currentRow}`).addClass("btnClickableNext");
+-            //Help 4
+-            moveHelpBox(`cell-1-${currentRow}`, "When you're done, press ENTER to update the suggestion");
+-            lettersInput = 0;
+-        }
+-    });
+-
++const rows = [...document.querySelectorAll('#inputContainer .row')];
++const keyboard = document.getElementById('keyboardContainer');
++const autofill = document.getElementById('autofillSwitch');
++const ranked = document.getElementById('tryhardSwitch');
++const another = document.getElementById('btnAnother');
++const hint = document.getElementById('hint');
++const output = document.getElementById('output');
++const blurb = document.getElementById('recBlurb');
++const colors = ['clickableResultNo', 'clickableResultAlmost', 'clickableResultYes'];
++const descriptions = ['absent', 'wrong position', 'correct'];
++
++let candidates = words;
++let rowIndex = 0;
++let column = 0;
++let phase = 'typing';
++let clues = [];
++let suggestion;
++
++function activeCells() {
++    return [...rows[rowIndex].querySelectorAll('.cell')];
+ }
+ 
+-function buildResultArray() {
+-    let result = [];
+-    for (let i = 1; i < 6; i++) {
+-        if ($(`#cell-${i}-${currentRow}`).hasClass("clickableResultNo")) {
+-            result.push([$(`#cell-${i}-${currentRow}`).text(), 0]);
+-        } else if ($(`#cell-${i}-${currentRow}`).hasClass("clickableResultAlmost")) {
+-            result.push([$(`#cell-${i}-${currentRow}`).text(), 1]);
+-        } else if ($(`#cell-${i}-${currentRow}`).hasClass("clickableResultYes")) {
+-            result.push([$(`#cell-${i}-${currentRow}`).text(), 2]);
+-        }
++function suggest(skipCurrent = false) {
++    if (ranked.checked) {
++        const next = skipCurrent ? candidates.indexOf(suggestion) + 1 : 0;
++        suggestion = candidates[next % candidates.length];
++    } else {
++        const choices = skipCurrent ? candidates.filter(word => word !== suggestion) : candidates;
++        suggestion = choices[Math.floor(Math.random() * choices.length)];
+     }
+-    return result;
++    output.textContent = suggestion;
++    const percent = Math.round(100000 / candidates.length) / 1000;
++    blurb.textContent = ranked.checked && rowIndex === 0
++        ? "I'm sure you should try" : "I'm " + percent + "% sure you should try";
++    if (autofill.checked) fillSuggestion();
+ }
+ 
+-//Itterates lastSelected & selected one to the rigth or, if at last letter, to first letter of next row.
+-function selectNext() {
+-    if (lastClicked.slice(5, 6) != "5") {
+-        $(`#${lastClicked}`).removeClass("selected")
+-        lastClicked = lastClicked.slice(0, 5) + (parseInt(lastClicked.slice(5, 6)) + 1) + lastClicked.slice(6, 8);
+-        $(`#${lastClicked}`).addClass("selected");
+-    }
++function fillSuggestion() {
++    activeCells().forEach((cell, i) => { cell.textContent = suggestion[i].toUpperCase(); });
++    column = 4;
+ }
+ 
+-//Itterates lastSelected & selected one to the left except if first letter & deletes last typed letter.
+-function selectPrevious() {
+-    if (lastClicked.slice(5, 6) == "5" && $(`#${lastClicked}`).text() != "") {
+-        $(`#${lastClicked}`).text("");
+-    }
+-    else if (lastClicked.slice(5, 6) != "1") {
+-        $(`#${lastClicked}`).removeClass("selected")
+-        lastClicked = lastClicked.slice(0, 5) + (parseInt(lastClicked.slice(5, 6)) - 1) + lastClicked.slice(6, 8);
+-        $(`#${lastClicked}`).addClass("selected");
+-        $(`#${lastClicked}`).text("");
++function renderRow() {
++    const cells = activeCells();
++    const typing = phase === 'typing';
++    const ready = typing ? cells.every(cell => cell.textContent) : !clues.includes(-1);
++    const enter = rows[rowIndex].querySelector('.btnRow');
++    enter.disabled = !ready;
++    enter.className = 'btnRow';
++    if (typing && ready) enter.classList.add('btnClickable');
++    if (!typing) enter.classList.add(ready ? 'btnClickableNext' : 'btnWait');
++
++    cells.forEach((cell, i) => {
++        const color = clues[i];
++        cell.disabled = false;
++        cell.className = 'cell clickable';
++        cell.classList.toggle('selected', typing && i === column);
++        if (!typing && color >= 0) cell.classList.add(colors[color]);
++        const label = cell.textContent || 'empty';
++        cell.setAttribute('aria-label', 'Row ' + (rowIndex + 1) + ', letter ' + (i + 1) + ', ' + label +
++            (typing ? '' : ', ' + (descriptions[color] || 'choose color')));
++    });
++    another.disabled = !typing || candidates.length < 2;
++    if (typing) {
++        hint.textContent = ready ? 'Press Enter to mark the colors.' : 'Enter your guess or use the suggestion below.';
++    } else {
++        hint.textContent = ready ? 'Press Enter to confirm. Backspace edits the word.'
++            : 'Tap each letter to cycle through gray, yellow and green.';
+     }
+ }
+ 
+-function selectNextline() {
+-    lastClicked = lastClickedTemp.slice(0, 5) + "1" + lastClickedTemp.slice(6, 7) + (parseInt(lastClickedTemp.slice(7, 8)) + 1);
+-    $(`#${lastClicked}`).addClass("selected");
+-} 
+-
+-function enterWord() {
+-    if (checkBtnClickable()) {
+-        $(`#btnRow${currentRow}`).removeClass("btnClickable")
+-        //lock previous row
+-        for (let i = 1; i < 6; i++) {
+-            $(`.selected`).removeClass("selected")
+-            $(`#cell-${i}-${currentRow}`).removeClass("clickable");
+-        }
+-        if (lastClicked != null) { lastClickedTemp = lastClicked };
+-        lastClicked = null;
+-        $(`#btnRow${currentRow}`).addClass("btnWait")
+-        //Help 3
+-        moveHelpBox(`cell-1-${currentRow}`, "Now choose the right and wrong letters by clicking on them multiple times.");
+-        //Input Results & Unlock .btnClickableNext
+-        inputResults()
++function confirmRow() {
++    const cells = activeCells();
++    if (phase === 'typing') {
++        if (cells.some(cell => !cell.textContent)) return;
++        phase = 'marking';
++        clues = Array(5).fill(-1);
++        renderRow();
++        return;
+     }
+-}
+-
+-function finishRow () {
+-    //Lock result inputs
+-    $("#inputContainer").off('click', '.clickableResult');
+-    for (let i = 1; i < 6; i++) {
+-        $(`#cell-${i}-${currentRow}`).removeClass("clickableResult");
++    if (clues.includes(-1)) return;
++
++    const guess = cells.map(cell => cell.textContent).join('').toLowerCase();
++    const solved = clues.every(color => color === 2);
++    const matches = candidates.filter(word => matchesClues(word, guess, clues));
++    if (!solved && !matches.length) {
++        hint.textContent = 'No match. Adjust the colors or use Backspace to edit the word.';
++        return;
+     }
+-    //Querry Result
+-    currentRec = querryWords(buildResultArray());
+-
+-    //Rewrite recomendation
+-    $("#output").text(currentRec);
+-    writeCertainty();
+ 
+-    //Lock Button
+-    $(`#btnRow${currentRow}`).removeClass("btnClickableNext");
+-    //unlock next row
+-    currentRow = currentRow + 1;
+-    for (let i = 1; i < 6; i++) {
+-        $(`#cell-${i}-${currentRow}`).addClass("clickable");
++    for (const cell of cells) {
++        cell.disabled = true;
++        cell.classList.remove('clickable');
+     }
+-    //Autofill Result
+-    if(autofill) {
+-        autofillRec(currentRec);
++    rows[rowIndex].querySelector('.btnRow').className = 'btnRow';
++    if (solved || rowIndex === rows.length - 1) {
++        phase = 'finished';
++        hint.textContent = solved ? 'Solved!' : 'All six guesses used.';
++        blurb.textContent = solved ? 'You found the word' : 'One possible answer';
++        output.textContent = solved ? guess : matches[0];
++        another.disabled = false;
++        another.textContent = 'Start over';
++        keyboard.querySelectorAll('button').forEach(button => { button.disabled = true; });
++        autofill.disabled = ranked.disabled = true;
++        return;
+     }
+-    selectNextline();
+-    //Help 5
+-    moveHelpBox(`cell-1-${currentRow}`, "Enter the word suggested below, or try something else.");
+-}
+ 
+-function anotherRec() {
+-        //push currrent rec to back of list
+-        pushWordToBack ();
+-        //give new rec
+-        currentRec = querryWords(null);
+-        //Rewrite recomendation
+-        $("#output").text(currentRec);
+-        //Rewrite blurb
+-        writeCertainty();
++    candidates = matches;
++    rowIndex++;
++    column = 0;
++    phase = 'typing';
++    suggest();
++    renderRow();
+ }
+ 
+-function autofillRec(recomendation) {
+-    for (let i = 0; i < 5; i++) {
+-        $(`#cell-${i+1}-${currentRow}`).text(recomendation[i].toUpperCase());
+-    }
+-    $(`#btnRow${currentRow}`).removeClass("btnWait");
+-    $(`#btnRow${currentRow}`).removeClass("btnClickableNext");
+-    $(`#btnRow${currentRow}`).addClass("btnClickable");
++function handleKey(key) {
++    if (phase === 'finished') return;
++    if (key === 'Enter') return confirmRow();
++    const cells = activeCells();
++    if (key === 'Backspace') {
++        if (phase === 'marking') {
++            phase = 'typing';
++            column = 4;
++        } else {
++            if (!cells[column].textContent) column = Math.max(0, column - 1);
++            cells[column].textContent = '';
++        }
++    } else if (phase === 'typing' && /^[a-z]$/i.test(key)) {
++        cells[column].textContent = key.toUpperCase();
++        column = Math.min(4, column + 1);
++    } else return;
++    renderRow();
+ }
+ 
+-function checkRowSelected() {
+-    if ($(".clickable:empty").length == 0 && $(".btnClickableNext").length == 0 && $(".btnWait").length == 0 ) {
+-        $(`#btnRow${currentRow}`).addClass("btnClickable");
+-        //Help 2
+-        moveHelpBox(`cell-1-${currentRow}`, "Press ENTER to lock in your word");
+-        return true;
+-    } else {
+-        $(`#btnRow${currentRow}`).removeClass("btnClickable");
+-        return false;
+-    }
+-};
+-
+-function checkRowSelectedALT() {
+-    if ($(".clickable:empty").length == 0 && $(".btnClickableNext").length == 0) {
+-        return true;
+-    } else return false;
+-};
++rows.forEach((row, i) => {
++    row.querySelector('.btnRow').addEventListener('click', confirmRow);
++    row.querySelectorAll('.cell').forEach((cell, index) => {
++        cell.setAttribute('aria-label', 'Row ' + (i + 1) + ', letter ' + (index + 1) + ', empty');
++        cell.addEventListener('click', () => {
++            if (phase === 'typing') column = index;
++            else clues[index] = (clues[index] + 1) % 3;
++            renderRow();
++        });
++    });
++});
+ 
+-function checkClickableNext() {
+-    if ($(".btnClickableNext").length != 0) {
+-        return true;
+-    } else return false;
+-};
++// A pointer click must not redirect the next physical Enter to that same
++// key or tile. Keep normal activation for buttons reached with Tab.
++document.querySelector('.content').addEventListener('click', event => {
++    if (event.detail > 0) event.target.closest('button')?.blur();
++});
+ 
+-function checkBtnClickable () {
+-    if ($(".btnClickable").length != 0) return true;
+-    else return false;
+-}
++document.addEventListener('keydown', event => {
++    if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing || phase === 'finished') return;
++    if (event.key === 'Enter' && event.target.matches('a, button')) return;
++    if (!/^[a-z]$/i.test(event.key) && !['Enter', 'Backspace'].includes(event.key)) return;
++    event.preventDefault();
++    if (!event.repeat || event.key === 'Backspace') handleKey(event.key);
++});
++keyboard.querySelectorAll('button').forEach(button => {
++    button.addEventListener('click', () => handleKey(button.dataset.key));
++});
++autofill.addEventListener('change', () => {
++    if (phase === 'typing' && autofill.checked) {
++        fillSuggestion();
++        renderRow();
++    }
++});
++ranked.addEventListener('change', () => {
++    if (phase === 'typing') {
++        suggest();
++        renderRow();
++    }
++});
++another.addEventListener('click', () => {
++    if (phase === 'finished') return location.reload();
++    suggest(true);
++    renderRow();
++});
+ 
+-function highlightCorrectLetters() {
+-    
+-}
+-  
+\ No newline at end of file
++suggest();
++renderRow();
+diff --git a/projects/index.html b/projects/index.html
+index cb102748ee3d472bb2ba9c287a507637ebe52008..29f253b4cdf6c7588f021841bd8f0d2e5acd029c 100644
+--- a/projects/index.html
++++ b/projects/index.html
+@@ -27,11 +27,12 @@
+         <p>A few games, simulations and other things I’ve built for fun.</p>
+ 
+         <nav class="games" aria-label="Experiments">
+-            <a href="/projects/sandcastle/">
++            <!-- Add one link per project. Use title-top only when the artwork needs it. -->
++            <a href="/projects/sandcastle/" class="title-top" aria-label="Sandbox">
+                 <img src="/images/icon_sandbox_1.png" width="160" height="160" alt="">
+                 <span>Sand<span class="line-break" aria-hidden="true"></span>box</span>
+             </a>
+-            <a href="/projects/EcosystemSim/">
++            <a href="/projects/EcosystemSim/" aria-label="Ecosystem Sim">
+                 <img src="/images/icon_ecosim.png" width="160" height="160" alt="">
+                 <span>Eco<span class="line-break hyphen" aria-hidden="true"></span>system <br>Sim</span>
+             </a>
+diff --git a/projects/sandcastle/index.html b/projects/sandcastle/index.html
+index 7c06347b0c0ce83e8d3a93a521e018b0682fb4a0..f19ec9f7e3e24774638c2a8aae20483fcca8eb1e 100644
+--- a/projects/sandcastle/index.html
++++ b/projects/sandcastle/index.html
+@@ -1,17 +1,19 @@
++<!DOCTYPE html>
++<html lang="en">
+ <head>
+     <meta charset="UTF-8">
+-    <meta content="width=device-width" name="viewport" user-scalable=0 />
++    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <title>Sandbox - Leon Rasner</title>
+     <meta name="description" content="A pixel-based sandbox game to be creative in.">
+     <link rel="stylesheet" href="/css/fonts.css">
+     <link rel="stylesheet" href="/css/style.css">
+-    <link rel="stylesheet" href="/css/sandcastle.css?v=6">
++    <link rel="stylesheet" href="/css/sandcastle.css?v=7">
+     <link rel="stylesheet" href="/css/nav.css">
+     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+     <link rel="stylesheet" href="/css/help.css">
+ 
+ </head>
+-
++<body>
+ <div id="helpSection">
+     <span id="helpBox"></span>
+ </div>
+@@ -24,13 +26,13 @@
+     </nav>
+ </header>
+ <div id="gameContainer">
+-    <canvas id="sandCanvas" width="900" height="900"></canvas>
++    <canvas id="sandCanvas" aria-label="Press and drag to pour sand" width="900" height="900"></canvas>
+     <div>
+-        <button class="btn" id="menuBtn" onclick="toggleControllVisibility()">🛠️</button>
++        <button class="btn" id="menuBtn" aria-controls="controlls" aria-expanded="false" aria-label="Sandbox tools" onclick="toggleControllVisibility()">🛠️</button>
+         <div id="controlls" class="hidden">
+-            <button class="btn" id="resetBtn" onclick="emptySandbox()">Clear Sandbox</button>
+-            <label>Physics options:</label>
+-            <button class="btn" id="zeroGBtn" onclick="toggleZeroG()" title="Make sand stop in midair">No
++            <button class="btn" id="resetBtn" onclick="clearSandbox()">Clear Sandbox</button>
++            <span>Physics options</span>
++            <button class="btn" id="zeroGBtn" aria-pressed="false" onclick="toggleZeroG()" title="Make sand stop in midair">No
+                 Gravity</button>
+             <!-- <button class="btn" id="magneticBtn" onclick="toogleMagnetism()">Magnetic Sand</button> -->
+             <button class="btn active" id="normalBtn" onclick="toggleStability(0)" title="Make sand pile up">Normal
+@@ -38,19 +40,15 @@
+             <button class="btn" id="stickyBtn" onclick="toggleStability(1)" title="Make sand form towers">Sticky
+                 Sand</button>
+             <button class="btn" id="veryStickyBtn" onclick="toggleStability(2)"
+-                title="Let sand stick together and form Overheads">Very sticky Sand</button>
+-            <label for="colorsDiv">Color mode:</label>
++                title="Let sand stick together and form overhangs">Very sticky Sand</button>
++            <span>Color mode</span>
+             <div id="colorsDiv">
+-                <input type="color" id="sandColor" style="opacity: 0; width: 0; margin: 0 -1rem 0 0;">
+-                <label for="sandColor" id="x-icon"
+-                    title="Upload a image and turn it to sand. (Black will become empty space)"
+-                    style="display: inline-block; width: fit-content;">
+-                    <div class="btn btnChoice" id="c0Btn" style="width: fit-content">
+-                        <span>🎨</span>
+-                    </div>
++                <label class="btn btnChoice" id="c0Btn" title="Choose a fixed color">
++                    <span>🎨</span>
++                    <input type="color" id="sandColor" aria-label="Choose a fixed color">
+                 </label>
+-                <button class="btn btnChoice" id="c1Btn" title="Sand will be colored randomly"><span>🎲</span></button>
+-                <button class="btn btnChoice active" id="c2Btn"
++                <button class="btn btnChoice" id="c1Btn" aria-label="Random colors" title="Sand will be colored randomly"><span>🎲</span></button>
++                <button class="btn btnChoice active" id="c2Btn" aria-label="Cycling colors"
+                     title="Sand will change color slowly"><span>🌈</span></button>
+             </div>
+             <div>
+@@ -59,7 +57,7 @@
+             <label for="sizeRange" title="Choose how much Sand to create when clicking">Bucket size:</label>
+             <input type="range" id="sizeRange" name="SandAmount" min="1" max="30"
+                 title="Choose how much Sand to create when clicking" />
+-            <label for="sizeDiv">Sandbox resolution:</label>
++            <span>Sandbox resolution</span>
+             <div id="sizeDiv">
+                 <button class="btn resBtn active" data-size="6" id="sdBtn" title="">SD</button>
+                 <button class="btn resBtn" id="hdBtn" data-size="4" title="">HD</button>
+@@ -67,22 +65,24 @@
+             </div>
+             <label for="imageInput">Sandify your image:</label>
+             <label for="imageInput" class="fakeButton" id="customFileUpload"
+-                title="Upload a image and turn it to sand. (Black will become empty space)">
++                title="Turn an image into sand. Black becomes empty space.">
+                 <span>📁</span> Choose file
++                <input type="file" id="imageInput" accept="image/png,image/jpeg">
+             </label>
+-            <input type="file" id="imageInput" accept=".png,.jpg">
++            <span id="imageError" role="alert"></span>
+ 
+-            <label for="downloadCanvas">Save sandbox as png:</label>
+-            <label id="downloadCanvas" class="fakeButton" title="Save canvas as PNG image (can be loaded again later)">
++            <span>Save sandbox as PNG</span>
++            <button id="downloadCanvas" class="fakeButton" title="Save canvas as PNG image (can be loaded again later)">
+                 <span>💾</span> Download image
+-            </label>
+-
++            </button>
++            <footer>
++                <span lang="en"><a href="/">&copy; Leon Rasner</a> | <a href="/imprint/">Imprint</a> | <a href="/Privacy/">Privacy</a></span>
++            </footer>
+         </div>
+     </div>
+ </div>
+ 
+-<footer>
+-    <span lang="en"><a href="/">&copy; Leon Rasner</a> | <a href="/imprint/">Imprint</a> | <a href="/Privacy/">Privacy</a></span>
+-    <script src="/js/sandcastle.js?v=5" defer></script>
+-    <script src="/js/help.js?v=4"></script>
+-</footer>
+\ No newline at end of file
++<script src="/js/sandcastle.js?v=6" defer></script>
++<script src="/js/help.js?v=5"></script>
++</body>
++</html>

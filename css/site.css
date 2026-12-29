@@ -38,7 +38,7 @@ body {
   outline: 3px solid var(--green);
   outline-offset: 4px;
 }
-:is(main, h1, section, li, header, a, button, summary) {
+:is(main, h1, section, li, header, a, summary) {
   scroll-margin-top: calc(var(--head) + 1.3rem);
 }
 h1,
@@ -100,7 +100,6 @@ a[target="_blank"]::after {
   padding-right: 0.83em;
   background: url("/images/external.svg") right center / 0.71em no-repeat;
 }
-button,
 summary {
   font: inherit;
   cursor: pointer;
@@ -221,7 +220,6 @@ footer a[aria-current] {
 .actions,
 .refs,
 summary,
-.play,
 .to-work {
   font: 700 1rem/1.32 var(--mono);
 }

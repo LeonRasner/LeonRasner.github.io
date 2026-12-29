@@ -10,7 +10,6 @@
     <link rel="stylesheet" href="/css/fonts.css">
     <link rel="stylesheet" href="/css/site.css">
     <link rel="stylesheet" href="/css/portfolio.css">
-    <script src="/js/portfolio.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +34,7 @@
                 <a href="#gamicode-feedback">gAmIcode</a>
                 <a href="#cloud-delivery">Cloud delivery</a>
                 <a href="#management-reporting">Reporting</a>
-                <a href="#hr-portal">HR portal</a>
+                <a href="#hr-portal">HR platform</a>
                 <a href="#wohnmesse">Erste Wohnmesse</a>
                 <a href="#more">More work</a>
             </nav>
@@ -46,17 +45,13 @@
             <ol role="list">
                 <li class="feature" id="oebb-jobs">
                     <article>
-                        <figure class="scene" aria-label="A train at a mountain station">
-                            <div class="art">
-                                <img alt="" src="/images/portfolio/station.svg" width="256" height="176">
-                                <img class="train" alt="" src="/images/portfolio/train.svg" width="256" height="176">
-                            </div>
-                            <button class="play" data-next="Bring train back" type="button" hidden>Send train</button>
-                        </figure>
+                        <div class="scene">
+                            <img alt="" src="/images/portfolio/jobs.svg" width="256" height="176">
+                        </div>
                         <div>
                             <div class="role"><span class="year"><time datetime="2026">2026</time></span>Lead developer</div>
                             <h3>Jobs.oebb.at</h3>
-                            <p class="standfirst">I led development of the careers platform for ÖBB, one of Austria’s largest employers. It handles internal and external applications as well as additional services for employees .</p>
+                            <p class="standfirst">I led development of the careers platform for ÖBB, one of Austria’s largest employers. It handles applications from internal and external candidates and offers additional services for employees.</p>
                             <p class="description">I designed the .NET architecture, shaped the user experience and integrated the SmartRecruiters API, working closely with recruiters on the application form and CV parsing. I made the final calls on what had to be ready for launch and coordinated end-to-end testing with the development and infrastructure teams. We met a tight launch deadline.</p>
                             <div class="refs">
                                 <a href="https://jobfeed.oebb.at/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Visit ÖBB Jobs</a>
@@ -69,17 +64,15 @@
                 <li class="feature" id="gamicode-feedback">
                     <article>
                         <div class="scene">
-                            <div class="art">
-                                <img alt="" src="/images/portfolio/feedback.svg" width="256" height="192" loading="lazy">
-                            </div>
+                            <img alt="" src="/images/portfolio/feedback.svg" width="256" height="176" loading="lazy">
                         </div>
                         <div>
                             <div class="role"><span class="year"><time datetime="2026">2026</time></span>Bachelor’s thesis</div>
                             <h3>Adaptive feedback in gAmIcode</h3>
                             <p class="standfirst">I built a rule-based evaluator for HTML and CSS exercises. It applies the same grading criteria to every submission and gives students specific hints based on their mistakes.</p>
-                            <p class="description">I analysed 46,371 submissions from 119 students using MongoDB and Python. In the group that received hints, 48% of submissions were correct, compared with 38% in the pass/fail group. Students who received hints also completed a larger share of exercises and needed fewer attempts per solution.</p>
+                            <p class="description">I used MongoDB and Python to analyse 46,371 submissions from 119 students. In the group that received hints, 48% of submissions were correct, compared with 38% in the pass/fail group. Students who received hints also completed a larger share of exercises and needed fewer attempts per solution.</p>
                             <div class="refs">
-                                <a href="/documents/thesis.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Read the thesis (PDF)</a>
+                                <a href="/documents/Bachelors_Thesis_Rasner_public.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab">Read the thesis (PDF)</a>
                             </div>
                         </div>
                     </article>
@@ -88,45 +81,39 @@
                 <li class="feature" id="cloud-delivery">
                     <article>
                         <div class="scene">
-                            <div class="art">
-                                <img alt="" src="/images/portfolio/delivery.svg" width="256" height="192" loading="lazy">
-                            </div>
+                            <img alt="" src="/images/portfolio/delivery.svg" width="256" height="176" loading="lazy">
                         </div>
                         <div>
                             <div class="role"><span class="year"><time datetime="2025">2025</time></span>Engineering &amp; DevOps</div>
                             <h3>Cloud delivery</h3>
                             <p class="standfirst">I helped a team used to working with SVN and Windows servers prepare to deploy Linux containers on SAP BTP Kyma.</p>
-                            <p class="description">I led the move to Git, secured approval for on-premises connections and set up secrets management. The pipelines uses GitHub Actions, Artifactory, Kubernetes and Argo CD.</p>
+                            <p class="description">I led the move to Git, secured approval for on-premises connections and set up secrets management. The pipelines use GitHub Actions, Artifactory, Kubernetes and Argo CD.</p>
                         </div>
                     </article>
                 </li>
 
-                    <li class="feature" id="management-reporting">
-                        <article>
-                            <div class="scene">
-                                <div class="art">
-                                    <img alt="" src="/images/portfolio/reporting.svg" width="256" height="176" loading="lazy">
-                                </div>
-                            </div>
-                            <div>
-                                <div class="role"><span class="year">ÖBB</span>Software engineer</div>
-                                <h3>Management reporting</h3>
-                                <p class="standfirst">I co-developed a mobile-friendly dashboard that gives managers and team leads across ÖBB a single view of their teams’ HR data.</p>
-                                <p class="description">We combined operational HR data from several systems, giving managers a clearer overview of their teams, ongoing processes and tasks requiring attention. The platform supports informed day-to-day management decisions.</p>
-                            </div>
-                        </article>
-                    </li>
+                <li class="feature" id="management-reporting">
+                    <article>
+                        <div class="scene">
+                            <img alt="" src="/images/portfolio/reporting.svg" width="256" height="176" loading="lazy">
+                        </div>
+                        <div>
+                            <div class="role"><span class="year">ÖBB</span>Software engineer</div>
+                            <h3>Management reporting</h3>
+                            <p class="standfirst">I co-developed a mobile-friendly dashboard that gives managers and team leads across ÖBB a single view of their teams’ HR data.</p>
+                            <p class="description">We combined operational HR data from several systems, giving managers a clearer overview of their teams, ongoing processes and tasks requiring attention. The platform supports informed day-to-day management decisions.</p>
+                        </div>
+                    </article>
+                </li>
 
                 <li id="hr-portal" class="feature">
                     <article>
                         <div class="scene">
-                            <div class="art">
-                                <img src="/images/portfolio/portal.svg" alt="" width="256" height="176" loading="lazy">
-                            </div>
+                            <img alt="" src="/images/portfolio/portal.svg" width="256" height="176" loading="lazy">
                         </div>
                         <div>
                             <div class="role"><span class="year"><time datetime="2023">2023</time></span>UX lead &amp; software engineer</div>
-                            <h3>Centralized HR Platform</h3>
+                            <h3>Central HR platform</h3>
                             <p class="standfirst">I led the UX redesign of an ÖBB employee portal used daily by tens of thousands of people.</p>
                             <p class="description">I worked directly with HR colleagues to simplify the steps employees take to complete common tasks. Alongside the redesign, I helped modernise the portal’s ASP.NET MVC codebase.</p>
                         </div>
@@ -135,14 +122,9 @@
 
                 <li class="feature" id="wohnmesse">
                     <article>
-                        <figure class="scene" aria-label="A modular exhibition stand">
-                            <div class="art">
-                                <img alt="" src="/images/portfolio/exhibition.svg" width="256" height="208" loading="lazy">
-                                <img class="showroom" alt="" src="/images/portfolio/showroom.svg" width="256" height="208" loading="lazy">
-                                <img class="lounge" alt="" src="/images/portfolio/lounge.svg" width="256" height="208" loading="lazy">
-                            </div>
-                            <button class="play" data-next="Build showroom" type="button" hidden>Build lounge</button>
-                        </figure>
+                        <div class="scene">
+                            <img alt="" src="/images/portfolio/exhibition.svg" width="256" height="176" loading="lazy">
+                        </div>
                         <div>
                             <div class="role"><span class="year"><time datetime="2020">2020</time></span>UX &amp; graphic design lead</div>
                             <h3>Erste Wohnmesse .digital</h3>

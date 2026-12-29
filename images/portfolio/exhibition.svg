@@ -1,10 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="208" viewBox="0 0 128 104" shape-rendering="crispEdges">
-  <!-- A reusable exhibition floor, with two mounting rails. -->
-  <path fill="#d8f6df" d="m8 74 56-28 56 28-56 28z"/>
-  <path fill="#20352e" d="m6 68 58-29 58 29v4l-58 29L6 72z"/>
-  <path fill="#4a8f69" d="m8 69 56 28v2L8 71z"/>
-  <path fill="#336650" d="M64 97l56-28v2L64 99z"/>
-  <path fill="#ebf6e5" d="m8 68 56-28 56 28-56 28z"/>
-  <path stroke="#bad9c0" fill="none" d="m22 61 56 28M36 54l56 28M50 47l56 28M22 75l56-28M36 82l56-28M50 89l56-28"/>
-  <path fill="#62bf73" d="m10 68 54-27 54 27-4 2-50-25-50 25z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="264" viewBox="0 0 128 88" shape-rendering="crispEdges">
+  <path fill="#b3e1c0" d="M5 33h8V22h102v9h8v37h-8v10h-9v5H19v-7H5z"/>
+  <!-- Two exhibition panels and overhead lamps -->
+  <path fill="#163b31" d="M17 13h96v63h7v4H8v-4h9z"/>
+  <path fill="#46b85f" d="M21 17h88v59H21z"/>
+  <path fill="#cfead8" d="M68 17h41v59H68z"/>
+  <path fill="#347558" d="M21 17h47v4H21z"/>
+  <path fill="#88d5a5" d="M68 17h41v4H68z"/>
+  <path fill="#163b31" d="M42 4h4v4h5v3h3v9H34v-9h3V8h5zm44 0h4v4h5v3h3v9H78v-9h3V8h5z"/>
+  <path fill="#ffcc5e" d="M38 13h12v4H38zm44 0h12v4H82z"/>
+  <!-- House emblem and cityscape -->
+  <path fill="#fcfff6" d="M43 26h5v3h4v3h4v3h4v5h-4v11h-8v-8h-5v8h-8V40h-4v-5h4v-3h4v-3h4z"/>
+  <path fill="#ffcc5e" d="M75 26h7v7h-7z"/>
+  <path fill="#88d5a5" d="M68 42h5v-5h12v5h4V28h12v8h8v40H68z"/>
+  <path fill="#347558" d="M92 31h6v3h-6zm0 6h6v3h-6z"/>
+  <path fill="#46b85f" d="M68 47h6v5h28V41h7v35H68z"/>
+  <!-- Laptop and welcome counter -->
+  <path fill="#163b31" d="M77 45h22v12H77z"/>
+  <path fill="#fcfff6" d="M80 48h16v8H80z"/>
+  <path fill="#88d5a5" d="M86 50h4v3h-4z"/>
+  <path fill="#163b31" d="M39 56h67v9h-3v12H42V65h-3z"/>
+  <path fill="#fcfff6" d="M43 59h59v3H43zm3 6h53v11H46z"/>
+  <path fill="#88d5a5" d="M46 65h10v11H46z"/>
+  <path fill="#46b85f" d="M56 65h9v11h-9z"/>
+  <!-- Potted plant -->
+  <path fill="#163b31" d="M11 36h10v4h3v6h9v10h-4v4h-7v3h8v7h-2v6H10v-6H8v-7h9v-3h-7v-4H6V44h5z"/>
+  <path fill="#88d5a5" d="M14 39h5v4h2v7h-4v-4h-3z"/>
+  <path fill="#46b85f" d="M9 47h5v4h4v6h-5v-4H9zm16 2h5v4h-4v4h-5v-5h4z"/>
+  <path fill="#fcfff6" d="M12 66h14v3h-2v7H14v-7h-2z"/>
+  <path fill="#88d5a5" d="M20 69h4v7h-4z"/>
 </svg>

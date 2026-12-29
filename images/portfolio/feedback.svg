@@ -1,19 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="192" height="144" viewBox="0 0 128 96">
-  <!-- A tag tree, an unexpected closing tag and a hint. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="264" viewBox="0 0 128 88" shape-rendering="crispEdges">
   <defs>
-    <path id="tag" d="M5 0 0 5l5 5M14 0l5 5-5 5M11 0 8 10" fill="none" stroke-width="2.5"/>
+    <g id="tag" fill="#163b31">
+      <path d="M5 0h3v3H5v2H3v2h2v2h3v3H5v-2H2V8H0V4h2V2h3z"/>
+      <path d="M12 0h3v4h-1v4h-1v4h-3V8h1V4h1z"/>
+      <path d="M17 0h3v2h3v2h2v4h-2v2h-3v2h-3V9h3V7h2V5h-2V3h-3z"/>
+    </g>
   </defs>
-  <path fill="#3aad46" d="M12 12h92v76H12z"/>
-  <g stroke="#20352e" stroke-width="2">
-    <path fill="#fff" d="M6 6h92v76H6z"/>
-    <path fill="#707070" d="M6 6h92v14H6z"/>
-    <path stroke="#fff" stroke-width="4" stroke-dasharray="4 4" d="M12 13h20"/>
-    <path stroke="#3aad46" fill="none" d="M25 42v25h13M25 49h13"/>
-    <use href="#tag" x="16" y="27"/>
-    <use href="#tag" x="42" y="44"/>
-    <path fill="#8ae393" d="M36 58h31v18H36z"/>
-    <use href="#tag" x="42" y="62"/>
-    <path fill="#8ae393" d="M80 25h36v5h5v28h-5v5H89l-11 9v-9h-5V30h7z"/>
-  </g>
-  <path fill="#20352e" d="M87 36h4v-4h13v4h4v9h-5v4h-4v3h-5v-6h5v-4h4v-6H92v5h-5zm7 18h5v5h-5z"/>
+  <!-- Editor -->
+  <path fill="#b3e1c0" d="M4 28h10V16h89v12h17v37H94v10H80v6H24v-5H11V61H4z"/>
+  <path fill="#46b85f" d="M16 15h79v62H16z"/>
+  <path fill="#163b31" d="M13 8h74v3h3v59h-3v3H13v-3h-3V11h3z"/>
+  <path fill="#fcfff6" d="M13 11h74v59H13z"/>
+  <path fill="#315c51" d="M13 11h74v9H13z"/>
+  <path fill="#b7f4be" d="M17 14h3v3h-3zm6 0h3v3h-3zm6 0h3v3h-3zm41 0h13v3H70z"/>
+  <!-- Exercise tree -->
+  <path fill="#347558" d="M28 38h3v3h11v3H31v12h9v3H28z"/>
+  <path fill="#163b31" d="M37 48h37v21H37z"/>
+  <path fill="#88d5a5" d="M40 51h31v15H40z"/>
+  <use href="#tag" x="18" y="23"/>
+  <use href="#tag" x="46" y="33"/>
+  <use href="#tag" x="43" y="52"/>
+  <!-- Feedback bubble -->
+  <path fill="#163b31" d="M85 22h31v4h5v5h3v22h-3v5h-6v3h-14v3h-4v3h-4v3h-4v3h-6V61h-4v-5h-3V30h4v-5h5z"/>
+  <path fill="#88d5a5" d="M86 26h28v4h3v3h3v19h-3v3h-4v2H99v3h-4v3h-4v3h-4v-9h-5v-4h-2V32h4v-3h2z"/>
+  <path fill="#b7f4be" d="M86 26h28v3H86zm-2 3h3v3h-3zm-4 3h4v9h-4z"/>
+  <path fill="#163b31" d="M94 30h12v2h3v3h2v6h-3v3h-5v4h-6v-6h4v-2h4v-5H95v4h-5v-6h4zm3 20h6v5h-6z"/>
+  <path fill="#efb351" d="M108 6h3v5h5v3h-5v5h-3v-5h-5v-3h5z"/>
 </svg>
