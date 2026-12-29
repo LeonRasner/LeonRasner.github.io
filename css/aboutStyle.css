@@ -48,7 +48,7 @@
 }
 .entry:not(:last-child)::before,
 .past li:not(:last-child)::before,
-.positions:has(+ details[open]) > .entry:last-child::before,
+.positions > .entry:last-child::before,
 .earlier[open] summary::before {
   content: "";
   position: absolute;
@@ -59,8 +59,11 @@
   top: 0.72rem;
   bottom: -0.72rem;
 }
-.positions:has(+ details[open]) > .entry:last-child::before {
+.positions > .entry:last-child::before {
   bottom: -1.15rem;
+}
+.positions:has(+ details:not([open])) > .entry:last-child::before {
+  background: linear-gradient(#a9d8b8 calc(100% - 2.5rem), transparent);
 }
 .earlier[open] summary::before {
   top: 0;
