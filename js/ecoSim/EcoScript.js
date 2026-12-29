@@ -2,7 +2,9 @@
 const canvas = document.getElementById('evoCanvas');
 const ctx = canvas.getContext('2d');
 
-let gameSpeed = 1;
+let gameSpeed = document.getElementById('gameSpeed').valueAsNumber;
+let loopTimer;
+let pendingSpawn = null;
 let gamePaused = false;
 
 
@@ -18,9 +20,9 @@ let grid = {};
 let speciesList = new Array();
 
 // Default Species
-speciesList.push(createSpecies("SadGreens", "darkgreen", 2, 0.01, 1,0));
-speciesList.push(createSpecies("QuickYellows", "yellow", 6, 0.03, 3,1));
-speciesList.push(createSpecies("HungryBlues", "cyan", 3, 0.01, 5,2));
+speciesList.push(createSpecies("SadGreens", "#006400", 2, 0.01, 1,0));
+speciesList.push(createSpecies("QuickYellows", "#ffff00", 6, 0.03, 3,1));
+speciesList.push(createSpecies("HungryBlues", "#00ffff", 3, 0.01, 5,2));
 
 //TODO: Ideas:
 //Zoom & Pan Function
@@ -31,13 +33,14 @@ speciesList.push(createSpecies("HungryBlues", "cyan", 3, 0.01, 5,2));
 //Kill Likelyhood andor HP
 
 //Start Game
-gameLoop();
 spawnCreatures(speciesList[0], 100, "randomSpawn");
 spawnCreatures(speciesList[0], 100, "ClusterSpawn");
 spawnCreatures(speciesList[1], 50, "ClusterSpawn");
 spawnCreatures(speciesList[2], 30, "ClusterSpawn");
 
-function gameLoop() { 
+gameLoop();
+
+function gameLoop() {
   if (gamePaused) return;
 
   clearScreen();
@@ -48,9 +51,8 @@ function gameLoop() {
   purgeDeadEntities();
 
   recordSpeciesHistory();
-  drawSpeciesChart();
 
-  setTimeout(gameLoop, 1000 / gameSpeed); //update screen "gameSpeed" times a second
+  loopTimer = setTimeout(gameLoop, 1000 / gameSpeed); //update screen "gameSpeed" times a second
 }
 
 function clearScreen() {
@@ -96,6 +98,7 @@ function rebuildGrid() {
 }
 
 function pauseUnpause() {
+  clearTimeout(loopTimer);
   gamePaused = !gamePaused;
   pauseButton.textContent = gamePaused ? 'Resume' : 'Pause';
   if (!gamePaused) {
@@ -104,55 +107,57 @@ function pauseUnpause() {
 }
 
 function restartGame() {
-  entities = new Array();
-  misc = new Array();
+  clearTimeout(loopTimer);
+  cancelPlacement();
+  entities = [];
+  misc = [];
   grid = {};
+  speciesHistory.length = 0;
+  tick = 0;
+  clearScreen();
+  drawSpeciesChart();
   gameLoop();
 }
 
-function spawnCreatures(species, number, pattern) {
+function spawnCreatures(species, number, pattern, x, y) {
   number = number < 1000 ? number : 1000; //limit number to 1k
   //Randomly spawn all over canvas
   if (pattern == 'randomSpawn') {
-    for (i = 0; i < number; i++) {
+    for (let i = 0; i < number; i++) {
       entities.push(new species(Math.floor(Math.random() * canvas.width), Math.floor(Math.random() * canvas.height)));
     }
   }
-  // Randomly spawn in a 50px radius of a random point on canvas
-  else if (pattern == 'ClusterSpawn') {
-    const randomPosX = Math.floor(Math.random() * (canvas.height - canvas.height / 10)) + canvas.height / 20;
-    const randomPosY = Math.floor(Math.random() * (canvas.height - canvas.height / 10)) + canvas.height / 20;
-
-    for (i = 0; i < number; i++) {
-      entities.push(new species(randomPosX - (canvas.height / 20) + Math.floor(Math.random() * (canvas.height / 10)), randomPosY - (canvas.width / 20) + Math.floor(Math.random() * (canvas.width / 10))));
+  // Cluster around a random center, or the user's chosen position.
+  else if (pattern === 'ClusterSpawn' || pattern === 'ClickSpawn') {
+    const radius = canvas.width / 20;
+    const randomCenter = () => radius + Math.floor(Math.random() * (canvas.width - 2 * radius));
+    const offset = () => Math.floor(Math.random() * 2 * radius) - radius;
+    const centerX = x ?? randomCenter();
+    const centerY = y ?? randomCenter();
+    for (let i = 0; i < number; i++) {
+      entities.push(new species(centerX + offset(), centerY + offset()));
     }
-
-  }
-  // Randomly spawn in a 50px radius of next click on canvas
-  else if (pattern == 'ClickSpawn') {
-    validationMessageSpeciesSpawn.innerHTML = "Click anywhere on Canvas"
-    canvas.classList.add("clickable");
-    function handleClick(event) {
-      event.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
-      const x = (event.clientX - rect.left) * scaleX;
-      const y = (event.clientY - rect.top) * scaleY;
-
-      // Create and add the creature to entities
-      for (i = 0; i < number; i++) {
-        entities.push(new species(x - (canvas.height / 20) + Math.floor(Math.random() * (canvas.height / 10)), y - (canvas.width / 20) + Math.floor(Math.random() * (canvas.width / 10))));
-      }
-
-      // Remove the click event listener after the creature is added
-      canvas.removeEventListener('click', handleClick);
-      validationMessageSpeciesSpawn.innerHTML = ""
-      canvas.classList.remove("clickable");
-    }
-
-    // Add the click event listener
-    canvas.addEventListener('click', handleClick);
   }
 
+  if (gamePaused) {
+    // Show new creatures immediately without advancing the simulation.
+    entities.slice(-number).forEach(entity => entity.draw());
+  }
 }
+
+// Only the latest Place request should respond to the next click or tap.
+function cancelPlacement() {
+  pendingSpawn = null;
+  canvas.classList.remove('clickable');
+  document.getElementById('placement').textContent = '';
+}
+
+canvas.addEventListener('click', event => {
+  if (!pendingSpawn) return;
+  const { species, number } = pendingSpawn;
+  cancelPlacement();
+  const rect = canvas.getBoundingClientRect();
+  const x = (event.clientX - rect.left) * canvas.width / rect.width;
+  const y = (event.clientY - rect.top) * canvas.height / rect.height;
+  spawnCreatures(species, number, 'ClickSpawn', x, y);
+});

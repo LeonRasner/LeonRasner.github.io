@@ -33,6 +33,7 @@ function recordSpeciesHistory() {
     if (speciesHistory.length > maxHistoryPoints) {
         speciesHistory.shift();
     }
+    drawSpeciesChart();
 }
 
 function drawSpeciesChart() {
@@ -57,14 +58,14 @@ function drawSpeciesChart() {
 
         chartCtx.beginPath();
         chartCtx.strokeStyle = color;
-        chartCtx.lineWidth = 2;
+        chartCtx.lineWidth = Math.max(2, chartCanvas.width / chartCanvas.clientWidth);
 
         for (let i = 0; i < speciesHistory.length; i++) {
             const snapshot = speciesHistory[i];
             const count = snapshot[speciesId] || 0;
 
             const x = (i / (speciesHistory.length - 1)) * chartCanvas.width;
-            const y = chartCanvas.height - (count / maxCount) * chartCanvas.height;
+            const y = 3 + (1 - count / maxCount) * (chartCanvas.height - 6);
 
             if (i === 0) {
                 chartCtx.moveTo(x, y);

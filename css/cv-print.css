@@ -1,0 +1,77 @@
+/* Print the About page, including earlier experience when expanded. */
+@page { size: auto; margin: 14mm; }
+
+.site-header, footer, .skip-link, .jumps, .to-work, .portrait, .icon, .skills img,
+.earlier:not([open]), .entry::before, .entry::after, .past li::before, .past li::after,
+.earlier[open] summary::before {
+  display: none;
+}
+
+body, .about, .intro, .cv > section, .cv .section-title, .entry, .past li, .skills {
+  display: block;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+body {
+  color: #141414;
+  font-size: 10.5pt;
+  line-height: 1.35;
+}
+
+.about h1 { font-size: 23pt; }
+
+.cv .section-title, .earlier summary {
+  position: static;
+  min-height: 0;
+  padding: 0;
+  margin: 10pt 0 4pt;
+  font: 700 14pt/1.2 var(--mono);
+  color: var(--green);
+}
+
+.about :is(h1, h2, h3, h4, .date, summary) { break-after: avoid; }
+
+.about :is(h3, h4, .subtitle), .positions .major section:first-of-type h4 {
+  font-size: 12pt;
+  margin: 2pt 0;
+}
+
+.about :is(p, .date, .actions, .role, .school), .positions h3, .earlier summary {
+  font-size: 10.5pt;
+  max-width: none;
+}
+
+.about p, .positions ul, .positions li li + li, .actions {
+  margin: 3pt 0 0;
+}
+
+.positions ul { max-width: none; }
+.previous, .past, .earlier { margin-top: 6pt; }
+
+.cv .entry, .cv .past li, .cv .skills li {
+  padding: 3pt 0;
+  border: none;
+  break-inside: avoid;
+}
+
+.positions section, .intro, #interests {
+  break-inside: avoid;
+}
+
+/* Set the shorter entries in running text to keep the page compact. */
+.about .skills h3, .skills p, .about .schools h3, .schools .school {
+  display: inline;
+  font-size: 10.5pt;
+}
+.about .skills h3, .about .schools h3 { margin-right: 0.4em; }
+
+.past .date, .past div, .about .past h3, .past p {
+  display: inline;
+  font-size: 10.5pt;
+  padding: 0;
+}
+.past .date, .about .past h3 { margin-right: 0.4em; }

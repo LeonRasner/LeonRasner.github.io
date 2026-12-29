@@ -25,7 +25,8 @@ let magnetism = 2; //How many grains from a settled piece pieces will move towar
 //Help (help.js)
 defineHelpBox('helpBox');
 //User-Interaction Variables
-let mousedown = false;
+let activePointer = null;
+let imageRequest = 0;
 let mouseX;
 let mouseY;
 //Bucket / Eraser Variables
@@ -36,7 +37,7 @@ let colorBackground = '#000' //Color of empty space
 let colorH = 40; // Hue component of color
 let colorS = 81; // Saturation Component
 let colorL = 62; // Lightness Component
-let colorMode = 2; //0 = static, 1 = gradient, 3 = random
+let colorMode = 2; // 0 = static, 1 = random, 2 = gradient
 
 //Grain object represents 1 cell in sandbox
 function Grain(colorH, colorS, colorL, settled, changed) {
@@ -78,51 +79,25 @@ function resizeCanvas() {
 
 //Prep initial screen with physics-based Logo
 function loadingAnimation() {
-    ZeroGMode = true;
     prepCanvas();
-    loadInitialImage(false)
-    document.addEventListener("touchstart", userstart);
-    document.addEventListener("mousedown", userstart);
+    loadInitialImage(false);
     setPickerColor(colorH,colorS,colorL);
     setTimeout(() => {
         //Show help for inactive user
-        if (!isrunning) centerHelpBox("Click and hold to start pouring sand");
+        if (!isrunning && controlls.classList.contains("hidden")) centerHelpBox("Press and hold to pour sand");
     }, 6000);
 }
 
-//Real game starts when User interacts with screen 
-function userstart() {
-    hideHelpBox()
-    document.removeEventListener("touchstart", userstart);
-    document.removeEventListener("mousedown", userstart);
-    startGame()
-    //Show Initial help
-    moveHelpBox("menuBtn", "Click here for fun options");
-    setTimeout(() => {
-        hideHelpBox()
-    }, 6000);
-}
-
-//Starts Physics- and Rendering-Loops
+// Starting from the canvas keeps the welcome image still while choosing tools.
 function startGame() {
     isrunning = true;
-    ZeroGMode = false;
-
+    hideHelpBox();
+    if (controlls.classList.contains('hidden')) {
+        moveHelpBox("menuBtn", "Open the tools to change the sand");
+        setTimeout(() => hideHelpBox(), 6000);
+    }
     gameLoop();
     requestAnimationFrame(renderLoop);
-}
-//Restart game and reset canvas + sandbox (allows resize)
-//Optional image will be loaded to sandbox after reset
-function restartGame(image = false) {
-    isrunning = false;
-    setTimeout(() => {
-        resizeCanvas();
-        prepCanvas();
-        if (image) {
-            prepImage(image, true);
-        }
-        startGame();
-    }, 300);
 }
 
 //Set canvas variables
@@ -144,7 +119,6 @@ function gameLoop() {
 }
 
 //Renders Current Sandbox to Canvas based on browser framerate
-let frameToggle = true;
 function renderLoop() {
     drawSandbox();
     if (isrunning) {
@@ -155,76 +129,33 @@ function renderLoop() {
 
 //USER INTERACTION --------------------------------------------------------------------------
 
-let mouseMoveListener;
-let mouseUpListener;
-
-function getPositionFromEvent(evt, canvas) {
-    if (evt.touches) {
-        evt = evt.touches[0]; // Get first touch
-    }
-    return getMousePos(canvas, evt);
-}
-
-//Listen for klick
-canvas.addEventListener('mousedown', function (evt) {
-    mousedown = true;
-    let pos = getPositionFromEvent(evt, canvas);
+// Capture the active pointer so a release outside the canvas also stops pouring.
+function updatePointer(event) {
+    const pos = getMousePos(canvas, event);
     mouseX = pos.x;
     mouseY = pos.y;
-
-    addMouseListeners(); // Add listeneres for end of klick
-});
-//Listen for touch
-canvas.addEventListener('touchstart', function (evt) {
-    evt.preventDefault(); // Prevent default actions like scrolling
-    mousedown = true;
-    let pos = getPositionFromEvent(evt, canvas);
-    mouseX = pos.x;
-    mouseY = pos.y;
-
-    addTouchListeners(); // Add listeneres for end of touch
-});
-//Handle touch moves
-function addTouchListeners() {
-    touchMoveListener = function (e) {
-        e.preventDefault(); // Prevent scrolling
-        let pos = getPositionFromEvent(e, canvas);
-        mouseX = pos.x;
-        mouseY = pos.y;
-    };
-    canvas.addEventListener('touchmove', touchMoveListener);
-
-    // Listen for end
-    touchEndListener = function () {
-        mousedown = false;
-
-        // Remove listeners
-        canvas.removeEventListener('touchmove', touchMoveListener);
-        canvas.removeEventListener('touchend', touchEndListener);
-        canvas.removeEventListener('touchcancel', touchEndListener); // Handle cancellation
-    };
-    canvas.addEventListener('touchend', touchEndListener);
-    canvas.addEventListener('touchcancel', touchEndListener); // Handle cancellation
 }
-//Handle mouse moves
-function addMouseListeners() {
-    mouseMoveListener = function (e) {
-        let pos = getPositionFromEvent(e, canvas);
-        mouseX = pos.x;
-        mouseY = pos.y;
-    };
-    canvas.addEventListener('mousemove', mouseMoveListener);
 
-    // Listen for end
-    mouseUpListener = function () {
-        mousedown = false;
+canvas.addEventListener('pointerdown', event => {
+    if (activePointer !== null || event.button !== 0) return;
+    activePointer = event.pointerId;
+    canvas.setPointerCapture(activePointer);
+    updatePointer(event);
+    if (!isrunning) startGame();
+    else checkClick(); // A quick tap can finish between two physics ticks.
+});
 
-        // Remove listeners
-        canvas.removeEventListener('mousemove', mouseMoveListener);
-        canvas.removeEventListener('mouseup', mouseUpListener);
-    };
-    document.addEventListener('mouseup', mouseUpListener);
+canvas.addEventListener('pointermove', event => {
+    if (event.pointerId === activePointer) updatePointer(event);
+});
+function endStroke(event) {
+    if (event.pointerId === activePointer) activePointer = null;
 }
+canvas.addEventListener('pointerup', endStroke);
+canvas.addEventListener('pointercancel', endStroke);
+canvas.addEventListener('lostpointercapture', endStroke);
+window.addEventListener('blur', () => { activePointer = null; });
+
 //Calculate position on canvas
 function getMousePos(canvas, evt) {
     const rect = canvas.getBoundingClientRect();
@@ -244,7 +175,7 @@ function getArrayIndexForMouse(x, y) {
 }
 //Every frame trigger interaction if mouse is clicked / touched
 function checkClick() {
-    if (mousedown) {
+    if (activePointer !== null) {
         const mouseIndex = getArrayIndexForMouse(mouseY, mouseX);
         eraserMode ? deleteSand(mouseIndex.x, mouseIndex.y) : spawnSand(mouseIndex.x, mouseIndex.y, chooseColor());
         setPickerColor(colorH, colorS, colorL);
@@ -286,12 +217,15 @@ function deleteSand(x, y) {
 // Bucket Size
 const sizeRange = document.getElementById("sizeRange");
 sizeRange.value = spawnAmount;
-sizeRange.addEventListener("change", () => spawnAmount = parseInt(sizeRange.value));
+sizeRange.addEventListener("input", () => spawnAmount = parseInt(sizeRange.value));
 
 //choose single sand color
 const colorPicker = document.getElementById("sandColor");
 const c0Btn = document.getElementById("c0Btn");
-colorPicker.addEventListener("input", x => setHslColorFromHex(colorPicker.value));
+colorPicker.addEventListener("input", () => {
+    setHslColorFromHex(colorPicker.value);
+    c0Btn.style.background = colorPicker.value;
+});
 
 //Upload / download Image
 document.getElementById('imageInput').addEventListener('change', function (e) {loadCustomImage(e)});
@@ -306,13 +240,10 @@ for (var i = 0; i < choiceBtns.length; i++) {
 //Handle keyboard inputs
 window.addEventListener("keydown", (e) => {
 
-    switch (e.key) {
-        case "m":
-        case"M":
-        case "Escape":
-            //Menu (controlls)
-            toggleControllVisibility();
-            break;  
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.toLowerCase() === 'm' || (e.key === 'Escape' && !controlls.classList.contains('hidden'))) {
+        toggleControllVisibility();
+        menuBtn.focus();
     }
 });
 
@@ -321,13 +252,10 @@ const menuBtn = document.getElementById("menuBtn");
 
 //Open / close menu
 function toggleControllVisibility() {
-    if (controlls.classList.contains("hidden")) {
-        controlls.classList.remove("hidden");
-        menuBtn.innerHTML = "❌"
-    } else {
-        controlls.classList.add("hidden");
-        menuBtn.innerHTML = "🛠️"
-    }
+    hideHelpBox();
+    const hidden = controlls.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(!hidden));
+    menuBtn.textContent = hidden ? '🛠️' : '❌';
 }
 
 //Return Hue component of HSL color depending on current colorMode
@@ -371,14 +299,10 @@ function toogleMagnetism() {
 }
 //ZeroG on/off
 function toggleZeroG() {
-    if (ZeroGMode) {
-        // document.getElementById("zeroGBtn").innerHTML = "👩‍🚀"
-        document.getElementById("zeroGBtn").classList.remove("active")
-    } else{
-        // document.getElementById("zeroGBtn").innerHTML = "🌍" 	        
-        document.getElementById("zeroGBtn").classList.add("active")
-    }
     ZeroGMode = !ZeroGMode;
+    const button = document.getElementById('zeroGBtn');
+    button.classList.toggle('active', ZeroGMode);
+    button.setAttribute('aria-pressed', String(ZeroGMode));
 }
 //Choice Buttons (color-modes / eraser) - only one can be active
 function choiceBtnClick(x) {
@@ -491,7 +415,14 @@ function clearScreen() {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 }
 
-//fill sandbox array with 0s
+function clearSandbox() {
+    imageRequest++;
+    document.getElementById("imageError").textContent = "";
+    emptySandbox();
+    drawSandbox();
+}
+
+// Mark every cell as empty and due for a redraw.
 function emptySandbox() {
     for (let i = grainNumV - 1; i >= 0; i--) {
         for (let j = grainNum - 1; j >= 0; j--) {
@@ -519,31 +450,28 @@ function drawSandbox() {
     }
 }
 
-//Change grainSize and reset game while keeping curent image
-function changeGrainSize(size){
-    let sizeFactor = parseInt(grainSize / size);
-    grainSize = size;
-
-    const tempCanvas = document.createElement('canvas');   
-    tempCanvas.width = canvas.width;
-    tempCanvas.height = canvas.height;
-    const tempCtx = tempCanvas.getContext('2d');
-    tempCtx.filter = 'blur('+sizeFactor+'px)';
+// Resample the displayed image synchronously. Keep the existing game loop and gravity mode.
+function changeGrainSize(size) {
+    size = Number(size);
+    if (grainSize === size) return;
+    drawSandbox();
+    const snapshot = document.createElement('canvas');
+    snapshot.width = canvas.width;
+    snapshot.height = canvas.height;
+    const tempCtx = snapshot.getContext('2d');
+    tempCtx.filter = 'blur(' + Math.floor(grainSize / size) + 'px)';
     tempCtx.drawImage(canvas, 0, 0);
-
-    const imageDataUrl = tempCanvas.toDataURL('image/png');
-    const image = new Image();
-    image.src = imageDataUrl;
-    image.onload = function() {
-        restartGame(image)
-    };
+    grainSize = size;
+    resizeCanvas();
+    prepCanvas();
+    prepImage(snapshot, true);
 }
 
 let gradientCnt = 0
 //Slowly shift color for Gradient mode
 function shiftGradient() {
     if (gradientCnt == 2) {
-        colorH = colorH == 361 ? 0 : colorH + 1;
+        colorH = (colorH + 1) % 360;
         gradientCnt = 0;
     }
     gradientCnt++;
@@ -639,8 +567,8 @@ function prepImage(image, keepAspect) {
         let canvasHeight = canvas.height;
         let canvasRatio = canvasWidth / canvasHeight;
         
-        let width = image.naturalWidth;
-        let height = image.naturalHeight;
+        let width = image.naturalWidth || image.width;
+        let height = image.naturalHeight || image.height;
         let imageRatio = width / height;
         
         let drawWidth, drawHeight, offsetX, offsetY;
@@ -698,30 +626,24 @@ function processImage(width, height) {
     drawSandbox();
 }
 
-//Loade an image from upload event and check it
-function loadCustomImage(e) {
-    if (e.target.files && e.target.files[0]) {
-        const file = e.target.files[0];
-
-        // Ensure it's an image
-        if (file.type.match('image.*')) {
-            const reader = new FileReader();
-
-            reader.onload = function(evt) {
-                const img = new Image();
-                img.onload = function() {
-                    prepImage(img, true);
-                };
-                
-                img.src = evt.target.result; // Set image source to data URL
-                canvas.style.display = 'block'; // Show canvas
-            };
-
-            // Read the file as Data URL
-            reader.readAsDataURL(file);
-        } else {
-            console.error('File is not an image.');
-        }
+// Ignore an older image if another upload or Clear finishes first.
+async function loadCustomImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    event.target.value = '';
+    const request = ++imageRequest;
+    const error = document.getElementById('imageError');
+    error.textContent = '';
+    const image = new Image();
+    const url = URL.createObjectURL(file);
+    try {
+        image.src = url;
+        await image.decode();
+        if (request === imageRequest) prepImage(image, true);
+    } catch {
+        if (request === imageRequest) error.textContent = 'Could not open this image. Try a PNG or JPEG.';
+    } finally {
+        URL.revokeObjectURL(url);
     }
 }
 
@@ -744,10 +666,11 @@ function saveCanvasAsPNG(metadata = "") {
 //Load Logo for game start
 function loadInitialImage(keepAspect) {
     const image = new Image();
-    image.src = '/images/sandbox.png'; // Path to your image
+    const request = imageRequest;
     image.onload = () => {
-        prepImage(image, keepAspect);
+        if (!isrunning && request === imageRequest) prepImage(image, keepAspect);
     };
+    image.src = '/images/sandbox.png';
 }
 
 // SIMULATION -------------------------------------------------------------------------------------------------------------
@@ -852,11 +775,11 @@ function gravity(i,j) {
             } else {
                 //sits on top of settled piece -> settled == piece below
                 if (!stickyMode && !ZeroGMode) {
-                    let leftFree = j >= 0 && (sandbox[i+1][j-1] === 0 || sandbox[i+1][j-1] === 1);
-                    let rightFree = j <= sandbox[i].length && (sandbox[i+1][j+1] === 0 || sandbox[i+1][j+1] === 1);
+                    let leftFree = j > 0 && (sandbox[i+1][j-1] === 0 || sandbox[i+1][j-1] === 1);
+                    let rightFree = j < sandbox[i].length - 1 && (sandbox[i+1][j+1] === 0 || sandbox[i+1][j+1] === 1);
                     if(leftFree && rightFree) {
                         //Move in random direction down
-                        if (Math.random > .499) {
+                        if (Math.random() < 0.5) {
                             sandbox[i][j].changed = true;
                             sandbox[i + 1][j + 1] = sandbox[i][j];
                             sandbox[i][j] = 1;

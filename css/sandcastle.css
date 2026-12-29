@@ -4,13 +4,15 @@ body {
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
     overflow: hidden;
+    min-width: 0;
 }
 
 #gameContainer {
     display: flex;
     flex-direction: row;
 
-    height: 100vh;          
+    height: 100vh;
+    height: 100dvh;
     width: 100%;            
     margin: 0;              
     padding: 0;             
@@ -20,7 +22,6 @@ body {
 .btn{
     background-color: rgb(115, 115, 127);
     color: #fff;
-    font-size: 1rem;;
     padding: .5rem;
     margin: .5rem;
     font-family: "Press Start 2P", monospace;
@@ -43,14 +44,12 @@ label {
 }
 
 input{
-    margin: .5rem;;
+    margin: .5rem;
     cursor: pointer;
 }
 
 .btn.active {
-    /* box-shadow: 0 0 0 .2rem #fff; */
-    border: solid .2rem #fff;
-    
+    outline: .2rem solid #fff;
 }
 
 .btn:hover {
@@ -105,24 +104,38 @@ input{
     flex-direction: column;
     position: absolute;
     right: 0;
-    top: 4rem;
+    top: 4.5rem;
+    bottom: auto;
+    box-sizing: border-box;
+    width: min(100%, 21rem);
+    max-height: calc(100vh - 4.5rem);
+    max-height: calc(100dvh - 4.5rem);
+    overscroll-behavior: contain;
     color: white;
     font-size: 1.2rem;
     overflow-y: auto;
 
-    /* opacity: 1;
-    max-width: 100%;
-    transition: all 0.5s ease-in-out;
-    overflow: hidden; */
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }
 
-#controlls.hidden{
-    display: none;
-    /* opacity: 0;
-    max-width: 0px;
-    transition: all 0.5s ease-in-out;
-    overflow: hidden; */
+#controlls > * { flex: none; }
+#controlls > span { margin: .5rem 0 .3rem .5rem; }
+#controlls.hidden, #imageError:empty { display: none; }
+
+#colorsDiv, #sizeDiv {
+    display: flex;
+    align-items: center;
 }
+
+#controlls .btn, .fakeButton {
+    min-height: 2.75rem;
+    box-sizing: border-box;
+    font-size: min(4vw, 1rem);
+}
+#controlls :focus-visible, #controlls label:focus-within {
+    outline: .2rem solid #ffcc5e;
+}
+#helpSection { pointer-events: none; overflow: clip; height: 100%; }
 
 #c1Btn{
     background-color: #fff;
@@ -136,18 +149,30 @@ input{
 #sandCanvas {
     width: 100%;
     height: 100%;
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
 }
 
 
 
-input[type="file"] {
-    display: none;
+/* Let the native inputs handle touch and keyboard activation. */
+#c0Btn, #customFileUpload {
+    position: relative;
+    cursor: pointer;
+}
+#sandColor, #imageInput {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
 }
 
 .fakeButton{
     background-color: rgb(123, 123, 198);
     color: #fff;
-    font-size: 1rem;;
     padding: .5rem;
     margin: .5rem;
     font-family: "Press Start 2P", monospace;
@@ -157,10 +182,18 @@ input[type="file"] {
 }
 
 /* Custom header adjustments */
-.pageHeaderNav{
-    width: 0 !important;
+.pageHeaderNav {
     position: absolute;
+    top: 0;
     left: 0;
+    border-bottom: none;
+}
+
+/* Leave space for the tool menu on narrow screens. */
+@media (max-width: 30rem) {
+    .pageHeaderNav a:not([href="/projects/"]) {
+        display: none;
+    }
 }
 
 .nav{
@@ -172,18 +205,11 @@ input[type="file"] {
         flex-direction: column;
         width: 100%;
     }
-
-    /* #controlls {
-        padding: 1rem;
-        border-radius: 1rem;
-        background-color: #333;
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        right: unset;
-        left: 0;
-        top: unset;
-        bottom: 2rem;
-    } */
 }
 
+#controlls footer {
+    margin-top: .8rem;
+    font-size: .9rem;
+    text-align: center;
+}
+#controlls footer a { color: #fff; text-decoration: underline; }

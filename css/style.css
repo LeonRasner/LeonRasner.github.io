@@ -1,22 +1,3 @@
-/* anonymous-pro-regular - latin-ext_latin */
-@font-face {
-  font-family: 'Anonymous Pro';
-  font-style: normal;
-  font-weight: 400;
-  src: local(''),
-       url('../fonts/anonymous-pro-v21-latin-ext_latin-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
-       url('../fonts/anonymous-pro-v21-latin-ext_latin-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
-}
-/* press-start-2p-regular - latin-ext_latin */
-@font-face {
-  font-family: 'Press Start 2P';
-  font-style: normal;
-  font-weight: 400;
-  src: local(''),
-       url('../fonts/press-start-2p-v14-latin-ext_latin-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
-       url('../fonts/press-start-2p-v14-latin-ext_latin-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
-}
-
 /* TYPE ---------------------------------- */
 h1 {
     font-family: "Anonymous Pro", monospace;
@@ -25,7 +6,7 @@ h1 {
 }
 h2 {
   font-family: "Press Start 2P", monospace;
-  font-size: min(6vw,6vh); 
+  font-size: min(6vw,6vh);
 }
 h3 {
   font-family: "Anonymous Pro", monospace;
@@ -42,7 +23,8 @@ p {
   font-size: 1.15rem;
   line-height: 1.4;
 }
-/* PAGES ---------------------------------- */
+
+/* Shared layout for the standalone experiments. */
 body {
   overflow-x: hidden;
   display: flex;
@@ -58,30 +40,8 @@ body {
 }
 
 .body1screen {
-  overflow-x: hidden;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  align-content: center;
-  align-items: center;
-  justify-content: center;
-  min-width: fit-content;
   height: 100vh;
-  margin: 0;
-  padding: 0;
-  font-family: "Anonymous Pro";
-}
-
-#contentCenter {
-width: clamp(min(45vw,45vh),600px,min(95vw,95vh));
-height: clamp(min(45vw,45vh),600px,min(95vw,95vh));
-aspect-ratio: 1/1;
-display: flex;
-flex-direction: column;
-flex-shrink: 0;
-align-content: center;
-align-items: center;
-justify-content: center;
+  overflow: auto;
 }
 
 #titleHome {
@@ -89,109 +49,7 @@ justify-content: center;
   line-height: 0.8;
 }
 
-#titleHome > p {
-  font-size: clamp(min(4.6vw,2.4vh),1.2rem,min(4vw,4vh));
-}
-
-#selectionHome {
-  width: clamp(max(20vh,20vw),MAX(60%,90vh),100%);
-  padding-top: 24px;
-  display: flex;
-  justify-content: space-around;
-}
-
-#selectionProjects {
-  width: clamp(max(20vh,20vw),MAX(60%,90vh),100%);
-  padding-top: 24px;
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-}
-
-.buttonHome {
-  background-color: #707070;
-  width: 30%;
-  color: white;
-  aspect-ratio: 1/1;
-  box-shadow: 8px 8px 0px #3AAD46;
-  border: none;
-  text-align: left;
-}
-
-.buttonHome h2 {
-  padding-left: 10%;
-  line-height: 1.1;
-  padding-top: 24%;
-  text-decoration: none;
-  font-size: clamp(calc(min(45vh,50vw)*0.05),1.6rem,calc(min(45vh,50vw)*0.1));
-}
-
-.buttonHome.inactive {  
-  background-color: #D9D9D9;
-  box-shadow: 8px 8px 0px #A7A7A7;
-}
-
-.buttonHome:hover {
-  background-color: #363636;
-  transition: 0.3s;
-}
-
-.buttonHome.inactive:hover {
-  background-color: #D9D9D9;
-  transition: none;
-}
-
-.buttonProject {
-  background-size: cover;
-  margin-top: 1.4rem;
-  text-shadow: #707070 0 0 .5rem;
-}
-
-.buttonProject:hover {
-  filter: brightness(1.2);
-  transition: 0.3s;
-}
-
-#buttonWordle{
-  background-image: url("/images/icon_wordle.png");
-}
-
-#button404{
-  background-image: url("/images/icon_snake.png");
-  /* color: #000AFF;
-  text-shadow: none; */
-}
-
-#buttonSandbox{
-  background-image: url("/images/icon_sandbox_1.png");
-}
-
-#buttonEcosys{
-  background-image: url("/images/icon_ecosim.png");
-}
-
-.buttonProject h2 {
-  font-size: clamp(min(.90vw,.90vh),1.5rem,min(3.50vw,3.2vh))
-}
-
-a:link { text-decoration: none; }
-a:visited { text-decoration: none; }
-a:hover { text-decoration: none; }
-a:active { text-decoration: none; }
-
-#trackerAccent, #trackerAccent2, #trackerAccent3, #trackerAccent4, #trackerAccent5  {
-  position: absolute;
-  top: 10%;
-  left: 0%;
-  height: 25%;
-  aspect-ratio: 1/1;
-  background-color: #8AE393;
-  opacity: 0.2;
-  border-radius: 50%;
-  z-index: -1;
-  transform:translate(-50%,-50%);
-}
-
+a { text-decoration: none; }
 
 .spacer {
   height: 35vh;
@@ -202,74 +60,16 @@ footer {
   justify-content: center;
 }
 
-.headerSticky {
-  position: fixed;
-  top: 0;
-  left: 0;
-  background-color: white;
-}
-
 .noSelect{
   -webkit-user-select: none; /* Safari */
-  user-select: none; 
+  user-select: none;
 }
 
-.animatedBG {
-  background: rgb(34,193,195);
-  background: linear-gradient(90deg, rgba(34,193,195,1) 0%, rgba(253,187,45,1) 51%, rgba(34,193,195,1) 100%);
-  background-size: 200% auto;
-  animation: shine 0.7s linear infinite;
+/* 404 message and game controls */
+#sectionImprint {
+  padding-top: 24px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
 }
-
-#intrestedBubble{
-  position: absolute;
-  top: 4rem;
-  right: 1rem;
-  color: white;
-  background: linear-gradient(90deg, rgba(34,193,195,1) 0%, rgba(253,187,45,1) 51%, rgba(34,193,195,1) 100%);
-  background-size: 200% auto;
-  animation: shine 5s linear infinite;
-  padding: 0 .8rem 0 .8rem;
-  /* box-shadow: 8px 8px 0px #3AAD46; */
-  max-height: 0;
-  transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
-  overflow: hidden;
-}
-
-#intrestedBubble.show{
-max-height: 500px;
-transition: max-height 1s ease-in-out, padding 0.5s ease-in-out;
-overflow: hidden;
-padding: .8rem;
-  /* box-shadow: 8px 8px 0px #3AAD46; */
-}
-
-#intrestedBubble.shake{
-  animation: tilt-shaking 0.25s linear infinite;
-}
-  
-
-@keyframes shine {
-  to {
-    background-position: 200% center;
-  }
-}
-@keyframes tilt-shaking {
-  0% { transform: rotate(0deg); }
-  25% { transform: rotate(5deg); }
-  50% { transform: rotate(0eg); }
-  75% { transform: rotate(-5deg); }
-  100% { transform: rotate(0deg); }
-}
-/* mobile ------------------------------------------ */
-
-/* @media only screen and (max-width: 900px) {
-
-  #titleHome {
-    margin-top: 45vh;
-  }
-  #selectionHome {
-    padding-left: 8px;
-    padding-right: 16px;
-  }
-} */

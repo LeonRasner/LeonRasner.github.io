@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="264" viewBox="0 0 128 88" shape-rendering="crispEdges">
+  <defs>
+    <g id="parcel">
+      <path fill="#163b31" d="M0 0h36v21H0z"/>
+      <path fill="#46b85f" d="M4 4h28v13H4z"/>
+      <path fill="#88d5a5" d="M4 4h28v3H4z"/>
+      <path fill="#ffcc5e" d="M14 4h8v7h-8z"/>
+      <path fill="#347558" d="M4 14h28v3H4z"/>
+    </g>
+  </defs>
+  <path fill="#b3e1c0" d="M6 38h9V25h22v-7h49v9h27v10h9v23h-13v13h-6v10H25V73H17V60H6z"/>
+  <!-- Cloud and upload arrow -->
+  <path fill="#163b31" d="M57 4h19v3h6v4h5v6h3v4h8v3h5v5h3v10h-3v4h-5v3H30v-3h-5v-4h-3V28h4v-4h4v-8h4v-4h10v3h3v-4h4V7h6z"/>
+  <path fill="#fcfff6" d="M59 8h15v3h5v4h4v5h3v5h10v3h3v4h3v5h-3v3h-4v2H33v-2h-4v-3h-3v-6h4v-3h4v-9h3v-3h4v3h4v3h4v-5h2v-3h4v-3h4z"/>
+  <path fill="#cfead8" d="M29 37h6v2h58v-2h6v3h-4v2H33v-2h-4z"/>
+  <path fill="#46b85f" d="M62 13h4v3h3v3h3v3h4v4h-8v10h-8V26h-8v-4h4v-3h3v-3h3z"/>
+  <use href="#parcel" x="22" y="50"/>
+  <use href="#parcel" x="70" y="50"/>
+  <!-- Belt and rollers -->
+  <path fill="#163b31" d="M14 67h100v4h4v6h-4v4H14v-4h-4v-6h4z"/>
+  <path fill="#347558" d="M17 70h94v2h3v4h-3v2H17v-2h-3v-4h3z"/>
+  <path fill="#163b31" d="M21 72h86v4H21z"/>
+  <path fill="#b7f4be" d="M21 71h6v6h-6zm20 0h6v6h-6zm20 0h6v6h-6zm20 0h6v6h-6zm20 0h6v6h-6z"/>
+</svg>

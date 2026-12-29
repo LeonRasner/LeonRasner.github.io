@@ -1,29 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta content="width=device-width" name="viewport" user-scalable=0 />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sandbox - Leon Rasner</title>
     <meta name="description" content="A pixel-based sandbox game to be creative in.">
+    <link rel="stylesheet" href="/css/fonts.css">
     <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/sandcastle.css?v=6">
+    <link rel="stylesheet" href="/css/sandcastle.css?v=7">
+    <link rel="stylesheet" href="/css/nav.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
     <link rel="stylesheet" href="/css/help.css">
 
 </head>
-
+<body>
 <div id="helpSection">
     <span id="helpBox"></span>
 </div>
-<!-- header placeholder -->
-<div data-component="header"></div>
-<!-- -- -->
+<header class="game-header" lang="en">
+    <nav class="pageHeaderNav" aria-label="Main">
+        <a href="/" class="nav">Home</a>
+        <a href="/about/" class="nav">About</a>
+        <a href="/portfolio/" class="nav">Portfolio</a>
+        <a href="/projects/" aria-current="location" class="nav">Playground</a>
+    </nav>
+</header>
 <div id="gameContainer">
-    <canvas id="sandCanvas" width="900" height="900"></canvas>
+    <canvas id="sandCanvas" aria-label="Press and drag to pour sand" width="900" height="900"></canvas>
     <div>
-        <button class="btn" id="menuBtn" onclick="toggleControllVisibility()">🛠️</button>
+        <button class="btn" id="menuBtn" aria-controls="controlls" aria-expanded="false" aria-label="Sandbox tools" onclick="toggleControllVisibility()">🛠️</button>
         <div id="controlls" class="hidden">
-            <button class="btn" id="resetBtn" onclick="emptySandbox()">Clear Sandbox</button>
-            <label>Physics options:</label>
-            <button class="btn" id="zeroGBtn" onclick="toggleZeroG()" title="Make sand stop in midair">No
+            <button class="btn" id="resetBtn" onclick="clearSandbox()">Clear Sandbox</button>
+            <span>Physics options</span>
+            <button class="btn" id="zeroGBtn" aria-pressed="false" onclick="toggleZeroG()" title="Make sand stop in midair">No
                 Gravity</button>
             <!-- <button class="btn" id="magneticBtn" onclick="toogleMagnetism()">Magnetic Sand</button> -->
             <button class="btn active" id="normalBtn" onclick="toggleStability(0)" title="Make sand pile up">Normal
@@ -31,19 +40,15 @@
             <button class="btn" id="stickyBtn" onclick="toggleStability(1)" title="Make sand form towers">Sticky
                 Sand</button>
             <button class="btn" id="veryStickyBtn" onclick="toggleStability(2)"
-                title="Let sand stick together and form Overheads">Very sticky Sand</button>
-            <label for="colorsDiv">Color mode:</label>
+                title="Let sand stick together and form overhangs">Very sticky Sand</button>
+            <span>Color mode</span>
             <div id="colorsDiv">
-                <input type="color" id="sandColor" style="opacity: 0; width: 0; margin: 0 -1rem 0 0;">
-                <label for="sandColor" id="x-icon"
-                    title="Upload a image and turn it to sand. (Black will become empty space)"
-                    style="display: inline-block; width: fit-content;">
-                    <div class="btn btnChoice" id="c0Btn" style="width: fit-content">
-                        <span>🎨</span>
-                    </div>
+                <label class="btn btnChoice" id="c0Btn" title="Choose a fixed color">
+                    <span>🎨</span>
+                    <input type="color" id="sandColor" aria-label="Choose a fixed color">
                 </label>
-                <button class="btn btnChoice" id="c1Btn" title="Sand will be colored randomly"><span>🎲</span></button>
-                <button class="btn btnChoice active" id="c2Btn"
+                <button class="btn btnChoice" id="c1Btn" aria-label="Random colors" title="Sand will be colored randomly"><span>🎲</span></button>
+                <button class="btn btnChoice active" id="c2Btn" aria-label="Cycling colors"
                     title="Sand will change color slowly"><span>🌈</span></button>
             </div>
             <div>
@@ -52,7 +57,7 @@
             <label for="sizeRange" title="Choose how much Sand to create when clicking">Bucket size:</label>
             <input type="range" id="sizeRange" name="SandAmount" min="1" max="30"
                 title="Choose how much Sand to create when clicking" />
-            <label for="sizeDiv">Sandbox resolution:</label>
+            <span>Sandbox resolution</span>
             <div id="sizeDiv">
                 <button class="btn resBtn active" data-size="6" id="sdBtn" title="">SD</button>
                 <button class="btn resBtn" id="hdBtn" data-size="4" title="">HD</button>
@@ -60,25 +65,24 @@
             </div>
             <label for="imageInput">Sandify your image:</label>
             <label for="imageInput" class="fakeButton" id="customFileUpload"
-                title="Upload a image and turn it to sand. (Black will become empty space)">
+                title="Turn an image into sand. Black becomes empty space.">
                 <span>📁</span> Choose file
+                <input type="file" id="imageInput" accept="image/png,image/jpeg">
             </label>
-            <input type="file" id="imageInput" accept=".png,.jpg">
+            <span id="imageError" role="alert"></span>
 
-            <label for="downloadCanvas">Save sandbox as png:</label>
-            <label id="downloadCanvas" class="fakeButton" title="Save canvas as PNG image (can be loaded again later)">
+            <span>Save sandbox as PNG</span>
+            <button id="downloadCanvas" class="fakeButton" title="Save canvas as PNG image (can be loaded again later)">
                 <span>💾</span> Download image
-            </label>
-
+            </button>
+            <footer>
+                <span lang="en"><a href="/">&copy; Leon Rasner</a> | <a href="/imprint/">Imprint</a> | <a href="/Privacy/">Privacy</a></span>
+            </footer>
         </div>
     </div>
 </div>
 
-<footer>
-    <!-- footer placeholder -->
-    <div data-component="footer"></div>
-    <!-- -- -->
-    <script src="../../js/components.js"></script>
-    <script src="/js/sandcastle.js?v=5" defer></script>
-    <script src="/js/help.js?v=4"></script>
-</footer>
+<script src="/js/sandcastle.js?v=6" defer></script>
+<script src="/js/help.js?v=5"></script>
+</body>
+</html>

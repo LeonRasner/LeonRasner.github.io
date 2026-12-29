@@ -19,13 +19,13 @@ body {
 
 footer a {
     text-decoration: none;
-    color: #3a3a3c;
+    color: #aaa;
 }
 
 footer {
     margin-top: 2rem;
     font-size: 0.9rem;
-    color: #3a3a3c;
+    color: #aaa;
 }
 
 #headerWordle {
@@ -35,22 +35,24 @@ footer {
     align-items: center;
     border-bottom: 1px solid #3a3a3c;
     margin: 0 0 0.5rem 0;
-    padding: 0.4vh;
+    padding: .4rem 0;
 }
 
 #headerWordle h1 {
-    font-size: clamp(1.5rem,4vh,2.2rem);
+    margin: .35rem 0;
+    font-size: clamp(1.25rem,4vh,2.2rem);
     text-align: center;
 }
 
 #headerLeft,
 #headerRight {
-    width: 200px;
+    cursor: pointer;
+    min-height: 2.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #666;
-    margin: 0 2rem 0 2rem;
+    color: #ccc;
+    margin: 0 1rem;
 }
 
 #headerCenter {
@@ -58,25 +60,29 @@ footer {
     font-weight: bolder;
 }
 
-#help {
-    width: 2.2rem;
-    height: 2.2rem;
-    font-size: 1.4rem;
-    font-family: sans-serif;
-    display: flex;
-    justify-content: center;
+#hint {
+    min-height: 2.6em;
+    display: grid;
     align-items: center;
-    border: 2px solid #666;
-    border-radius: 100%;
-    margin: 0 0 0 1rem;
+    text-align: center;
+    color: #ccc;
+    font-size: .9rem;
+    line-height: 1.3;
 }
-
 .content {
+    width: min(100%, 36rem);
     display: flex;
     flex-direction: column;
     align-items: center;
 }
-
+button {
+    touch-action: manipulation;
+    color: #fff;
+}
+:focus-visible, .switch input:focus-visible + .slider {
+    outline: 2px solid white;
+    outline-offset: 1px;
+}
 .row {
     display: flex;
     flex-wrap: nowrap;
@@ -88,67 +94,43 @@ footer {
     display: none;
 }
 
-.btnClickable {
-    display: block;
-    background-image: url('/images/EnterKey.svg');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-color: #0000;
-    height: 3rem;
-    width: 2.5rem;
-    border: none;
-    margin: 0 -3.5rem 0 15px;
+#inputContainer {
+    --cell: clamp(2.1rem, 6.4vh, min(14vw, 4.5rem));
 }
-
+#inputContainer .row {
+    position: relative;
+}
+.btnClickable, .btnWait, .btnClickableNext {
+    display: block;
+    position: absolute;
+    left: 100%;
+    background: transparent url('/images/EnterKey.svg') center / 80% no-repeat;
+    width: min(10vw, 3rem);
+    height: var(--cell);
+    border: 0;
+    cursor: pointer;
+}
 .btnWait {
-    display: block;
     background-image: url('/images/NoEnterKey.svg');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-color: #0000;
-    height: 3rem;
-    width: 2.5rem;
-    border: none;
-    margin: 0 -3.5rem 0 15px;
+    cursor: default;
 }
-
-.btnClickableNext {
-    display: block;
-    background-image: url('/images/EnterKey.svg');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-color: #0000;
-    height: 3rem;
-    width: 2.5rem;
-    border: none;
-    margin: 0 -3.5rem 0 15px;
-}
-
 .cell {
-    width: 6.2vh;
-    height: 6.2vh;
-    margin: 0.15rem;
-    font-size: 3.2vh;
+    width: var(--cell);
+    height: var(--cell);
+    margin: 2px;
+    padding: 0;
+    font-size: calc(var(--cell) / 2);
     font-weight: 600;
-    border-color: #3a3a3c;
-    border-width: 0.25vh;
-    border-style: solid;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    -webkit-user-select: none; /* Safari */
-    -ms-user-select: none; /* IE 10 and IE 11 */
+    background: transparent;
+    border: 2px solid #3a3a3c;
     user-select: none;
+    opacity: 1;
+    -webkit-text-fill-color: currentColor;
 }
-
 .clickable {
-    border-color: #666;
+    border-color: #777;
+    cursor: pointer;
 }
-
-.clickableResultEmpty {
-    background-color: none;
-}
-
 .clickableResultYes {
     background-color: #538d4e;
 }
@@ -166,13 +148,13 @@ footer {
 }
 
 .outputContainer {
-    margin: 3vh 0 0 0;
+    margin-top: 1rem;
     text-align: center;
 }
 
 #output {
-    margin-top: 1rem;
-    color: #538d4e;
+    margin-top: .35rem;
+    color: #83c77c;
     font-weight: 600;
     font-size: 2em;
     text-transform: uppercase;
@@ -183,8 +165,9 @@ footer {
     border-radius: 0.3rem;
     padding: 0.3rem 0.6rem;
     border: none;
-    color: #666;
-    margin: 1rem 0 0 0;
+    color: #ccc;
+    margin-top: .35rem;
+    min-height: 2.5rem;
     text-align: center;
     cursor:pointer;
 }
@@ -192,40 +175,35 @@ footer {
 /* Virtual Keyboard */
 
 #keyboardContainer {
-    display: flex;
-    flex-direction: column;
-    margin: 0.4vh 0 0 0;
+    width: min(100%, 60vh + 4rem);
+    margin-top: .6rem;
 }
-
 .keyRow {
     display: flex;
-    flex-wrap: nowrap;
     justify-content: center;
-    align-items: center;
+    gap: clamp(3px, 1vw, 5px);
+    margin-bottom: .3rem;
 }
-
-.key {
-    margin: 0.16rem;
-    width: clamp(1rem,5.2vh,8.5vw);
-    height: clamp(1.5rem,7vh,13vw);
-    border-radius: 0.6vh;
+.key, .keySpecial {
+    flex: 1;
+    min-width: 0;
+    max-width: 10%;
+    padding: 0;
+    height: clamp(2.5rem, 6.6vh, 3.75rem);
+    border-radius: 5px;
     border: none;
-    background-color: #818384;
-    color: #ffffff;
+    background-color: #696b6d;
     font-weight: 700;
     font-size: 1rem;
     cursor: pointer;
 }
-
 .keySpecial {
-    margin: 0.16rem;
-    width: clamp(1rem,8.1vh,13vw);
-    height: clamp(1.5rem,7vh,13vw);
-    border-radius: 5px;
-    border: none;
-    background-color: #818384;
-    color: #ffffff;
-    cursor:pointer;
+    flex: 1.5;
+    max-width: 15%;
+}
+button:disabled:not(.cell) {
+    cursor: default;
+    opacity: .6;
 }
 
 /* Switch - https://www.w3schools.com/howto/howto_css_switch.asp */
@@ -254,7 +232,7 @@ footer {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #252526;
+    background-color: #525254;
     -webkit-transition: .4s;
     transition: .4s;
 }
@@ -266,17 +244,13 @@ footer {
     width: 1rem;
     left: 4px;
     bottom: 4px;
-    background-color: #4e4e50;
+    background-color: white;
     -webkit-transition: .4s;
     transition: .4s;
 }
 
 input:checked+.slider {
-    background-color: #252526;
-}
-
-input:focus+.slider {
-    box-shadow: 0 0 1px #252526;
+    background-color: #538d4e;
 }
 
 input:checked+.slider:before {
@@ -297,46 +271,70 @@ input:checked+.slider:before {
     color: #fff !important;
 }
 
-#recBlurb.falseInput{
-    color: rgb(222, 50, 50) !important;
-    max-width: max(50vw,800px);
-}
-#output.falseInput{
-    color: #b59f3b !important;
-}
 
-@media only screen and (max-width: 1200px) {
-    #headerRight,
-    #headerLeft {
-        width: auto;
-        margin: .2rem; 
-    }
-}
-
-@media only screen and (max-width: 800px) {
-    #headerRight,
-    #headerLeft {
-        display: none;
-    }
-
+@media (max-width: 800px) {
     #headerWordle {
-        justify-content: center;
+        flex-wrap: wrap;
+        padding: 0;
+        margin-bottom: .25rem;
     }
-
-    #spanRight,
-    #spanLeft {
-        display: none;
-      }
-
-    #headerRight,
-    #headerLeft {
-        width: auto;
+    #headerCenter {
+        order: -1;
+        width: 100%;
+    }
+    #headerLeft, #headerRight {
         margin: 0;
+        font-size: clamp(.78rem, 3.7vw, .95rem);
     }
+    .switch { margin: 0 .25rem; }
+    .outputContainer { margin-top: .4rem; }
 }
 
-@media only screen and (max-width: 800px) {
-header h1 {
-    font-size: 1.5rem;
+@media (max-width: 559px) and (max-height: 700px) {
+    #headerWordle h1 { margin: .15rem 0 0; }
+    #hint { font-size: .82rem; }
+    #inputContainer { --cell: clamp(2rem, 5.7vh, 14vw); }
+    #keyboardContainer { margin-top: .25rem; }
+    .outputContainer {
+        display: grid;
+        grid-template-columns: 1fr 7rem;
+        align-items: center;
+        gap: 0 .4rem;
+        font-size: .8rem;
+        margin-top: 0;
+    }
+    #btnAnother { grid-area: 1 / 2 / 3 / 3; margin-top: 0; }
+    #output { margin-top: 0; }
 }
+
+/* Keep the keyboard beside the grid on short, wide screens. */
+@media (min-width: 560px) and (max-height: 500px) {
+    #headerWordle {
+        flex-wrap: nowrap;
+        margin: 0;
+        padding: 0;
+    }
+    #headerCenter { order: 0; width: auto; }
+    #headerWordle h1 { font-size: 1rem; }
+    #headerLeft, #headerRight { margin: 0; font-size: .84rem; }
+    .content {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 42% 58%;
+        justify-items: center;
+    }
+    #inputContainer {
+        grid-area: 1 / 1 / 4 / 2;
+        margin-right: 3rem;
+        --cell: clamp(2rem, 10vh, 5.6vw);
+    }
+    #keyboardContainer { width: 100%; margin-top: .2rem; }
+    .outputContainer {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        font-size: .82rem;
+    }
+    #btnAnother, #output { margin: 0; }
 }

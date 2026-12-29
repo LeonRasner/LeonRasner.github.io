@@ -9,9 +9,6 @@ const spawnNumberInput = document.getElementById('spawnNumberInput');
 const validationMessageCreateSpecies = document.getElementById('validationMessageCreateSpecies');
 const validationMessageSpeciesSpawn = document.getElementById('validationMessageSpeciesSpawn');
 
-gameSpeed = gameSpeedSlider.value;
-gamePaused = false;
-
 //Listen for UI
 //Speed
 gameSpeedSlider.addEventListener('input', (e) => {
@@ -21,50 +18,63 @@ gameSpeedSlider.addEventListener('input', (e) => {
 pauseButton.addEventListener('click', () => {
   pauseUnpause();
 });
-document.body.onkeyup = function (e) {
-  if (e.key == " " ||
-    e.code == "Space" ||
-    e.keyCode == 32
-  ) {
-    pauseUnpause();
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') cancelPlacement();
+  if (event.code === 'Space' && event.target === document.body) {
+    event.preventDefault();
+    if (!event.repeat) pauseUnpause();
   }
-}
+});
 //Reset
 resetButton.addEventListener('click', () => {
   restartGame();
 });
 //Create Species
 openSpeciesButton.addEventListener('click', () => {
-  if (speciesContainer.classList.contains("hidden")) {
-    speciesContainer.classList.remove("hidden");
-  } else {
-    speciesContainer.classList.add("hidden")
-  }
+  const collapsed = speciesContainer.classList.toggle('hidden');
+  openSpeciesButton.setAttribute('aria-expanded', String(!collapsed));
+  openSpeciesButton.textContent = collapsed ? 'Create New Species +' : 'Create New Species −';
 });
 
 speciesButton.addEventListener('click', () => {
-  const name = document.getElementById('SpeciesName').value;
+  const name = document.getElementById('SpeciesName').value.trim();
   const color = document.getElementById('SpeciesColor').value;
-  const speed = document.getElementById('SpeciesSpeed').value;
-  const directionBehavior = document.getElementById('SpeciesDirection').value;
-  const agression = document.getElementById('SpeciesAgression').value;
-  const speciesId = speciesList.length ? speciesList.length + 1 : 0;
-
-  const newSpecies = createSpecies(name, color, speed, directionBehavior, agression);
-  if (speciesList.findIndex(s => s.displayName == name) == -1) {
-    if (speciesList.findIndex(s => s.displayColor == color) == -1) {
-      speciesList.push(newSpecies);
-      validationMessageCreateSpecies.innerHTML = '';
-      updateSpeciesList();
-      randomizeColor();
-    } else {
-      validationMessageCreateSpecies.innerHTML = 'Color already exists';
-    }
-
-  } else {
-    validationMessageCreateSpecies.innerHTML = 'Name already exists';
+  if (!name || speciesList.some(s => s.displayName === name)) {
+    validationMessageCreateSpecies.textContent = name ? 'Name already exists' : 'Enter a species name.';
+    return;
   }
+  if (speciesList.some(s => s.displayColor === color)) {
+    validationMessageCreateSpecies.textContent = 'Color already exists';
+    return;
+  }
+
+  const speed = document.getElementById('SpeciesSpeed').valueAsNumber;
+  const direction = document.getElementById('SpeciesDirection').valueAsNumber;
+  const aggression = document.getElementById('SpeciesAgression').valueAsNumber;
+  speciesList.push(createSpecies(name, color, speed, direction, aggression, speciesList.length));
+  validationMessageCreateSpecies.textContent = '';
+  updateSpeciesList();
+  randomizeColor();
 });
+
+function requestSpawn(species, pattern) {
+  cancelPlacement();
+  const number = spawnNumberInput.valueAsNumber;
+  if (!spawnNumberInput.validity.valid || !Number.isInteger(number)) {
+    validationMessageSpeciesSpawn.textContent = 'Enter a whole number from 1 to 1000.';
+    spawnNumberInput.focus();
+    return;
+  }
+  validationMessageSpeciesSpawn.textContent = '';
+  if (pattern === 'ClickSpawn') {
+    pendingSpawn = { species, number };
+    canvas.classList.add('clickable');
+    document.getElementById('placement').textContent = 'Tap the simulation to place ' + species.displayName;
+    canvas.parentElement.scrollIntoView({ block: 'nearest' });
+  } else {
+    spawnCreatures(species, number, pattern);
+  }
+}
 
 //Fill Species List
 function updateSpeciesList() {
@@ -79,36 +89,19 @@ function updateSpeciesList() {
     div.appendChild(innerDiv);
     div.classList.add("speciesContainer");
     const buttonsDiv = document.createElement('div');
-    buttonsDiv.style.display = 'flex';
-    buttonsDiv.style.flexDirection = 'column';
-    buttonsDiv.style.marginLeft = '6px';
-
-    //Spawn Buttons
-    const btnSpawnClick = document.createElement('div');
-    btnSpawnClick.innerHTML= '<button class="btnSpawn"><small>Spawn</small> 👉</button>';
-    buttonsDiv.appendChild(btnSpawnClick);
-
-    const btnSpawnRandom = document.createElement('div');
-    btnSpawnRandom.innerHTML= '<button class="btnSpawn"><small>Spawn</small> 🎲</button>';
-    buttonsDiv.appendChild(btnSpawnRandom);
-
-    const btnSpawnCluster = document.createElement('div');
-    btnSpawnCluster.innerHTML= '<button class="btnSpawn"><small>Spawn</small> ⭕</button>';
-    buttonsDiv.appendChild(btnSpawnCluster);
-
-    
-    btnSpawnClick.addEventListener('click', () => {
-      const numberOfCreatures = parseInt(spawnNumberInput.value);
-      spawnCreatures(species, numberOfCreatures, 'ClickSpawn');
-    });
-    btnSpawnRandom.addEventListener('click', () => {
-      const numberOfCreatures = parseInt(spawnNumberInput.value);
-      spawnCreatures(species, numberOfCreatures, 'randomSpwan');
-    });
-    btnSpawnCluster.addEventListener('click', () => {
-      const numberOfCreatures = parseInt(spawnNumberInput.value);
-      spawnCreatures(species, numberOfCreatures, 'ClusterSpwan');
-    });
+    buttonsDiv.className = 'spawnButtons';
+    for (const [pattern, label] of [
+      ['ClickSpawn', 'Place 👉'],
+      ['randomSpawn', 'Random 🎲'],
+      ['ClusterSpawn', 'Cluster ⭕']
+    ]) {
+      const button = document.createElement('button');
+      button.className = 'btnSpawn';
+      button.textContent = label;
+      button.setAttribute('aria-label', label + ' ' + species.displayName);
+      button.addEventListener('click', () => requestSpawn(species, pattern));
+      buttonsDiv.appendChild(button);
+    }
 
     div.appendChild(buttonsDiv);
   
@@ -122,12 +115,13 @@ function updateSpeciesList() {
     //🏃💪↩
     const infoDiv = document.createElement('div');
     infoDiv.innerHTML = `
-      <strong>${species.displayName}</strong><br>
+      <strong></strong>
       ${bar(species.displaySpeed, 1, 5, "⚡")}
       ${bar(species.displayRandomness, 0.001, 0.1, "🔀")}
       ${bar(species.displayAgression, 1, 10, "⚔️")}
     `;
   
+    infoDiv.querySelector('strong').textContent = species.displayName;
     innerDiv.appendChild(colorDiv);
     innerDiv.appendChild(infoDiv);
     markup.appendChild(div);
@@ -138,7 +132,7 @@ function updateSpeciesList() {
 }
 //Helper species list bars:
 const bar = (value, min, max, icon, color) => {
-  const pct = ((value - min) / (max - min)) * 100;
+  const pct = Math.min(1, (value - min) / (max - min)) * 100;
   const alpha = 0.5 + (pct / 100) * 0.5; // 0.2 -> 1.0
   return `
     <div style="display:flex; align-items:center; gap:0px; width:100%; margin:0px 0;">
@@ -153,7 +147,7 @@ const bar = (value, min, max, icon, color) => {
 
 //randomize color picker
 function randomizeColor () {
-  document.getElementById('SpeciesColor').value = '#'+ Math.floor(Math.random()*16777215).toString(16);
+  document.getElementById('SpeciesColor').value = '#'+ Math.floor(Math.random()*16777216).toString(16).padStart(6, '0');
 }
 document.addEventListener("DOMContentLoaded", function(event) { 
   randomizeColor();

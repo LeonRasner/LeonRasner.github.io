@@ -1,4 +1,5 @@
 let helpBox;
+let helpTimer;
 
 /**
  * Defines helpBox to be manipulated by other functions
@@ -24,7 +25,8 @@ function moveHelpBox(idTarget, text, helpB = helpBox) {
     let vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0)
 
     if (helpB) {
-        setTimeout(x => {
+        clearTimeout(helpTimer);
+        helpTimer = setTimeout(() => {
           helpB.style.display = 'block';
           helpB.innerHTML = text;
           helpB.style.position = 'absolute';
@@ -53,7 +55,8 @@ function centerHelpBox(text, helpB = helpBox) {
   let vh = window.innerHeight
 
   if (helpB) {
-      setTimeout(x => {
+      clearTimeout(helpTimer);
+      helpTimer = setTimeout(() => {
         helpB.style.display = 'block';
         helpB.innerHTML = text;
         helpB.style.position = 'absolute';
@@ -73,7 +76,7 @@ function centerHelpBox(text, helpB = helpBox) {
 }
 
   function hideHelpBox(helpB = helpBox){
-    const helpBox = document.getElementById('helpBox');
+    clearTimeout(helpTimer);
     helpB.classList.remove("show");
     helpB.classList.remove("helpboxNoArrow");
   }

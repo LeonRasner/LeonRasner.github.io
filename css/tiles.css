@@ -1,0 +1,247 @@
+/* Home and Playground */
+.home,
+.playground {
+  text-align: center;
+  margin-block: auto;
+  padding-block: 3rem 3.5rem;
+  --shadow: 7px 7px var(--accent);
+}
+main + footer {
+  margin-top: 0;
+}
+.home p,
+.playground p {
+  text-wrap: balance;
+  margin-inline: auto;
+  font-size: 1.16rem;
+}
+.tiles,
+.games {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 1.9rem);
+  width: min(100% - 6px, 41rem);
+  margin: 3rem auto 0;
+}
+.tiles a,
+.games a {
+  display: grid;
+  align-content: center;
+  aspect-ratio: 1;
+  background: #394740;
+  box-shadow: var(--shadow);
+  color: white;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+  font: min(3.35vw, 1.63rem)/1.16 var(--pixel);
+}
+.tiles a:active,
+.games a:active {
+  transform: translate(3px, 3px);
+  box-shadow: 4px 4px var(--accent);
+}
+.split::after,
+.hyphen::after {
+  content: "-\A";
+  white-space: pre;
+}
+
+.home h1 {
+  font-size: min(11.25vw, 4.65rem);
+  margin-bottom: 1.07rem;
+}
+.home p + p {
+  margin-top: 0.24rem;
+}
+.home strong {
+  font: 700 1.22rem/1.35 var(--mono);
+}
+.home p span {
+  color: var(--green);
+}
+.tiles a {
+  padding-inline: 9%;
+}
+.tiles a:hover,
+.tiles a:focus-visible {
+  background: #1d2f26;
+}
+
+/* Blend the whole group once, so overlapping circles settle into one. */
+.trail {
+  --diameter: clamp(6rem, 23vmin, 11rem);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+.trail span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--diameter);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #8ae393;
+  translate: -50% -50%;
+  transform: translate(calc(50vw + min(28vw, 14rem)), calc(50svh - min(23vh, 11rem)));
+}
+
+.trail span:nth-child(2) {
+  width: calc(var(--diameter) * 0.7);
+}
+.trail span:nth-child(3) {
+  width: calc(var(--diameter) * 0.45);
+}
+.trail span:nth-child(4) {
+  width: calc(var(--diameter) * 0.25);
+}
+
+.playground h1 {
+  margin-bottom: 1rem;
+}
+.games {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100% - 6px, 53rem);
+}
+.games a {
+  min-width: 0;
+  background: #222;
+  font-size: min(2.56vw, 1.46rem);
+}
+.games a:is(:hover, :focus-visible) {
+  filter: brightness(1.22);
+}
+.games img,
+.games a > span {
+  grid-area: 1/1;
+}
+.games img {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  image-rendering: pixelated;
+}
+.games a > span {
+  align-self: center;
+  padding-inline: 9% 4%;
+  overflow-wrap: anywhere;
+  text-shadow: 2px 2px #151914;
+}
+.games .title-top > span {
+  align-self: start;
+  margin-top: 16%;
+}
+.line-break::after {
+  content: "\A";
+  white-space: pre;
+}
+
+@media (max-width: 740px) {
+  .home p,
+  .playground p {
+    font-size: 1.065rem;
+  }
+  .home strong {
+    font-size: min(4.5vw, 1.17rem);
+  }
+  .tiles {
+    width: 96%;
+  }
+  .games {
+    width: min(98% - 7px, 25rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.15rem, 6vw, 1.6rem);
+    margin-top: 2rem;
+  }
+  .games a {
+    font-size: min(4.85vw, 1.4rem);
+  }
+}
+
+@media (max-width: 540px) {
+  .home,
+  .playground {
+    padding-block: 2rem 2.4rem;
+  }
+  .tiles {
+    grid-template-columns: 1fr;
+    margin-top: 2.25rem;
+    width: min(96% - 6px, 21rem);
+  }
+  .tiles a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    aspect-ratio: auto;
+    min-height: 4.65rem;
+    padding-inline: 7%;
+    font-size: min(5vw, 1.23rem);
+  }
+  .tiles br,
+  .split::after {
+    display: none;
+  }
+  .tiles a::after {
+    content: "↑";
+    transform: rotate(90deg);
+    font-size: 0.85em;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 541px) {
+  .home,
+  .playground {
+    padding-block: 1rem 1.4rem;
+  }
+  .tiles {
+    margin-top: 1.2rem;
+    gap: 1.15rem;
+  }
+  .home h1 {
+    font-size: 2.35rem;
+    margin-bottom: 0.55rem;
+  }
+  .home p,
+  .home strong {
+    font-size: 1rem;
+  }
+  .tiles {
+    width: min(100%, 26rem);
+  }
+  .tiles a {
+    font-size: 1rem;
+  }
+  .playground h1 {
+    font-size: 2.35rem;
+    margin-bottom: 0.55rem;
+  }
+  .playground p {
+    font-size: 1rem;
+  }
+  .games {
+    margin-top: 1.2rem;
+    gap: 1.15rem;
+    width: min(100%, 36rem);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .games a {
+    font-size: min(2.3vw, 1rem);
+  }
+}
+
+@media (max-width: 369px) {
+  .home h1 {
+    font-size: 11vw;
+  }
+}
+
+@media print, (forced-colors: active) {
+  .trail {
+    display: none;
+  }
+}

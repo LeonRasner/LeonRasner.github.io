@@ -1,87 +1,67 @@
-var numAccents = 5;
-var trackerAccent = [];
-var trackerEnabled = true;
+// A short chain of circles. At rest the smaller ones fit inside the first.
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const dots = Array.from(document.querySelectorAll('.trail span'), element => ({ element }));
+let x, y, frame, lastTime;
 
-document.addEventListener("DOMContentLoaded", function (event) {
-    //Create Accent elements for Mouse-Tracker effect to array
-    if (trackerEnabled) {
-        var element = document.getElementById("trackerAccentContainer");
-    
-        for (let i = 1; i <= numAccents; i++) {
-            let accent = document.createElement("div");
-            accent.id = 'trackerAccent' + i;
-            element.appendChild(accent);
+function draw(time) {
+    // Smooth by elapsed time so the trail feels the same on fast displays.
+    const blend = 1 - Math.exp(-Math.max(1, time - lastTime) / 46);
+    lastTime = time;
+    let moving = false;
+    let targetX = x;
+    let targetY = y;
+
+    for (const dot of dots) {
+        const dx = targetX - dot.x;
+        const dy = targetY - dot.y;
+        if (Math.hypot(dx, dy) > 0.5) {
+            dot.x += dx * blend;
+            dot.y += dy * blend;
+            moving = true;
+        } else {
+            dot.x = targetX;
+            dot.y = targetY;
         }
-        //Save Accent elements to trackerAccent array
-        for (let i = 1; i <= numAccents; i++) {
-            trackerAccent[i] = document.getElementById('trackerAccent' + i);
-        }
-        //Set starting position of Accents
-        setInitialPosition();
+        dot.element.style.transform = 'translate(' + dot.x + 'px, ' + dot.y + 'px)';
+        targetX = dot.x;
+        targetY = dot.y;
     }
+    frame = moving ? requestAnimationFrame(draw) : null;
+}
 
+function follow(event) {
+    if (motion.matches || !event.isPrimary) return;
+    if (event.type === 'pointermove' && event.pointerType === 'touch') return;
+    if (event.type === 'pointermove' && event.clientX === x && event.clientY === y) return;
 
-});
-
-if (trackerEnabled) {
-    const onMouseMove = (e) => {
-        //On mouse move shift divs
-        for (let i = 0; i < numAccents; i++) {
-            trackerAccent[i + 1].style.left = e.pageX + 'px';
-            trackerAccent[i + 1].style.top = e.pageY + 'px';
-            trackerAccent[i + 1].style.transition = i * 0.15 + "s";
-        }
+    x = event.clientX;
+    y = event.clientY;
+    if (!frame) {
+        lastTime = performance.now();
+        frame = requestAnimationFrame(draw);
     }
-    document.addEventListener('mousemove', onMouseMove);
-    
-    //On window resize, reset divs position
-    window.onresize = (event) => {
-        setTimeout(function(){
-            setInitialPosition();
-        }, 100);
-    };
-    
-    //Set startin position
-    function setInitialPosition() {
-        let posX = window.innerWidth / 2 + window.innerWidth * 0.07
-        let posY = window.innerHeight / 2 + window.innerHeight * 0.16
-        for (let i = 0; i < numAccents; i++) {
-            trackerAccent[i + 1].style.left = posX + 'px';
-            trackerAccent[i + 1].style.top = posY + 'px';
-        }
-    
+    if (event.type === 'pointerdown') {
+        dots[0].element.animate([
+            { outline: '3px solid #3aad46', outlineOffset: '0' },
+            { outline: '1px solid transparent', outlineOffset: '20px' }
+        ], 430);
     }
 }
 
-function portfolioLocked() {
-    document.getElementById("buttonPortfolio").classList.add("animatedBG");
-    document.getElementById("h2Portfolio").innerText = "LOCKED LOCKED";
-    showPortfolioInfo();
-    setTimeout(x => {
-            portfolioReset();  
-    },2000);
-}
-
-function portfolioReset() {
-    document.getElementById("buttonPortfolio").classList.remove("animatedBG");
-    document.getElementById("h2Portfolio").innerText = "PORT-FOLIO"
-}
-
-function showPortfolioInfo() {
-    if(document.getElementById("intrestedBubble").style.display == "block") {
-        document.getElementById("intrestedBubble").classList.add("shake");
-        setTimeout(x => {
-            portfolioReset();
-            document.getElementById("intrestedBubble").classList.remove("shake");
-        },3500);
-    } else {
-        setTimeout(x => {
-            document.getElementById("intrestedBubble").style.display = "block";
-            setTimeout(x => {
-                document.getElementById("intrestedBubble").classList.add("show");
-        },300);
-    },1000);
+function resetTrail() {
+    cancelAnimationFrame(frame);
+    frame = null;
+    x = y = 0;
+    for (const dot of dots) {
+        dot.element.style.removeProperty('transform');
+        const rect = dot.element.getBoundingClientRect();
+        dot.x = rect.left + rect.width / 2;
+        dot.y = rect.top + rect.height / 2;
     }
 }
 
-
+resetTrail();
+window.addEventListener('resize', resetTrail);
+motion.addEventListener('change', resetTrail);
+document.addEventListener('pointermove', follow);
+document.addEventListener('pointerdown', follow);

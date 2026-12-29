@@ -2,54 +2,55 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta content="width=device-width" name="viewport" user-scalable=0/>
-    <meta name="description" content="Explore my design and development experiments! Leon Rasner's portfolio showcases creative projects, and ideas.">
-    <link rel="stylesheet" href="/css/style.css?v=2">
-    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
-    <title>Leon Rasner - Projects</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Playground — Leon Rasner</title>
+    <meta name="description" content="Try my browser experiments. Pour sand, simulate an ecosystem, solve a Wordle or play Snake on the 404 page.">
+    <link rel="canonical" href="https://leonrasner.com/projects/">
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="stylesheet" href="/css/fonts.css">
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/tiles.css">
 </head>
-<body class="body1screen">
-    <!-- header placeholder -->
-    <div data-component="header"></div>
-    <!-- -- --> 
-    <div class="spacer">
-    </div>
-    <div id="contentCenter">
-        <div id="titleHome">
-
-            <h1>/projects</h1>
-            <p>A few coding experiments</p>
-
-        </div>
-        <nav id="selectionProjects">
-            <a href="/404.html" class="buttonHome buttonProject noSelect" id="button404">
-                <h2>404<br>Snake</h2>
-            </a>
-            <a href="/projects/sandcastle/" class="buttonHome buttonProject noSelect" id="buttonSandbox">
-                <h2>Sand<br>Box</h2>
-            </a>
-            <a href="/projects/WordleSolver/" class="buttonHome buttonProject noSelect" id="buttonWordle">
-                <h2>Wordle<br>Solver</h2>
-            </a>
-            </a>
-            <a href="/projects/EcosystemSim/" class="buttonHome buttonProject noSelect" id="buttonEcosys">
-                <h2>Ecosys<br>Sim</h2>
-            </a>
-
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav aria-label="Main">
+            <a href="/">Home</a>
+            <a href="/about/">About</a>
+            <a href="/portfolio/">Portfolio</a>
+            <a href="/projects/" aria-current="page">Playground</a>
         </nav>
-    </div>
-    <div class="spacer">
-    </div>
+    </header>
+
+    <main id="main" class="playground">
+        <h1>Playground<span class="dot">.</span></h1>
+        <p>A few games, simulations and other things I’ve built for fun.</p>
+
+        <nav class="games" aria-label="Experiments">
+            <!-- Add one link per project. Use title-top only when the artwork needs it. -->
+            <a href="/projects/sandcastle/" class="title-top" aria-label="Sandbox">
+                <img src="/images/icon_sandbox_1.png" width="160" height="160" alt="">
+                <span>Sand<span class="line-break" aria-hidden="true"></span>box</span>
+            </a>
+            <a href="/projects/EcosystemSim/" aria-label="Ecosystem Sim">
+                <img src="/images/icon_ecosim.png" width="160" height="160" alt="">
+                <span>Eco<span class="line-break hyphen" aria-hidden="true"></span>system <br>Sim</span>
+            </a>
+            <a href="/projects/WordleSolver/">
+                <img src="/images/icon_wordle.png" width="160" height="160" alt="">
+                <span>Wordle <br>Solver</span>
+            </a>
+            <a href="/404.html">
+                <img src="/images/icon_snake.png" width="160" height="160" alt="">
+                <span>404 <br>Snake</span>
+            </a>
+        </nav>
+    </main>
 
     <footer>
-        <!-- footer placeholder -->
-        <div data-component="footer"></div>
-        <!-- -- -->
+        <a href="/">© Leon Rasner</a>
+        <a href="/imprint/">Imprint</a>
+        <a href="/Privacy/">Privacy</a>
     </footer>
-
-    <div id="trackerAccentContainer"></div>
-
-    <!-- <script src="/js/script.js?v=2"></script> -->
-    <script src="/js/components.js"></script>
 </body>
 </html>
