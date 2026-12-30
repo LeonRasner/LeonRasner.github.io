@@ -1,7 +1,9 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Street View + Guessing Map</title>
   <style>
     html, body {
@@ -123,13 +125,15 @@
       font-size: 2vh;
     }
   </style>
-  <script>
-    a = "QUl6YVN5QmRSLUkyR01lR3p3";
-    b = "OG5KY3dJcTRKYklpOEZaMWJwRThB";
-    src= "https://maps.googleapis.com/maps/api/js?key="+ atob(a+b) + "&libraries=geometry"  <!--Dont worry its restricted-->
-  </script>
 </head>
 <body>
+<main>
+  <h1>Street View guessing game</h1>
+  <p>This experiment is offline. <a href="/projects/">Back to the Playground</a></p>
+</main>
+
+<!-- Keep the game inert until the Google Maps loader is restored. -->
+<template id="street-view-game">
 
 <div id="street-view">
     <div class="guessBox">
@@ -166,11 +170,6 @@
   </div>
 </div>
 
-<script>
-    const newScript = document.createElement('script')
-    newScript.src = src;
-    document.body.appendChild(newScript)
-</script>
 <script>
 
 const mysteryLocations = [
@@ -350,5 +349,6 @@ window.onload = () => {
 };
 
 </script>
+</template>
 </body>
 </html>
