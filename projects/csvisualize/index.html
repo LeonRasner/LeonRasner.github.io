@@ -1,6 +1,8 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta content="width=device-width" name="viewport" user-scalable=0 />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Binary test</title>
     <meta name="description" content="Testing datastructures">
     <link rel="stylesheet" href="/css/fonts.css">
@@ -8,62 +10,13 @@
     <link rel="stylesheet" href="/css/nav.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
 
-</head>
-
-<body>
-<div id="helpSection">
-    <span id="helpBox"></span>
-</div>
-<header class="game-header" lang="en">
-    <nav class="pageHeaderNav" aria-label="Main">
-        <a href="/" class="nav">Home</a>
-        <a href="/about/" class="nav">About</a>
-        <a href="/portfolio/" class="nav">Portfolio</a>
-        <a href="/projects/" aria-current="location" class="nav">Playground</a>
-    </nav>
-</header>
-
-    <div id="vizContainer">
-        <div id="binarysearchviz">
-
-        </div>
-        <div  id="textOutput">
-            <div id="leftGroup" class="outputGroup">
-                Left index:
-                <span id="left"></span>
-            </div>
-            <div id="middleGroup" class="outputGroup">
-                Middle index:
-                <span id="middle"></span>
-            </div>
-            <div id="rightGroup" class="outputGroup">
-                Right index:
-                <span id="right"></span>
-            </div>
-            <div id="targetGroup" class="outputGroup">
-                Target number:
-                <span id="target"></span>
-            </div>
-
-        </div>
-        <div class="inputgGroup">
-            <button id="resetRandomBtn">New random search</button>
-            <button id="pauseBtn">pause</button>
-        </div>
-    </div>
-
-    <footer>
-        <span lang="en"><a href="/">&copy; Leon Rasner</a> | <a href="/imprint/">Imprint</a> | <a href="/Privacy/">Privacy</a></span>
-    </footer>
-</body>
-
 <style>
     body {
         background-color: #111116;
     }
 
     .pageHeaderNav a.nav,
-    footer a {
+    footer, footer a {
         color: #fff;
     }
 
@@ -83,7 +36,7 @@
         margin: auto;
         margin-top: 3%;
         width: 90%;
-        height: 90%;
+        min-width: 0;
         /* background-color: black; */
         color: white;
         display: flex;
@@ -98,9 +51,26 @@
         flex-wrap: wrap;
     }
 
-    #textOutput{
+    #textOutput, .inputgGroup {
         display: flex;
-
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .animatedBG {
+        border-color: white;
+    }
+    @media (max-width: 36rem) {
+        #textOutput {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        #textOutput .outputGroup { margin: .5rem; }
+        .inputgGroup button { margin: .5rem .25rem; min-height: 2.75rem; }
+        #binarysearchviz .arrayCell {
+            width: 2.2rem;
+            height: 2.2rem;
+            font-size: .85rem;
+        }
     }
 
     .outputGroup {
@@ -148,9 +118,57 @@
     }
 
     #targetGroup {
-        color: #ac5757;
+        color: #ed8989;
     }
 
 </style>
+<script src="/js/binarySearch.js?v=3" defer></script>
+</head>
 
-<script src="/js/binarySearch.js?v=2"></script>
+<body>
+<div id="helpSection">
+    <span id="helpBox"></span>
+</div>
+<header class="game-header" lang="en">
+    <nav class="pageHeaderNav" aria-label="Main">
+        <a href="/" class="nav">Home</a>
+        <a href="/about/" class="nav">About</a>
+        <a href="/portfolio/" class="nav">Portfolio</a>
+        <a href="/projects/" aria-current="location" class="nav">Playground</a>
+    </nav>
+</header>
+
+    <div id="vizContainer">
+        <div id="binarysearchviz">
+
+        </div>
+        <div  id="textOutput">
+            <div id="leftGroup" class="outputGroup">
+                Left index:
+                <span id="left"></span>
+            </div>
+            <div id="middleGroup" class="outputGroup">
+                Middle index:
+                <span id="middle"></span>
+            </div>
+            <div id="rightGroup" class="outputGroup">
+                Right index:
+                <span id="right"></span>
+            </div>
+            <div id="targetGroup" class="outputGroup">
+                Target number:
+                <span id="target"></span>
+            </div>
+
+        </div>
+        <div class="inputgGroup">
+            <button id="resetRandomBtn">New random search</button>
+            <button id="pauseBtn">Pause</button>
+        </div>
+    </div>
+
+    <footer>
+        <span lang="en"><a href="/">&copy; Leon Rasner</a> | <a href="/imprint/">Imprint</a> | <a href="/Privacy/">Privacy</a></span>
+    </footer>
+</body>
+</html>

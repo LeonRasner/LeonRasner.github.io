@@ -23,6 +23,8 @@
     main {
       width: 100%;
       max-width: 560px;
+      min-width: 0;
+      overflow-wrap: anywhere;
       background: #171a21;
       border: 1px solid #2a2f3a;
       border-radius: 18px;
@@ -60,7 +62,7 @@
       color: #f2f2f2;
       padding: 11px 12px;
       font-size: 1rem;
-      outline: none;
+      min-width: 0;
     }
 
     select:focus,
@@ -136,9 +138,14 @@
     }
 
     @media (max-width: 520px) {
+      body { padding: 12px; }
+      main { padding: 16px; }
       .grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+        align-items: end;
       }
+      label { min-width: 0; }
+      .question { padding: 14px; }
 
       .row {
         flex-direction: column;
@@ -192,7 +199,7 @@
       <button class="secondary" id="showBtn">Show answer</button>
     </div>
 
-    <div class="feedback" id="feedback"></div>
+    <div class="feedback" id="feedback" role="status"></div>
 
     <div class="small">
       Digits above 9 use A-F. Leading zeroes are accepted. Use “Random” for either base to get a new base each round.
@@ -304,13 +311,24 @@
     }
 
     function generateQuestion() {
-      const max = Math.max(1, Math.min(999999999, Number(maxValueEl.value) || 255));
+      const max = Math.max(1, Math.min(999999999, Math.floor(Number(maxValueEl.value) || 255)));
+      maxValueEl.value = max;
+      const from = fromBaseEl.value;
+      const to = toBaseEl.value;
+      if (from === to && from !== "random") {
+        feedbackEl.textContent = "Choose two different bases.";
+        feedbackEl.className = "feedback bad";
+        return;
+      }
 
-      currentFromBase = resolveBase(fromBaseEl.value);
-      currentToBase = resolveBase(toBaseEl.value);
-
-      while (currentToBase === currentFromBase) {
-        currentToBase = resolveBase(toBaseEl.value);
+      currentFromBase = resolveBase(from);
+      currentToBase = resolveBase(to);
+      // If the choices coincide, sample one of the other 14 bases in a single step.
+      if (currentFromBase === currentToBase) {
+        let other = randomInt(2, 15);
+        if (other >= currentFromBase) other++;
+        if (to === "random") currentToBase = other;
+        else currentFromBase = other;
       }
 
       currentValue = randomInt(0, max);
@@ -323,7 +341,7 @@
       feedbackEl.className = "feedback";
 
       startTimer();
-      answerEl.focus();
+      if (window.matchMedia("(pointer: fine)").matches) answerEl.focus();
     }
 
     function correctAnswer() {

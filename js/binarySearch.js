@@ -6,28 +6,23 @@ let size;
     let right;
     let middle;
 
-    let reset = false;
+    let stepTimer;
     let paused = false;
 
-    window.onload = (event) => {
-        newRandomBinarySearch();
-        document.getElementById("resetRandomBtn").addEventListener("click", function (e) {
-            reset = true;
-            newRandomBinarySearch();
-        })
-        newRandomBinarySearch();
-        document.getElementById("pauseBtn").addEventListener("click", function (e) {
-            paused = !paused;
-            if (paused) {
-                document.getElementById("pauseBtn").classList.add("paused");
-            } else {
-                document.getElementById("pauseBtn").classList.remove("paused");
-            }
-        })
-    };
+    const pauseBtn = document.getElementById("pauseBtn");
+    document.getElementById("resetRandomBtn").addEventListener("click", newRandomBinarySearch);
+    pauseBtn.addEventListener("click", () => {
+        paused = !paused;
+        pauseBtn.classList.toggle("paused", paused);
+        pauseBtn.textContent = paused ? "Resume" : "Pause";
+        clearTimeout(stepTimer);
+        if (!paused) mainLoop();
+    });
+    newRandomBinarySearch();
 
     function newRandomBinarySearch() {
-        size = Math.floor(Math.random() * 100) +5
+        clearTimeout(stepTimer);
+        size = Math.floor(Math.random() * 100) + 5;
         arr = createRandomOrderedNumArray(size);
         target = arr[Math.floor(Math.random() * size)];
 
@@ -38,38 +33,21 @@ let size;
     }
 
     function mainLoop() {
-        reset = false;
-        if (paused) {
-            setTimeout(() => {
-                if (!reset) mainLoop();
-            }, 700);
-        } else {
-            drawArrayToViz();
-            if (binarySearchStep()) {
-                drawArrayToViz();
-                return;
-            }
-            setTimeout(() => {
-                if (!reset) mainLoop();
-            }, 700);
-        }
-
+        drawArrayToViz();
+        if (paused || arr[middle] === target) return;
+        stepTimer = setTimeout(() => {
+            binarySearchStep();
+            mainLoop();
+        }, 700);
     }
 
     function binarySearchStep() {
-        if (arr[middle] == target) {
-            return true;
-        }
         if (target > arr[middle]) {
             left = middle + 1;
-        } else if (target < arr[middle]) {
-            right = middle - 1;
         } else {
-            console.error("target not in array")
-            return true;
+            right = middle - 1;
         }
         middle = Math.floor((right - left) / 2 + left);
-        return false;
     }
 
     function createRandomOrderedNumArray(size) {
