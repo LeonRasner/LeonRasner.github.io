@@ -1,0 +1,53 @@
+/* Loaded only by the optional Playground index patch. */
+.experiments {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 2rem clamp(1.25rem,3vw,2rem);
+  margin: 2.4rem auto 0;
+  width: min(100% - 7px, 55rem);
+  text-align: left;
+}
+.experiments a {
+  grid-column: span 2;
+  color: var(--soft);
+  text-decoration: none;
+  line-height: 1.45;
+}
+.experiments .featured { grid-column: span 3 }
+.experiments .preview {
+  display: grid;
+  position: relative;
+  aspect-ratio: 1.55;
+  background: #222;
+  overflow: hidden;
+  color: white;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.2rem;
+  font: min(2.1vw,1.15rem)/1.35 var(--pixel);
+  text-transform: uppercase;
+  text-shadow: 2px 2px #151914;
+}
+.experiments .featured .preview { font-size: min(3.1vw,1.65rem); aspect-ratio: 1.85 }
+.experiments .relief .preview { background: linear-gradient(#1b313e,#346576 55%,#285464) }
+.experiments .preview img {
+  position: absolute;
+  height: 100%;
+  width: auto;
+  bottom: 0;
+  right: 0;
+  image-rendering: pixelated;
+}
+.experiments .featured img { width: 100%; height: auto; bottom: -5% }
+.experiments .relief img { bottom: -10% }
+.experiments strong { position: relative; font: inherit; margin: 7% 6% }
+.experiments a:is(:hover,:focus-visible) .preview { filter: brightness(1.2) }
+.experiments a:active .preview { transform: translate(3px,3px); box-shadow: 4px 4px var(--accent) }
+@media (max-width: 700px) {
+  .experiments { grid-template-columns: 1fr; max-width: 27rem; gap: 1.6rem }
+  .experiments a,.experiments .featured { grid-column: auto }
+  .experiments .preview { aspect-ratio: 2.75; font-size: min(4vw,1.05rem) }
+  .experiments .featured .preview { font-size: min(5.5vw,1.4rem) }
+}
+.experiments a:not(.featured) img {
+  mask-image: linear-gradient(to right, transparent, black 15%);
+}

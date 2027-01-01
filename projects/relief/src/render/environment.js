@@ -6,8 +6,8 @@ export function environment(ctx,cam,surroundings){
     if(surroundings!=='ocean')throw Error('Missing environment: '+surroundings);
     const {w,h,horizon,yaw,focal}=cam;
     const line=Math.max(-h,horizon);
-    const sunX=w*.5+Math.tan(clamp(yaw-.87-Math.round((yaw-.87)/(2*Math.PI))*Math.PI*2,-1.45,1.45))*focal;
-    const sunY=line-focal*.105;
+    const sunX=w*.5+Math.tan(clamp(yaw-.82-Math.round((yaw-.82)/(2*Math.PI))*Math.PI*2,-1.45,1.45))*focal;
+    const sunY=line-focal*.087;
     function gradient(y,end,stops){
         const grad=ctx.createLinearGradient(0,y,0,end);
         for(const [at,color] of stops)grad.addColorStop(at,color);
@@ -22,12 +22,12 @@ export function environment(ctx,cam,surroundings){
         ctx.fillStyle=glow;ctx.fillRect(0,0,w,line);
         ctx.fillStyle='#fffee9';ctx.beginPath();ctx.arc(sunX,sunY,r,0,Math.PI*2);ctx.fill();
         // Distant, translucent banks of cloud.
-        const rand=randomStream(120);
+        const rand=randomStream(138);
         for(let i=0;i<24;i++){
             const angle=rand()*Math.PI*2+yaw;
             const x=w/2+Math.sin(angle)*focal, y=line-focal*(.018+rand()*.19);
             const size=focal*(.028+rand()*.075);
-            if(Math.cos(angle)<0)continue;
+            if(Math.cos(angle)<0 || y<0)continue;
             ctx.fillStyle='rgba(255,255,242,.23)';
             ctx.beginPath();
             ctx.moveTo(x-size,y);

@@ -1,30 +1,26 @@
-import {N,mid,index,clamp,smooth,mix} from './terrain.js';
+import {N,mid,index,clamp,smooth,mix,defaultArea} from './terrain.js';
 
-export const radius=8;
-export function influence(x,z){
-    return smooth(clamp((mid*.95-Math.hypot(x-mid,z-mid))/10,0,1));
-}
+export const radius=9;
+export const edgeDistance=(x,z,area)=>area/2-Math.max(Math.abs(x-mid),Math.abs(z-mid));
+export const influence=(x,z,area=defaultArea)=>smooth(clamp(edgeDistance(x,z,area)/8,0,1));
 
-export function sculpt(height,[cx,cz],strength){
-    const r=radius;
-    for(let z=Math.max(1,Math.floor(cz-r));z<=Math.min(N-1,cz+r);z++)
-    for(let x=Math.max(1,Math.floor(cx-r));x<=Math.min(N-1,cx+r);x++){
-        const i=index(x,z), f=1-((x-cx)**2+(z-cz)**2)/(r*r);
+export function sculpt(height,[cx,cz],strength,area=defaultArea) {
+    for(let z=Math.max(1,Math.floor(cz-radius));z<=Math.min(N-1,cz+radius);z++)
+    for(let x=Math.max(1,Math.floor(cx-radius));x<=Math.min(N-1,cx+radius);x++) {
+        const i=index(x,z), f=1-((x-cx)**2+(z-cz)**2)/(radius*radius);
         if(f<=0)continue;
-        const weight=influence(x,z);
-        if(weight===0)continue;
-        // Taper both the brush and the attainable height in the outer ring.
+        const weight=influence(x,z,area);
+        if(!weight)continue;
         const cap=mix(-8,45,weight);
-        const limit=Math.max(cap,height[i]);
-        height[i]=clamp(height[i]+strength*f*f*weight,-9,limit);
+        height[i]=clamp(height[i]+strength*f*f*weight,-9,Math.max(cap,height[i]));
     }
 }
 
-export function stroke(height,from,to,sign){
-    if(!from)return sculpt(height,to,2.4*sign);
+export function stroke(height,from,to,sign,area=defaultArea) {
+    if(!from)return sculpt(height,to,2.7*sign,area);
     const dist=Math.hypot(to[0]-from[0],to[1]-from[1]);
     const steps=Math.ceil(dist/1.5);
     for(let i=1;i<=steps;i++){
-        sculpt(height,to.map((v,k)=>mix(from[k],v,i/steps)),sign*.45*dist/steps);
+        sculpt(height,to.map((v,k)=>mix(from[k],v,i/steps)),sign*.52*dist/steps,area);
     }
 }

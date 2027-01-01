@@ -1,55 +1,203 @@
-*{box-sizing:border-box}
-body{height:100vh;margin:0;color:#193b35;background:#a1c6d3;font:14px Arial,sans-serif;overflow:hidden;user-select:none}
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-#overlay{pointer-events:none}
-header,.row,.dock,button,.brand{display:flex;align-items:center}
-header{position:absolute;top:max(26px,env(safe-area-inset-top));left:3%;right:3%;justify-content:space-between;pointer-events:none}
-.brand{font:bold 30px Arial;letter-spacing:-1.6px;gap:10px}
-.row{gap:15px;pointer-events:auto}
-svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.brand svg{width:40px;height:40px;stroke:none}
-button{color:inherit;justify-content:center;gap:9px;cursor:pointer;background:transparent;border:0;border-radius:11px;font:600 14px Arial;padding:12px 16px;touch-action:manipulation}
-button:hover{background:#e8f0ea}
-button:disabled{opacity:.3;cursor:default}
-button:focus-visible{outline:3px solid #e4ab58}
-#generate,button[aria-pressed=true]{color:white;background:#185849}
-#generate:hover,button[aria-pressed=true]:hover{background:#10533e}
-#seed{font:13px monospace;color:#1a4042;letter-spacing:.5px}
-footer{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
-.dock,aside{pointer-events:auto;border-radius:18px;padding:7px;gap:3px;background:#ffffffef;box-shadow:0 6px 26px #1d473516,0 1px 3px #153d3010;border:1px solid #fff}
-.dock button{height:48px}
-.dock button[title]{padding:12px}
-hr{margin:0 5px;border:none;background:#dce6e1;width:1px;height:28px}
-#hint{font-size:13px;color:#fff;line-height:20px;margin:12px 0 0;text-shadow:0 1px 4px #163c4e}
-aside{position:absolute;top:48%;right:3%;transform:translateY(-50%);display:grid;padding:4px;border-radius:15px}
-aside button{padding:10px}
-aside hr{width:auto;height:1px}
-@media(max-width:700px){
-header{top:16px;left:4%;right:4%}.brand{font-size:24px;gap:6px}.brand svg{width:32px}.row{gap:8px}#seed{font-size:11px}#generate{font-size:12px;padding:10px;gap:6px}
-footer{bottom:15px;width:96%}.dock{justify-content:center;width:max-content;margin:auto;padding:5px;max-width:100%}.dock button{flex-direction:column;gap:3px;font-size:11px;padding:4px;width:min(14vw,62px)}.dock button[title]{width:10vw;padding:4px}#hint{font-size:12px;margin:6px 0 0}aside{display:flex;top:76px;transform:none;padding:2px;right:4%}aside button{padding:7px}aside hr{display:none}}
-@media(max-height:520px){header{top:6px}footer{bottom:5px}#hint{display:none}.dock button{height:38px;flex-direction:row}.dock{padding:3px}}
+@font-face {
+    font-family: Relief;
+    src: url("./assets/relief.woff") format("woff");
+    font-display: swap;
+}
 
-#sky{pointer-events:none}
-#hint{font-weight:500;letter-spacing:.15px}
-.brand,#seed{text-shadow:0 1px 6px #ffffff77}
-footer{bottom:max(24px,env(safe-area-inset-bottom))}
-#generate{box-shadow:0 3px 12px #14373715}
-@media(max-width:700px){
-  header{top:max(12px,env(safe-area-inset-top))}
-  aside{top:calc(max(12px,env(safe-area-inset-top)) + 54px)}
-  .dock button[title]{width:42px}
-  .dock button{width:clamp(50px,16vw,67px)}
-  aside button{padding:10px}
-  footer{bottom:max(14px,env(safe-area-inset-bottom))}
+:root {
+    --ink: #203b35;
+    --paper: #fff4d4;
+    --edge: #c9b991;
+    --green: #34674a;
+    --mono: "Anonymous Pro", "Courier New", monospace;
+    --gap: clamp(18px, 3vw, 46px);
 }
-@media(max-height:520px){
-  footer{bottom:max(6px,env(safe-area-inset-bottom))}
-  aside{top:47%;transform:translateY(-50%);display:grid;right:max(10px,env(safe-area-inset-right))}
-  header{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
-  .dock button{flex-direction:column;height:44px}
+* { box-sizing: border-box }
+body {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    color: var(--ink);
+    user-select: none;
+    overflow: hidden;
+    font: bold 16px/1.35 var(--mono);
 }
-@media(max-width:365px){#seed{display:none}}
-body.overhead .brand,body.overhead #seed{color:#fff;text-shadow:0 1px 5px #20425388}
-@media(max-height:520px) and (min-width:701px){
-  .dock button[data-tool]{flex-direction:row;padding:8px 14px}
+.game-header { padding-top: env(safe-area-inset-top); background: white }
+.pageHeaderNav { padding-left: max(env(safe-area-inset-left), clamp(0rem, 3vw - .6rem, 1rem)) }
+main {
+    position: relative;
+    flex: 1;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 0;
+    background: #98bed2;
+}
+canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    pointer-events: none;
+}
+#scene { pointer-events: auto; cursor: grab }
+button, input, select {
+    color: inherit;
+    font: inherit;
+    touch-action: manipulation;
+}
+button {
+    background: none;
+    border: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+button:disabled { opacity: .35; cursor: default }
+button:focus-visible { outline: 3px dashed #172823; outline-offset: 3px }
+button svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linejoin: bevel;
+}
+.box {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: inset 0 3px #fffceb, inset 0 -4px var(--edge), 0 3px var(--ink), 0 6px #14363926;
+}
+.island-info {
+    position: absolute;
+    top: var(--gap);
+    left: max(var(--gap),env(safe-area-inset-left));
+    pointer-events: none;
+}
+h1,h2 {
+    margin: 0;
+    text-transform: uppercase;
+    font: normal clamp(26px,3vw,42px)/1.05 Relief, var(--mono);
+    color: #193d39;
+    text-shadow: 0 3px #fff3ccad;
+    letter-spacing: .025em;
+}
+#options {
+    margin-top: 3px;
+    padding: 6px 0;
+    gap: 7px;
+    pointer-events: auto;
+    font-size: 15px;
+    text-shadow: 0 1px #fffa;
+}
+#options svg { width: 14px; height: 14px; stroke-width: 1.65 }
+#options:hover span { text-decoration: underline }
+.overhead :is(h1,#options) { color: #fff4d4; text-shadow: 0 2px var(--ink) }
+#generate {
+    position: absolute;
+    top: var(--gap);
+    right: max(var(--gap),env(safe-area-inset-right));
+    padding: 10px 18px 12px 12px;
+    gap: 9px;
+    font-size: 17px;
+}
+#generate svg, [data-tool] svg { width: 32px; height: 32px; stroke: none }
+aside {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: max(var(--gap),env(safe-area-inset-right));
+    display: grid;
+    gap: 9px;
+}
+aside button,#help { width: 44px; height: 44px; font-size: 24px; padding-bottom: 3px }
+#help {
+    position: absolute;
+    left: max(var(--gap),env(safe-area-inset-left));
+    bottom: max(26px,env(safe-area-inset-bottom));
+}
+footer {
+    position: absolute;
+    width: 100%;
+    bottom: max(22px,env(safe-area-inset-bottom));
+    display: grid;
+    justify-items: center;
+    gap: 17px;
+    pointer-events: none;
+}
+.dock { display: flex; padding: 7px 8px 10px; gap: 5px; pointer-events: auto }
+.dock button { border-radius: 3px }
+[data-tool] {
+    flex-direction: column;
+    width: 82px;
+    height: 68px;
+    gap: 3px;
+    font-size: 15px;
+    border: 2px solid transparent;
+}
+[data-tool] svg { width: 36px; height: 36px }
+.history { display: grid; align-content: center; grid-template-columns: repeat(2, 44px); border-left: 2px solid #d5c7a2; margin: 6px 0 6px 4px; padding-left: 7px }
+.history button { height: 44px }
+button[aria-pressed=true] {
+    color: #fffbe7;
+    background: var(--green);
+    border-color: var(--ink);
+    box-shadow: inset 0 3px #224536ab;
+}
+#hint { font: bold 14px/1.25 var(--mono); color: #fffbe5; text-shadow: 0 2px 3px #183e46; text-align: center }
+@media(hover:hover) {
+    button.box:hover { filter: brightness(1.06); transform: translateY(-1px) }
+    .dock button:enabled:not([aria-pressed=true]):hover { background: #e8ddb8 }
+}
+button.box:active { transform: translateY(3px); box-shadow: inset 0 3px #142b252c }
+dialog { width: min(390px,92%); margin: auto; padding: 20px 24px 24px; color: var(--ink); max-height: 90dvh }
+dialog::backdrop { background: #1d38365e }
+.heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px }
+h2 { font-size: 21px }
+.close { font-size: 28px; width: 34px; height: 34px }
+dialog p { font: 16px/1.5 system-ui,sans-serif; margin: 14px 0 }
+label { display: block; margin: 14px 0 4px }
+input,select { width: 100%; padding: 9px; background: #fffdf2; border: 2px solid var(--ink); border-radius: 3px }
+.action { padding: 10px 20px; margin: 18px 0 0 auto; background: #b6d485; --edge: #83a45b }
+@media(max-width:700px) {
+    :root { --gap: 14px }
+    h1 { font-size: clamp(17px,4.7vw,26px) }
+    #options { font-size: 12px; gap: 3px; margin-top: 0; min-height: 36px }
+    #generate { font-size: 13px; padding: 6px 8px 8px; gap: 5px }
+    #generate svg { width: 24px; height: 24px }
+    aside { top: 90px; transform: none; display: flex; gap: 6px }
+    aside button,#help { width: 40px; height: 40px }
+    #help { top: 90px; bottom: auto }
+    footer { bottom: max(15px,env(safe-area-inset-bottom)); gap: 13px }
+    #hint { font-size: 12px; max-width: 97% }
+    .dock { padding: 5px 5px 8px; gap: 2px }
+    [data-tool] { width: min(17vw,72px); height: 60px; font-size: 13px }
+    [data-tool] svg { width: 30px; height: 30px }
+    .history { grid-template-columns: repeat(2,40px); padding-left: 2px }
+}
+@media(max-width:380px) {
+    .pageHeaderNav { font-size: 13px }
+    #generate { font-size: 12px }
+    #options { font-size: 11px }
+}
+@media(max-height:560px) {
+    :root { --gap: 12px }
+    aside { top: 53%; transform: translateY(-50%); display: grid; gap: 6px }
+    aside button,#help { width: 37px; height: 37px }
+    #help { top: auto; bottom: max(14px,env(safe-area-inset-bottom)) }
+    h1 { font-size: 21px }
+    #generate { font-size: 14px; padding: 6px 10px 8px }
+    #generate svg { width: 24px; height: 24px }
+    .dock { padding: 3px 4px 5px }
+    [data-tool] { width: 66px; height: 43px; gap: 0; font-size: 12px }
+    [data-tool] svg { width: 22px; height: 22px }
+    .history { margin-block: 0 }
+    footer { bottom: max(11px,env(safe-area-inset-bottom)) }
+    #hint { display: none }
 }

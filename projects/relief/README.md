@@ -1,134 +1,165 @@
 # Relief
 
-**0.1.0 · 31 December 2026 · First modular iteration**
+**0.2.0 · 1 January 2027 · Island generation, vegetation and editing tools**
 
-Relief is a browser-based landscape editor for Leon Rasner’s Playground. Generate a small island, look around it, then sculpt its mountains and shoreline. The first release focuses on a coherent landscape and predictable editing. Everything runs locally in the browser.
+A small, client-side landscape editor for Leon Rasner’s Playground. Generate an island, turn it around and sculpt the coast. As the ground changes, the same rules that planted the forest decide which trees can stay.
 
 ## Run locally
 
-Open a terminal in the folder containing this README. Serve it with any static web server, for example VS Code Live Server or Python.
+Open the directory containing this README in VS Code and use Live Server. Alternatively, serve the folder with Python.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost:8000](http://localhost:8000/). On Windows, `py -m http.server 8000 --bind 127.0.0.1` also works with the Python launcher. The browser loads native JavaScript modules over HTTP. Opening the HTML directly from disk can block those imports.
+Open [localhost:8000](http://localhost:8000/). On Windows the Python launcher also supports `py -m http.server 8000 --bind 127.0.0.1`. Serve over HTTP because browsers can block JavaScript module imports when opening the HTML directly from disk.
 
-There is no install, build, server logic, remote asset, analytics call or runtime dependency. Node is optional and used only for tests. The package file sets the module type and test command. Keep the whole directory together when moving the project.
+No installation, build, backend or third-party library is needed. The standalone app includes its own display font, navigation styles and tool artwork. Navigation leaves the app for the public website. Code, world data and rendering run locally. Node is optional for tests and thumbnail generation.
 
-## What works today
+## What changed since 0.1.0
 
-| Control | Desktop | Touch |
+- Island generation now starts from a random seed. Five landforms and four vegetation palettes replace the single ridge and pine model. Each seed also produces a short island name.
+- The build area is now a square with three sizes. The default has 192 cells per side. The previous version allowed editing within a disc about 137 cells across.
+- The logo has been removed. The header uses the same navigation as Sandbox. New island names, pixel lettering, illustrated tools and a compact help panel give the editor its own character.
+- The separate Playground patch promotes Relief and Sandbox to the first row and adds context to all five experiments. The public website has not been changed.
+
+**Seed compatibility** is scoped to the generator version and build area. A seed from 0.1.0 produces a different landscape in this release. The seed recreates the starting state only. It does not contain your edits.
+
+## Try it
+
+Select the line below the island name to open **Island settings**. Enter a seed from 1 to 999999, select a build area and press Generate. At medium size, these five seeds are useful for comparing landforms.
+
+| Seed | Island | Landform | Vegetation |
+| --- | --- | --- | --- |
+| 13 | Mossholm | Alpine ridge | Evergreen |
+| 7 | Silverreach | Caldera | Spring |
+| 17 | Willowcliff | Archipelago | Autumn |
+| 2 | Sunwood | Highlands | Evergreen |
+| 4 | Ravenhaven | Twin peaks | Summer |
+
+Try seed 7 from above to see the central basin. Use Lower to cut through the rim. Use Raise near the shore and watch the new slopes gain or lose trees. The dashed square appears only as the brush approaches the boundary.
+
+### Controls
+
+| Action | Mouse | Touch |
 | --- | --- | --- |
-| Orbit | Drag horizontally to turn and vertically to tilt | Drag with one finger |
-| Raise or Lower | Click to stamp, drag to draw | Tap or draw with one finger |
-| Camera while sculpting | Right-drag or Shift-drag | Move two fingers together in perspective view |
-| Zoom | Wheel or plus and minus buttons | Pinch or use plus and minus |
-| Layers icon | Toggle orthographic top view | Same |
-| Corners icon | Restore the starting camera | Same |
-| Undo | Revert one stroke or terrain reset | Same |
-| Circular arrow | Restore the current seed’s original landscape | Same |
-| New island | Advance to another seed and clear edits and history | Same |
+| Turn and tilt | Drag with Orbit | Drag with one finger |
+| Raise or lower terrain | Click to stamp, drag to draw | Tap or draw with one finger |
+| Move the camera while editing | Right-drag or Shift-drag | Move two fingers together in perspective |
+| Zoom | Wheel or plus and minus buttons | Pinch or use the buttons |
+| Toggle top view | Layers button | Same |
+| Reset camera | Corners button | Same |
+| Undo a stroke or reset | Back arrow | Same |
+| Restore the original landscape | Circular arrow | Same |
+| Change seed or size | Select the seed beside the pencil | Same |
+| Read the guide | Question mark | Same |
 
-Try dragging Lower through a low beach. The shoreline moves as elevation falls below zero. Switch to top view to see how far the inlet extends. Undo restores the previous shape.
+- Hints below the toolbar change after the first rotation and with the selected tool. Compact landscape layouts keep the question mark and hide the hint line.
+- Top view is orthographic and aligned with the build area. Switching views resets zoom. Pinching overhead keeps this view. Orbiting with one finger or a mouse drag returns to perspective.
+- A second pointer cancels the tentative stroke before pinch zoom. Lift both fingers before starting a new stroke.
+- Both views share one heightmap. Up to 24 earlier states are held in memory. Undo can reverse Restore. New island, Generate, reload and navigation discard the edit history. There is no redo or persistent save.
+- New island keeps the selected area and looks for a different landform and palette. Reload starts at medium size. Switching area regenerates the island. It does not resize an edited map in place.
 
-- The first seed is 7284. The next is 7563. The displayed seed is read-only and the sequence repeats on reload.
-- The two views share the same world. Switching views resets zoom. Orbiting from overhead returns to perspective. Pinching in top view preserves that view.
-- A second pointer cancels the tentative brush stroke before a pinch. Lift both fingers before starting a new stroke.
-- Edits live in memory. Up to 24 prior heightmaps are retained. New island and page reload discard them. There is no save, redo or sharing yet.
-- Island is the only terrain type available. The prototype river brush and its water mask have been removed. There is no drainage, erosion or water movement simulation.
+## Website integration
 
-## Use in LeonRasner.github.io
+The archive mirrors `LeonRasner/LeonRasner.github.io`. Copy the whole `projects/relief/` directory into the website repository. The folder is also a standalone workspace. It contains no nested repository, private hosting configuration or credentials.
 
-The archive mirrors the repository path. The whole `projects/relief/` directory is a standalone project and can also be opened as its own workspace. It contains no nested Git repository or publishing credentials.
+The app works at `/projects/relief/` without editing other pages. At this path, Relief loads the host’s `/css/fonts.css` and `/css/nav.css` and uses local root-relative navigation links. When served separately at the root, it uses the bundled navigation stylesheet and links to leonrasner.com.
 
-1. Copy the directory to `projects/relief/` under the website root. If you extracted the archive there, this step is already done.
-2. Run the website with a static server from its root and visit `/projects/relief/`. All application references are relative. The app owns its page and does not import the website’s shared CSS or scripts.
-3. When ready to list the project, run the following from the website root. The optional patch inserts a single link before Sandbox in the existing experiments navigation. It references the included 160 × 160 SVG.
+### Optional featured Playground layout
+
+Choose **one** patch from the website root. Both produce the same final `projects/index.html`. Neither touches the other games or the site’s shared CSS.
+
+For the WebLIVE page checked on 1 January 2027, with Sandbox as the first entry and no Relief tile yet, run
 
 ```sh
 git apply --check projects/relief/integration/playground.patch
 git apply projects/relief/integration/playground.patch
-git diff -- projects/index.html
 ```
 
-The patch was checked against the WebLIVE version of `projects/index.html` on 31 December 2026. Apply it only once. If that page changes, insert the link below in its experiments navigation instead.
+If the old 0.1.0 tile patch was already applied, use this pair instead.
 
-```html
-<a href="/projects/relief/" aria-label="Relief">
-    <img src="/projects/relief/island.svg" width="160" height="160" alt="">
-    <span>Relief</span>
-</a>
+```sh
+git apply --check projects/relief/integration/from-0.1.0.patch
+git apply projects/relief/integration/from-0.1.0.patch
 ```
 
-No changes to the site navigation, routing, shared scripts, stylesheets or existing games are required. The public website has not been updated by this release.
+If the check fails, compare the local listing with the patch before merging any changes. The new listing uses `.experiments` and links to `/projects/relief/integration/playground.css`. Keep that stylesheet and the included thumbnail with the project. Verify both the listing and the editor on a local server from the website root before committing.
+
+The two featured projects sit above the three smaller experiments on desktop. On narrow screens the two large previews stack above compact entries. The existing Sandbox artwork stays in place. Relief’s thumbnail comes from the same terrain engine and low-poly trees as the live app.
 
 ## Code map
 
-| File | Responsibility |
+| Path | Responsibility |
 | --- | --- |
-| `index.html`, `style.css`, `island.svg` | Full-window UI, three canvas layers, responsive controls and project icon |
-| `src/main.js` | Owns active world, undo stack, camera state and tool selection. Coalesces updates into animation frames |
-| `src/controls.js` | Pointer capture, brush lifecycle, wheel, pinch and two-finger orbit |
-| `src/world/terrain.js` | Seeded random stream, value noise, grid helpers, terrain registry and island generator |
-| `src/world/sculpt.js` | Radial edit limit, falloff, elevation bounds and stroke resampling |
-| `src/render/camera.js` | Perspective and orthographic projection, horizon and terrain picking |
-| `src/render/mesh.js` | Triangle positions, colours, surface lighting, terrain shadows, nearshore opacity and pine placement |
-| `src/render/environment.js` | Procedural skybox, clouds, sun, distant ocean and horizon haze |
-| `src/render/renderer.js` | WebGL shaders and buffer upload, plus a Canvas 2D software rasterizer when a WebGL context is unavailable |
-| `tests/relief.test.js` | Deterministic generation, boundaries, brushes, projection, mesh and multi-pointer regression tests |
-| `integration/playground.patch` | Optional change to the host website only |
+| `index.html`, `style.css` | Website toolbar, canvas stack, editing controls, hints, settings and help |
+| `assets/`, `island.svg` | Original Relief Block lettering, SVG tools, navigation fallback, thumbnail and favicon |
+| `src/main.js` | World and camera state, input wiring, undo history, dialogs, resize and animation frames |
+| `src/controls.js` | Canvas-local pointer coordinates, single and multi-pointer gestures, capture and cancellation |
+| `src/world/terrain.js` | Grid utilities, seed hashing, value noise, island identity, terrain registry and five landforms |
+| `src/world/seeds.js` | Random startup and contrast between successive islands |
+| `src/world/vegetation.js` | Palettes, cached planting candidates and tree suitability |
+| `src/world/sculpt.js` | Square boundary, elevation taper and stroke resampling |
+| `src/render/camera.js` | Perspective and orthographic projection, sea-plane intersection and terrain picking |
+| `src/render/overlay.js` | Brush cursor and distance-based boundary guide |
+| `src/render/mesh.js`, `src/render/trees.js` | Terrain lighting, shoreline, tree geometry and shadows |
+| `src/render/environment.js` | Procedural daytime sky, sun, clouds, sea and horizon fog |
+| `src/render/renderer.js` | WebGL shader and buffer management, plus a software fallback |
+| `tests/relief.test.js` | Generation, mesh, camera, brush, vegetation and gesture regression tests |
+| `tools/thumbnail.js` | Offline rendering of the Playground thumbnail with Node |
+| `integration/` | Two alternative listing patches and the CSS for that page only |
 
-### World and boundary
+### Terrain
 
-A world has a seed, terrain type, surroundings key, mutable heightmap and original copy. Each map is a row-major Float32Array with 145 × 145 samples over 144 × 144 cells. The centre is (72, 72). Elevation zero is sea level. One sample stores one elevation, so caves and overhangs are outside the current model.
+The world uses a row-major Float32Array with 241 × 241 samples. The centre is (120, 120). A single sample stores elevation relative to sea level. The square working area is centred inside this storage. Small, medium and large give 144, 192 and 232 cells per side. All use the same nine-unit brush radius and camera framing relative to the selected size. Larger areas give finer relative control.
 
-The island generator rotates the coordinates, warps them with seeded value noise and combines a broad landmass, several detail frequencies and a ridge. Between 70% and 95% of the half-width it blends the elevation down to −8. Brush influence and maximum attainable elevation taper over the last ten grid units of the editable disc. The picker rejects hits outside its 68.4-unit radius. The corners and outermost rows remain submerged even after repeated strokes.
+The seed determines the name, landform, vegetation palette, orientation and noise. A warped coordinate field feeds a ridge, ring, cluster of islands, broad rolling hills or paired peaks. The resulting signed coastal elevation and relief weight are combined with value noise and ridged detail. Some islands can join or split depending on the seed. Profile names describe the generation rule rather than a guaranteed count of connected landmasses.
 
-The renderer clamps submerged points to sea level and fades shallow water into the surrounding ocean. Faces below an average height of −6 are omitted. The ocean continues across the screen into horizon haze. The underlying data stays finite. This replaces the prototype’s square slab, side walls and drop shadow.
+The terrain blends to the seabed before the square edge. The final eight units on each side taper brush strength and maximum attainable elevation. Near the outer edge, progressively less land can be raised. The guide fades in over about 24 units inside the boundary and fades out over 10 units outside. The camera can see far beyond this limit. Only the island and shallow water use world geometry. Deep water, fog and sky fill the rest of the frame.
 
-### Rendering and interaction
+### Vegetation
 
-The bottom canvas draws a camera-dependent sky and ocean. A screen-space gradient, sun, clouds and small highlights create the skybox effect without cube textures. The sea uses a static pattern, so highlights do not track individual waves. The terrain canvas uses a single interleaved triangle stream. Colours depend on height, slope, lighting and occlusion. Seeded pine candidates are stable across edits. The top canvas draws the brush outline.
+Candidate sites come from a jittered grid and two scales of forest noise. The planting pass assigns height, colour, density, slope tolerance and tree preference before reading the terrain. Each terrain edit rechecks local elevation and slope against the same sites. Existing trees elsewhere retain their position and identity. Higher slopes favour conifers, steep or submerged sites stay bare, and the lowlands can carry deciduous groves. Tree growth is instantaneous. Seasonal palettes are fixed for the seed, with no passage of time.
 
-The CPU camera and vertex shader use the same yaw, pitch, focal length and camera distance. Picking traces the pointer ray from front to back and evaluates the same triangle diagonal used by the mesh. Foliage is ignored. A brush has an eight-unit radius and interpolates sparse pointer movements. Its influence follows distance travelled. The brush acts on the changing terrain, so overhead view is the most precise option for steep slopes.
+### Rendering and performance
 
-The app redraws on demand. A camera move reuses the terrain buffer. Terrain edits rebuild the full mesh and lighting on the main thread once per requested frame. The software path is slower and can show jagged edges. Device pixel ratio is capped at 1.5 below 750 CSS pixels wide and 2 elsewhere. Profile on physical phones before increasing resolution.
+The app draws on demand. A background canvas supplies a procedural skybox effect. The middle canvas renders an interleaved stream of triangle positions, RGB and opacity. The top canvas draws the brush and boundary. Picking traces the camera ray against the same triangle diagonal and sea clamp as the mesh. It ignores trees. A top view gives the most precise control on steep terrain.
 
-### Adding terrain types
+Camera changes reuse the existing geometry. The renderer caches planting sites per world and reuses vertex storage within a world. Sculpting still rebuilds terrain shading and geometry on the main thread once per requested frame. Large areas and dense forests are more expensive. The software renderer works when a WebGL context is unavailable but can show jagged edges and slower interaction. Device pixel ratio is capped at 1.5 below 750 CSS pixels wide and 2 elsewhere.
 
-Start with a pure seeded generator returning the same grid shape. Register it in `terrains` with its surroundings key. A grassland or mountain preset also needs a matching distant landscape renderer. Move the island’s sea clamp, coastal material rules, brush boundary and picker surface policy behind the preset when adding the second environment. A UI toggle should regenerate with the selected type and clear incompatible undo history. Keep island tests passing and add seam tests for each new boundary.
+The horizon is an approximation. Wave highlights are static. Only the island environment is available. The project still has no flowing water, rainfall, erosion, caves or overhangs.
 
 ## Validation
 
-From this directory, run the suite with Node 22 or newer. No packages need to be installed.
+Run from the Relief folder with Node 22.2 or newer. No packages need to be installed.
 
 ```sh
 node --test tests/relief.test.js
 ```
 
-The first release passed seven tests including a sweep of 30 seeds. Browser checks covered perspective editing, top view, undo, regeneration, and layouts at 390 × 844 and 844 × 390. Multi-pointer behaviour was tested with synthetic events. Physical iOS and Android devices, Safari, Firefox and sustained mobile performance remain unverified.
+To regenerate the 320 × 176 transparent Playground thumbnail from seed 17, run
 
-Before each release, check the following manually.
+```sh
+node tools/thumbnail.js
+```
 
-- Orbit all the way around the island, tilt low, zoom out and inspect the water for a square edge.
-- Sculpt near the coast, then inspect the same edit from overhead. Check undo, terrain reset and new island separately.
-- Start a pinch with Raise selected. Confirm it leaves no accidental mound. Check portrait, landscape and safe areas on a phone.
-- Serve both the standalone directory and the website root. Confirm relative imports work and the existing Playground links still open.
+The 12 tests cover reproducible generation, submerged edges across 30 seeds and three sizes, repeated edits, stroke interpolation, camera projection and picking, deterministic mesh output, pointer cancellation, random seed variation, invalid settings, boundary fading, vegetation stability and corner editing.
 
-## Development plan
+Desktop Chromium checks included random generation, entering a specific seed, selecting the large area, top view, the boundary guide, sculpting, help and the patched Playground link. The editor was checked at phone-sized portrait and landscape viewports. Touch gestures were tested through synthetic pointer events. Physical iOS and Android devices, Safari, Firefox and sustained mobile performance remain unverified.
 
-These are proposed increments. Keep each release usable on its own.
+## Roadmap
 
-| Priority | Work | How to judge it |
+The order below is a working plan. Each increment should leave the editor useful on its own.
+
+| Stage | Planned work | Acceptance check |
 | --- | --- | --- |
-| Next | Improve the feel of editing. Try adjustable brush size, smoother strokes, better edge feedback, playful tool illustrations and clearer reset controls. Profile real phones. | A first-time visitor can carve a bay and recover a mistake comfortably on either input type. |
-| Next | Increase island and vegetation variety. Try broken ridges, smaller satellite islands, slope-aware trees, varied clusters, rocks and softer coast transitions. | A fixed seed gallery shows clearly different silhouettes and stable vegetation after local edits. |
-| Planned | Add grassland and mountain presets, a terrain selector and matching scenery beyond the editable area. | The same tools and views work across presets without visible seams. |
-| Planned | Reintroduce rivers as a dedicated system. Separate water from elevation, use strokes as route guidance, solve downhill paths, handle basins and outlets, then rebuild banks and drainage after edits. | A river can reach the sea or form a lake, reacts predictably to a raised ridge and can be undone in one action. |
-| Later | Explore topographic contours, artwork export, versioned seeds and local saves. | A saved landscape can be reopened and exported reproducibly. |
-| Optional | Experiment with time of day, changing sky colours, moving shadows and subtle water motion. | Sky, terrain and water react consistently. A static mode remains available for lower-powered devices. |
+| Next · Editing and performance | Profile real phones. Reduce allocation and unnecessary mesh work, add adjustable brush size and strength, and refine the tutorial with prompts that disappear as the visitor learns. | Carving a channel stays responsive on a dense map. A first-time visitor can turn, zoom, edit and undo without a blocking introduction. |
+| Next · Sky and time | Generate sky variations from a separate seed. Offer clear, hazy and overcast skies, a time slider, play/pause, speed and a static option. Drive the sun, ambient light, terrain shadows and ocean highlights from one clock. | The same edited island can move from dawn to night without regeneration. Changing the sky leaves elevation, vegetation and undo history intact. |
+| Planned · Terrain families | Add selectable grasslands and mountain ranges alongside islands. Separate environment-specific edge blending, distant scenery, picking and surface materials from the current sea clamp. | All tools work across terrain families without a visible square when the guide is off. |
+| Planned · Living scenery | Vary crown shapes, add shrubs, rock outcrops and meadow details. Explore subtle wind and water animation with reduced-motion support. | Stable details make landscapes recognizable from both views while preserving the editing frame rate. |
+| Planned · Hydrology | Reintroduce rivers as a dedicated system. Separate water depth from elevation, use strokes to guide downhill routes, handle lakes and outlets, and respond to terrain edits. | A drawn river reaches the sea or a basin. A new ridge alters drainage and one undo restores the prior state. |
+| Later · Persistence and cartography | Version seeds and generators, save edits locally, add shareable configurations, contours and artwork export. | A saved landscape reopens consistently and can be exported from a clean map view. |
 
 ## Keeping this README current
 
-Update this file in the same change as any new feature, removal or architectural decision. Move completed work out of the plan, describe the actual behaviour and limitations, and record what was tested. Keep version, date, run instructions, controls, paths and integration notes aligned with the release. Separate proposed work from shipped features. When the generator changes, document whether old seeds reproduce previous worlds.
+With every release, update the version, date, run instructions, controls, limitations, module map, tests and integration paths in the same change as the code. State whether older seeds reproduce their previous worlds. Move completed items out of the roadmap and record any checks still needed. Before a release, try the example seeds in both views, test the boundary and pinch cancellation, then check the standalone page and the integrated Playground layout.

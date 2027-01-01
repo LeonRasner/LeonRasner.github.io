@@ -9,11 +9,15 @@ export function controls(el,app){
         const [[x,y],[u,v]]=[...points.values()];
         return {x:(x+u)/2,y:(y+v)/2,d:Math.max(1,Math.hypot(x-u,y-v))};
     };
+    function local(e) {
+        const rect=el.getBoundingClientRect();
+        return [e.clientX-rect.left,e.clientY-rect.top];
+    }
     el.oncontextmenu=e=>e.preventDefault();
     el.onpointerdown=e=>{
         if(points.size>=2)return;
         el.setPointerCapture(e.pointerId);
-        const point=[e.clientX,e.clientY];
+        const point=local(e);
         points.set(e.pointerId,point);
         if(points.size===2){
             if(before)app.cancel(before);
@@ -25,7 +29,7 @@ export function controls(el,app){
         else before=app.begin(point);
     };
     el.onpointermove=e=>{
-        const point=[e.clientX,e.clientY];
+        const point=local(e);
         if(!points.has(e.pointerId)){
             if(!points.size)app.hover(point);
             return;
