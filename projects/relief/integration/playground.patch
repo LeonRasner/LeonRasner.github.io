@@ -1,0 +1,14 @@
+diff --git a/projects/index.html b/projects/index.html
+--- a/projects/index.html
++++ b/projects/index.html
+@@ -28,6 +28,10 @@
+ 
+         <nav class="games" aria-label="Experiments">
+             <!-- Add one link per project. Use title-top only when the artwork needs it. -->
++            <a href="/projects/relief/" aria-label="Relief">
++                <img src="/projects/relief/island.svg" width="160" height="160" alt="">
++                <span>Relief</span>
++            </a>
+             <a href="/projects/sandcastle/" class="title-top" aria-label="Sandbox">
+                 <img src="/images/icon_sandbox_1.png" width="160" height="160" alt="">
+                 <span>Sand<span class="line-break" aria-hidden="true"></span>box</span>
